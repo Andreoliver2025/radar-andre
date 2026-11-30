@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Radar André Oliveira Nº 113 · A Amazon pôs um robô para trabalhar dentro da planilha</title>
+<style>
+  /* ============================================================
+     RADAR ANDRÉ OLIVEIRA — SISTEMA EDITORIAL "REVISTA"  v2
+     Princípios:
+     1. UMA escala tipográfica (não seis tamanhos avulsos)
+     2. Medida de leitura ~62 caracteres — a coluna estreita é o que faz parecer revista
+     3. Respiro em degraus: seção respira 4x mais que bloco
+     4. Serifa no texto longo, sans nos rótulos — o contraste é a linguagem de revista
+     5. Todo jargão tem tradução ao lado (.traduz), nunca solto
+     6. WCAG AA em todos os pares de cor, claro e escuro
+     ============================================================ */
+  :root{
+    /* — cor — */
+    --paper:oklch(0.977 0.008 85); --surface:oklch(0.993 0.006 85); --panel:oklch(0.958 0.013 80);
+    --ink:oklch(0.235 0.012 68); --ink-soft:oklch(0.435 0.015 68); --ink-faint:oklch(0.545 0.014 70);
+    --gold:oklch(0.68 0.086 67); --gold-deep:oklch(0.515 0.09 60); --gold-tint:oklch(0.947 0.03 82);
+    --line:oklch(0.875 0.015 78); --line-soft:oklch(0.925 0.01 78);
+    --card-dark:oklch(0.235 0.02 62); --amber:oklch(0.62 0.13 62);
+    --shadow:0 8px 30px oklch(0.55 0.05 65 / 0.10);
+
+    /* — tipografia — */
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --lh-tight:1.22; --lh-mid:1.45; --lh-read:1.72;
+
+    /* — espaço (degraus, não valores avulsos) — */
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+
+    /* — medida de leitura — */
+    --medida:62ch;
+  }
+  @media (prefers-color-scheme:dark){ :root{
+    --paper:oklch(0.185 0.014 65); --surface:oklch(0.235 0.016 65); --panel:oklch(0.262 0.017 64);
+    --ink:oklch(0.945 0.012 82); --ink-soft:oklch(0.80 0.015 80); --ink-faint:oklch(0.685 0.015 78);
+    --gold:oklch(0.79 0.088 72); --gold-deep:oklch(0.845 0.085 76); --gold-tint:oklch(0.295 0.032 66);
+    --line:oklch(0.345 0.02 66); --line-soft:oklch(0.285 0.016 66);
+    --card-dark:oklch(0.145 0.016 60); --amber:oklch(0.82 0.11 75);
+    --shadow:0 8px 30px oklch(0 0 0 / 0.45);
+  }}
+  :root[data-theme="light"]{ --paper:oklch(0.977 0.008 85); --surface:oklch(0.993 0.006 85); --panel:oklch(0.958 0.013 80); --ink:oklch(0.235 0.012 68); --ink-soft:oklch(0.435 0.015 68); --ink-faint:oklch(0.545 0.014 70); --gold:oklch(0.68 0.086 67); --gold-deep:oklch(0.515 0.09 60); --gold-tint:oklch(0.947 0.03 82); --line:oklch(0.875 0.015 78); --line-soft:oklch(0.925 0.01 78); --card-dark:oklch(0.235 0.02 62); --amber:oklch(0.62 0.13 62); }
+  :root[data-theme="dark"]{ --paper:oklch(0.185 0.014 65); --surface:oklch(0.235 0.016 65); --panel:oklch(0.262 0.017 64); --ink:oklch(0.945 0.012 82); --ink-soft:oklch(0.80 0.015 80); --ink-faint:oklch(0.685 0.015 78); --gold:oklch(0.79 0.088 72); --gold-deep:oklch(0.845 0.085 76); --gold-tint:oklch(0.295 0.032 66); --line:oklch(0.345 0.02 66); --line-soft:oklch(0.285 0.016 66); --card-dark:oklch(0.145 0.016 60); --amber:oklch(0.82 0.11 75); }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+        font-family:var(--sans); font-size:var(--t-base); line-height:var(--lh-read); }
+  ::selection{ background:var(--gold-tint); color:var(--ink); }
+  a{ color:var(--gold-deep); text-underline-offset:3px; }
+  a:focus-visible,[tabindex]:focus-visible{ outline:2px solid var(--gold-deep); outline-offset:3px; border-radius:3px; }
+
+  /* ── container ── */
+  .revista{ max-width:780px; margin:0 auto; padding:var(--sp-4) var(--sp-3) var(--sp-6); }
+  /* medida de leitura: a coluna de texto é estreita mesmo quando a página é larga */
+  .medida{ max-width:var(--medida); }
+
+  /* ══════════ CAPA ══════════ */
+  .capa{ padding:var(--sp-3) 0 var(--sp-4); }
+  .capa .selo{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); }
+  .capa h1{ font-family:var(--serif); font-weight:700; font-size:var(--t-xl);
+    line-height:var(--lh-tight); letter-spacing:-.015em; margin:var(--sp-2) 0 0; max-width:20ch; }
+  .capa .chamada{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid);
+    color:var(--ink-soft); margin:var(--sp-3) 0 0; max-width:46ch; }
+  .capa .dateline{ font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.12em;
+    text-transform:uppercase; color:var(--ink-faint); margin-top:var(--sp-4); }
+  .capa .fio{ height:4px; border-top:3px solid var(--gold); border-bottom:1px solid var(--gold);
+    margin-top:var(--sp-2); }
+
+  /* ══════════ SUMÁRIO ══════════ */
+  .sumario{ margin-top:var(--sp-5); }
+  .sumario .rot{ font-size:var(--t-xs); font-weight:700; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--ink-faint); }
+  .sumario ol{ list-style:none; counter-reset:sm; padding:0; margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line); }
+  .sumario li{ counter-increment:sm; border-bottom:1px solid var(--line-soft);
+    display:grid; grid-template-columns:2.6rem 1fr; gap:var(--sp-2); padding:var(--sp-2) 0; }
+  .sumario li::before{ content:counter(sm,decimal-leading-zero); font-family:var(--serif);
+    font-weight:700; font-size:15px; color:var(--gold); line-height:1.6; }
+  .sumario a{ font-family:var(--sans); font-weight:600; font-size:15px; line-height:1.4;
+    text-decoration:none; color:var(--ink); display:block; }
+  .sumario a:hover{ color:var(--gold-deep); }
+  .sumario .d{ font-size:var(--t-sm); color:var(--ink-faint); line-height:1.5; margin-top:2px; }
+
+  /* ══════════ MATÉRIA (seção) ══════════ */
+  .materia{ margin-top:var(--sp-6); scroll-margin-top:var(--sp-3); }
+  .materia > .titulo{ display:flex; align-items:baseline; gap:var(--sp-2); margin-bottom:var(--sp-4); }
+  .materia > .titulo .n{ font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold); }
+  .materia > .titulo h2{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.18em; text-transform:uppercase; margin:0; color:var(--ink); }
+  .materia > .titulo .fio{ flex:1; height:1px; background:var(--line); align-self:center; }
+
+  /* ── texto corrido ── */
+  .abertura{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid);
+    max-width:var(--medida); margin:0 0 var(--sp-3); }
+  .abertura b{ color:var(--gold-deep); font-weight:700; }
+  .texto{ font-family:var(--serif); font-size:var(--t-base); line-height:var(--lh-read);
+    max-width:var(--medida); margin:0 0 var(--sp-3); color:var(--ink); }
+  .texto:last-child{ margin-bottom:0; }
+  .texto b{ font-weight:700; }
+  /* capitular discreta: abre a matéria principal como revista */
+  .capitular::first-letter{ font-family:var(--serif); font-weight:700; float:left;
+    font-size:3.1em; line-height:.84; padding:6px 10px 0 0; color:var(--gold-deep); }
+
+  /* ── TRADUZ: o dispositivo central da linguagem não-técnica ──
+     Nunca deixe um termo técnico sozinho. Traduza ao lado, sem apagar a fonte. */
+  .traduz{ max-width:var(--medida); margin:var(--sp-3) 0; padding:var(--sp-2) var(--sp-3);
+    background:var(--gold-tint); border-radius:10px; border-left:3px solid var(--gold); }
+  .traduz .r{ display:block; font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); margin-bottom:var(--sp-1); }
+  .traduz p{ font-family:var(--sans); font-size:15px; line-height:1.6; margin:0; color:var(--ink); }
+
+  /* ── OLHO: frase solta que dá pausa e permite ler só os destaques ── */
+  .olho{ margin:var(--sp-5) 0; padding:var(--sp-3) 0; border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line); max-width:var(--medida); }
+  .olho p{ font-family:var(--serif); font-style:italic; font-size:var(--t-lg);
+    line-height:var(--lh-mid); margin:0; color:var(--ink); }
+  .olho .quem{ font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-faint); margin-top:var(--sp-2); display:block; }
+
+  /* ── NÚMEROS ── */
+  .numeros{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2); margin:var(--sp-4) 0; }
+  .numero{ background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:var(--sp-3); }
+  .numero .big{ font-family:var(--serif); font-size:26px; font-weight:700; color:var(--gold-deep);
+    line-height:1; letter-spacing:-.02em; }
+  .numero .lbl{ font-family:var(--sans); font-size:var(--t-sm); line-height:1.5;
+    color:var(--ink-soft); margin-top:var(--sp-1); }
+  .numero .lbl b{ color:var(--ink); }
+
+  /* ── NOTA (painel de apoio) ── */
+  .nota{ background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:var(--sp-3) var(--sp-3) calc(var(--sp-3) - 4px); margin:var(--sp-4) 0; }
+  .nota .r{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--gold-deep); }
+  .nota .texto{ margin-top:var(--sp-2); }
+  .lista{ list-style:none; padding:0; margin:var(--sp-2) 0 0; }
+  .lista li{ position:relative; padding-left:var(--sp-3); margin:var(--sp-2) 0;
+    font-family:var(--sans); font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  .lista li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px;
+    border-radius:50%; background:var(--gold); }
+  .lista li b{ color:var(--ink); }
+
+  /* ── HOJE: o bloco de ação, escuro, fim de seção ── */
+  .hoje{ background:var(--card-dark); color:oklch(0.955 0.03 85); border-radius:14px;
+    padding:var(--sp-3) var(--sp-3) calc(var(--sp-3) + 2px); margin:var(--sp-4) 0 0; }
+  .hoje .r{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--gold); }
+  .hoje p{ font-family:var(--serif); font-size:var(--t-base); line-height:1.62;
+    margin:var(--sp-2) 0 0; max-width:var(--medida); }
+  .hoje p + p{ margin-top:var(--sp-2); }
+  .hoje b{ color:oklch(0.90 0.09 82); }
+  .hoje a{ color:oklch(0.86 0.09 82); }
+
+  /* ── RECORTE (uma novidade) ── */
+  .recortes{ border-top:1px solid var(--line); }
+  .recorte{ padding:var(--sp-4) 0; border-bottom:1px solid var(--line-soft);
+    display:grid; grid-template-columns:2.4rem 1fr; gap:var(--sp-2); }
+  .recorte .ordem{ font-family:var(--serif); font-weight:700; font-size:17px; color:var(--gold);
+    line-height:1.35; }
+  .recorte h3{ font-family:var(--sans); font-weight:600; font-size:var(--t-md);
+    line-height:1.32; margin:0; letter-spacing:-.01em; max-width:34ch; }
+  .recorte .credito{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2); font-family:var(--sans); font-size:var(--t-xs); color:var(--ink-faint); }
+  /* inline-flex + line-height fixo: sem isso o emoji do selo estica a linha e desalinha o crédito */
+  .frescor{ display:inline-flex; align-items:center; line-height:1.45;
+    font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+    padding:3px 9px; border-radius:100px; white-space:nowrap; }
+  .frescor.hoje{ background:var(--gold-tint); color:var(--gold-deep); }
+  .frescor.antes{ border:1px solid var(--gold); color:var(--ink-soft); }
+  .recorte .texto{ margin-top:var(--sp-2); margin-bottom:0; }
+  .recorte .traduz{ margin:var(--sp-2) 0 0; }
+  .recorte .link{ margin-top:var(--sp-2); }
+  .recorte .link a{ font-family:var(--sans); font-size:var(--t-sm); font-weight:700;
+    text-decoration:none; border-bottom:2px solid var(--gold-tint); padding-bottom:1px; }
+  .recorte .link a:hover{ border-bottom-color:var(--gold); }
+
+  /* ── FONTES ── */
+  ol.src{ list-style:none; counter-reset:s; padding:0; margin:var(--sp-2) 0 0; }
+  ol.src li{ counter-increment:s; position:relative; padding-left:var(--sp-4);
+    margin:var(--sp-2) 0; font-family:var(--sans); font-size:var(--t-sm); line-height:1.6;
+    color:var(--ink-soft); }
+  ol.src li::before{ content:counter(s,decimal-leading-zero); position:absolute; left:0; top:0;
+    font-family:var(--serif); font-weight:700; color:var(--gold); }
+  ol.src b{ color:var(--ink); } ol.src a{ font-weight:600; }
+
+  /* ── assinatura ── */
+  .assinatura{ margin-top:var(--sp-6); padding-top:var(--sp-3); border-top:2px solid var(--gold);
+    text-align:center; font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-faint); line-height:1.9; }
+
+  /* ── telas pequenas: menos margem lateral, mesma hierarquia ── */
+  @media (max-width:520px){
+    :root{ --sp-6:60px; --sp-5:40px; }
+    .revista{ padding:var(--sp-3) 16px var(--sp-5); }
+    .recorte{ grid-template-columns:1.9rem 1fr; }
+    .capitular::first-letter{ font-size:2.7em; }
+  }
+
+  /* ── impressão / salvar como PDF pelo navegador ── */
+  @media print{
+    :root{ --paper:#fff; --surface:#fff; --panel:#faf7f0; --ink:#1a1a1a; --ink-soft:#3d3d3d;
+           --ink-faint:#5a5a5a; --line:#d8d2c4; --line-soft:#e8e4da; --card-dark:#2a2419; }
+    body{ font-size:11.5pt; }
+    .revista{ max-width:none; padding:0; }
+    .materia{ margin-top:28pt; break-inside:auto; }
+    .recorte,.nota,.hoje,.numero,.olho,.traduz{ break-inside:avoid; }
+    .sumario{ break-after:page; }
+    a{ text-decoration:none; }
+    .recorte .link a::after{ content:" (" attr(href) ")"; font-size:8pt; color:#5a5a5a; word-break:break-all; }
+  }
+
+  /* ══════════ COMPATIBILIDADE (edições 001-005) ══════════
+     Mapeia os nomes antigos para o sistema novo. Não use em edições novas. */
+  .wrap{ max-width:780px; margin:0 auto; padding:var(--sp-4) var(--sp-3) var(--sp-6); }
+  .eyebrow{ font-size:var(--t-xs); font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); }
+  h1{ font-family:var(--serif); font-weight:700; font-size:var(--t-xl); line-height:var(--lh-tight); margin:var(--sp-2) 0 var(--sp-1); }
+  .dateline{ font-size:var(--t-xs); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); }
+  .rule2{ height:4px; border-top:3px solid var(--gold); border-bottom:1px solid var(--gold); margin:var(--sp-2) 0 0; }
+  section{ scroll-margin-top:var(--sp-3); margin-top:var(--sp-6); }
+  .sechead{ display:flex; align-items:baseline; gap:var(--sp-2); margin-bottom:var(--sp-4); }
+  .sechead .n{ font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold); }
+  .sechead h2{ font-size:var(--t-xs); font-weight:700; letter-spacing:.18em; text-transform:uppercase; margin:0; }
+  .sechead .fill{ flex:1; height:1px; background:var(--line); align-self:center; }
+  .standfirst{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid); max-width:var(--medida); }
+  .standfirst b{ color:var(--gold-deep); }
+  .action{ margin-top:var(--sp-3); padding-top:var(--sp-2); border-top:1px solid var(--line); font-family:var(--sans); font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  .action b{ color:var(--ink); }
+  .fmt{ display:block; margin-top:var(--sp-1); font-size:var(--t-xs); letter-spacing:.06em; text-transform:uppercase; color:var(--gold-deep); }
+  .news{ border-top:1px solid var(--line); }
+  .item{ padding:var(--sp-4) 0; border-bottom:1px solid var(--line-soft); display:grid; grid-template-columns:2.4rem 1fr; gap:var(--sp-2); }
+  .item .num{ font-family:var(--serif); font-weight:700; color:var(--gold); font-size:17px; }
+  .item .h{ font-weight:600; font-size:var(--t-md); line-height:1.32; }
+  .item .sub{ margin-top:var(--sp-2); font-size:var(--t-xs); color:var(--ink-faint); display:flex; flex-wrap:wrap; gap:var(--sp-1) var(--sp-2); align-items:center; }
+  .fresh{ font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; padding:3px 9px; border-radius:100px; }
+  .fresh.hoje{ background:var(--gold-tint); color:var(--gold-deep); } .fresh.sem{ border:1px solid var(--gold); color:var(--ink-soft); }
+  .item .read{ margin-top:var(--sp-2); font-family:var(--serif); font-size:var(--t-base); line-height:var(--lh-read); color:var(--ink); max-width:var(--medida); }
+  .item .more{ margin-top:var(--sp-2); } .item .more a{ font-size:var(--t-sm); font-weight:700; text-decoration:none; border-bottom:2px solid var(--gold-tint); }
+  .panel{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:var(--sp-3); margin:var(--sp-4) 0; }
+  .panel .flag{ font-size:var(--t-xs); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  ul.clean{ list-style:none; padding:0; margin:var(--sp-2) 0 0; }
+  ul.clean li{ position:relative; padding-left:var(--sp-3); margin:var(--sp-2) 0; font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  ul.clean li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--gold); }
+  ul.clean li b{ color:var(--ink); }
+  .stat{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--sp-2); margin:var(--sp-4) 0; }
+  .stat .s{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:var(--sp-3); }
+  .stat .big{ font-family:var(--serif); font-size:26px; font-weight:700; color:var(--gold-deep); line-height:1; }
+  .stat .lbl{ font-size:var(--t-sm); line-height:1.5; color:var(--ink-soft); margin-top:var(--sp-1); }
+  .sop{ margin-top:var(--sp-4); background:var(--card-dark); color:oklch(0.955 0.03 85); border-radius:14px; padding:var(--sp-3); }
+  .sop .l{ font-size:var(--t-xs); font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+  .sop p{ margin:var(--sp-2) 0 0; font-family:var(--serif); font-size:var(--t-base); line-height:1.62; max-width:var(--medida); }
+  .sop b{ color:oklch(0.90 0.09 82); } .sop a{ color:oklch(0.86 0.09 82); }
+  .idea{ margin:var(--sp-4) 0; }
+  .idea .t{ font-size:var(--t-xs); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  .idea blockquote{ margin:var(--sp-2) 0 0; font-family:var(--serif); font-style:italic; font-size:var(--t-lg); line-height:var(--lh-mid); padding-left:var(--sp-3); position:relative; max-width:var(--medida); }
+  .idea blockquote::before{ content:"\201C"; position:absolute; left:-2px; top:-6px; font-size:30px; color:var(--gold); }
+  .idea .b{ font-size:15px; line-height:1.62; color:var(--ink-soft); margin-top:var(--sp-2); max-width:var(--medida); }
+  nav.toc{ display:flex; gap:var(--sp-1); overflow-x:auto; padding:var(--sp-2) 0; margin:var(--sp-3) 0 0; border-bottom:1px solid var(--line); }
+  nav.toc a{ flex:0 0 auto; font-size:var(--t-xs); font-weight:600; letter-spacing:.05em; text-transform:uppercase; text-decoration:none; color:var(--ink-soft); padding:6px 12px; border-radius:100px; border:1px solid var(--line); white-space:nowrap; }
+  nav.toc a:hover{ color:var(--gold-deep); border-color:var(--gold); }
+  .foot{ margin-top:var(--sp-6); padding-top:var(--sp-3); border-top:2px solid var(--gold); text-align:center; font-size:var(--t-xs); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); line-height:1.9; }
+</style>
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🧠 Radar André Oliveira · Edição completa</div>
+    <h1>A Amazon pôs um robô para trabalhar dentro da planilha. E abriu a vitrine de robôs prontos, menos para o pequeno</h1>
+    <p class="chamada">Hoje de manhã, a Amazon lançou documento, planilha e apresentação em que o robô de IA trabalha ao seu lado, com cursor próprio. Junto, abriu um catálogo de robôs prontos para sete setores grandes. O comércio de bairro, a clínica e a imobiliária ficaram de fora. É exatamente aí que você trabalha.</p>
+    <div class="dateline">Edição Nº 113 · segunda-feira, 30 de novembro de 2026</div>
+    <div class="fio"></div>
+  </header>
+
+  <div class="sumario">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><div><a href="#movimento">O movimento da semana</a><div class="d">O robô saiu da janela de conversa e entrou no arquivo onde o trabalho acontece.</div></div></li>
+      <li><div><a href="#novidades">As novidades da semana</a><div class="d">Amazon, Google, Figma, um site de notícias que virou tomada, e um planeta anão achado com IA.</div></div></li>
+      <li><div><a href="#territorio">Seu território: robôs, automação e encaixes</a><div class="d">Conector, robô, habilidade e pacote: o seu vocabulário virou prateleira de gigante.</div></div></li>
+      <li><div><a href="#negocio">IA aplicada a negócio</a><div class="d">O robô que prepara o acompanhamento antes de você pedir. E quem o Google cita nas respostas.</div></div></li>
+      <li><div><a href="#imagem">IA de imagem e vídeo</a><div class="d">Semana fraca de lançamentos. O sinal está no caminho de volta: as pessoas mandam mais do que recebem.</div></div></li>
+      <li><div><a href="#mundo">🌍 Para onde o mundo vai</a><div class="d">Os gigantes vendem para o prédio comercial. A loja térrea continua sem atendimento.</div></div></li>
+      <li><div><a href="#agora">⭐ Onde você deve estar agora</a><div class="d">Três movimentos para dezembro, com o primeiro passo de cada.</div></div></li>
+      <li><div><a href="#fontes">De onde veio cada informação</a><div class="d">Todos os links e o que o Radar não conseguiu confirmar.</div></div></li>
+    </ol>
+  </div>
+
+  <section class="materia" id="movimento">
+    <div class="titulo"><span class="n">01</span><h2>O movimento da semana</h2><span class="fio"></span></div>
+    <p class="abertura">Até ontem, você abria o ChatGPT numa janela e colava a resposta no seu arquivo. A partir de dezembro, na Amazon, o robô senta dentro do arquivo com você.</p>
+
+    <p class="texto capitular">Hoje às 6h02, a AWS, o braço de tecnologia da Amazon, anunciou três ferramentas novas: Quick Docs, Quick Sheets e Quick Slides. São documento, planilha e apresentação, como Word, Excel e PowerPoint. A diferença é que foram feitos para pessoas e robôs trabalharem juntos no mesmo arquivo.</p>
+    <p class="texto">O robô tem o próprio cursor. Você vê onde ele está mexendo. Ele deixa comentário, responde comentário e faz alteração marcada, que você aceita ou recusa. Se o vendedor atualiza um negócio fechado no sistema de vendas, a planilha de previsão do financeiro se atualiza sozinha, como sugestão com a fonte ao lado.</p>
+    <p class="texto">O segundo anúncio é o que interessa a você. A AWS abriu um catálogo de robôs prontos por setor: montadoras, bancos, escritórios de advocacia, laboratórios, petróleo, energia e telefonia. Cada setor ganha conectores, robôs, habilidades e pacotes prontos. Nenhum deles é varejo, clínica, imobiliária ou serviço local.</p>
+
+    <div class="traduz"><span class="r">Em português claro</span><p>Um <b>conector</b> é a tomada por onde a IA entra num sistema, como a planilha ou o sistema de vendas. Um <b>robô</b> (agente de IA) é um programa que executa uma tarefa do início ao fim sozinho. Uma <b>habilidade</b> é um passo a passo que ensina o robô a fazer um serviço específico, como redigir um contrato no modelo da empresa. O <b>pacote</b> (plugin) junta tudo isso numa caixa só. Pense numa loja de material de construção: a tomada, o eletricista, o manual e o kit fechado.</p></div>
+
+    <div class="numeros">
+      <div class="numero"><div class="big">150 mil</div><div class="lbl">funcionários da Amazon <b>já usam por mês</b> a tecnologia por trás do Quick Docs. AWS, hoje</div></div>
+      <div class="numero"><div class="big">7</div><div class="lbl">setores no <b>catálogo de robôs prontos</b>. Nenhum é pequeno comércio. AWS, hoje</div></div>
+      <div class="numero"><div class="big">500+</div><div class="lbl">fórmulas de planilha que o Quick Sheets <b>já entende</b>, as mesmas que você usa hoje. AWS, hoje</div></div>
+      <div class="numero"><div class="big">2027</div><div class="lbl">ano em que o Google passa a exigir <b>tomadas oficiais</b> para robôs no Workspace. SempreUpdate, hoje</div></div>
+    </div>
+
+    <p class="texto">Some isso ao resto da semana. O Google marcou 2027 para só aceitar robôs entrando no Gmail e no Drive pelas tomadas oficiais. O Figma abriu a dele para robôs lerem os projetos de design. Até um site de jornalismo, o Núcleo, virou tomada para você consultar as reportagens pelo seu assistente de IA. E o Tecnoblog publicou o guia "o que é MCP" para o público comum.</p>
+    <p class="texto">A leitura: o que você monta sob medida virou produto de prateleira dos gigantes. Isso não tira o seu espaço. Mostra onde ele está. A prateleira deles atende o prédio comercial. A loja térrea, a clínica e a imobiliária de Fortaleza seguem sem ninguém.</p>
+
+    <div class="olho"><p>"A Amazon vende robô pronto para banco e para petroleira. Para a padaria, a clínica e a imobiliária, quem monta sou eu."</p><div class="quem">A frase para levar à reunião</div></div>
+
+    <div class="nota">
+      <div class="r">O arco das últimas duas semanas</div>
+      <ul class="lista">
+        <li><b>Nº 096:</b> o robô que faz compras ganhou como pagar.</li>
+        <li><b>Nº 101 a 104:</b> o robô ganhou crachá, as ferramentas ganharam tomada e o Google decidiu por qual porta o robô entra no Gmail.</li>
+        <li><b>Nº 108 a 112:</b> Black Friday dos robôs. O robô comprou, o ladrão entrou pelo anúncio, as lojas grandes ameaçaram fechar a porta e o robô de atendimento prometeu o que a empresa não cumpriu.</li>
+        <li><b>Nº 113:</b> o robô entrou no arquivo de trabalho. E o catálogo de robôs prontos nasceu para a grande empresa.</li>
+      </ul>
+    </div>
+
+    <div class="hoje"><div class="r">O que isso significa para você</div><p>O seu trabalho deixa de ser "explicar o que é robô de IA". A Amazon e o Google estão fazendo isso de graça, com propaganda. O seu trabalho passa a ser montar o pacote pronto para um setor que eles não atendem, e cuidar das tomadas por onde esse robô entra.</p></div>
+  </section>
+
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades da semana</h2><span class="fio"></span></div>
+    <p class="abertura">Seis recortes. O pacote adulterado da Microsoft, o robô comprador e as lojas que barram robô já saíram nas edições 103 a 112 e não se repetem aqui.</p>
+
+    <div class="recortes">
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>A Amazon lança documento, planilha e apresentação em que o robô trabalha ao seu lado</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 6h02</span><span>AWS (Amazon), via Hacker News</span></div>
+          <p class="texto">Quick Docs entra em teste para clientes em dezembro. Quick Sheets e Quick Slides, em janeiro de 2027. O robô tem cursor próprio, deixa comentário e faz alteração que você aprova.</p>
+          <p class="texto">No mesmo anúncio: um assistente que avisa quando algo muda e já prepara a versão nova da proposta, modo de voz e, a partir de 2027, uma versão que roda parte do trabalho dentro de computadores da HP, gastando menos.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>O <b>Hacker News</b> é um mural onde programadores do mundo todo postam o que saiu. "Rodar parte no computador" quer dizer que nem tudo vai para a nuvem da Amazon. Fica mais barato, porque a IA cobra por <b>token</b>, a unidade de uso, como o minuto na conta de telefone antiga.</p></div>
+          <div class="link"><a href="https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>O Google vai exigir tomadas oficiais para robôs de IA no Workspace a partir de 2027</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 7h00</span><span>SempreUpdate</span></div>
+          <p class="texto">Pelo título, o Google vai aceitar só conectores oficiais para robôs mexerem em Gmail, Drive e Agenda. A edição 103 contou que o Google escolheu a porta. Agora a porta tem data para virar regra.</p>
+          <p class="texto">Para você, isso é prazo. Todo robô de cliente que hoje entra no Google por um atalho improvisado vai precisar mudar de porta até 2027.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxQSWNQbVZqekRwVDBxNjNqMTF6UDg2VnJhcU10NEdreVJqRzY2TW1WOVQzbllvbkhDakFwSVVoSWJBaVRFNFhha3VmM1o1RGdzcXNkX1FYeGVzMmVodWFQX3pQZ2VVX3dibk9lN1VrVDB2VEVQc0pmU0hGOVpWdGs0bE1hR0tRX1pOcXc?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>O Figma abre a gaveta de projetos para os robôs de IA lerem</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 8h05</span><span>iMasters</span></div>
+          <p class="texto">O título diz que a tomada do Figma para robôs, o Dev Mode MCP Server, mostra cores, componentes e medidas dos projetos. O robô que monta a página lê o desenho direto, sem alguém copiar medida por medida.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p><b>MCP</b> é um padrão de encaixe, como a tomada de três pinos, que faz a IA conversar com as suas ferramentas. O Figma é onde os designers desenham sites e aplicativos.</p></div>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxNWGl5QU5hMlpmZlJ0bFhxdXR5eXdiTGJuRm9kNF9hRjRfdzlsWU9FcF9nUEhKa3UtRUtuVjRtMW5NN3lCSUM5VUJtcWduOV9xOHRFTjFRQURhREkzYlF5dHVBRGNJQ0dIdFZnUkVLRllJTVZOX2dpR1M2LTl5OHdLWVpaOEVYNlg3aHhtSHdZRkYwTU9Gbm9CUjJ0YW1Qc3pLbE96NWRvNHNMTTY0WUM3elVCNA?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>Um site de jornalismo brasileiro vira tomada: você consulta as reportagens pelo seu assistente</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 8h22</span><span>Núcleo Jornalismo</span></div>
+          <p class="texto">O Núcleo anunciou que dá para acessar o conteúdo dele pelo seu robô de conversa. É um veículo pequeno fazendo o que a Amazon e o Google fazem: abrindo a própria tomada. Se um site de notícias consegue, a loja do seu cliente também consegue.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxQcnptQUozRlpJaTc4bEtQZzl0cjVmdmlWQnY1bGh2Z3cxQUtrREM0cjAzb2s3MFJaWVNiaU9xdTM2N3lOR3ZOdjBwV3pxRDg2ZWlvcUVzN1g3RVowckVHdEh2TTVVTzM1NWpmejJHWXFBSnV3ZjBJUEVWWkp1WUFlTzlLeDEzdTZ4Y3JYbzRqZ2kxWHJDaWl1cV9URWhaTjgxdlR3?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">05</div>
+        <div>
+          <h3>Um astrônomo amador e o Claude acham um candidato a planeta anão escondido em fotos de 12 anos</h3>
+          <div class="credito"><span class="frescor antes">🟡 ontem · 20h39 no mural</span><span>Joshua Wolk · Hacker News</span></div>
+          <p class="texto">Joshua Wolk achou rastros de um objeto em imagens de 2025 de um observatório no Chile. Por uma semana, não achou prova. Aí o Fable 5.2, motor novo da Anthropic, achou um erro no programa de cálculo de órbita.</p>
+          <p class="texto">Com o erro corrigido, eles testaram 49,5 bilhões de órbitas contra fotos antigas e públicas. Uma bateu. O objeto, com cerca de 590 quilômetros, estava nos arquivos desde 2013. A lição para negócio: uma pessoa com IA bem usada achou o que estava parado em arquivo público havia 12 anos.</p>
+          <div class="link"><a href="https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">06</div>
+        <div>
+          <h3>Na vitrine de lançamentos, um robô para cuidar de anúncio no Google</h3>
+          <div class="credito"><span class="frescor antes">🟡 ontem · 23h55</span><span>Product Hunt</span></div>
+          <p class="texto">O Parallel AI for Google Ads apareceu ontem no Product Hunt. O Radar só conseguiu ler o nome. A página não abriu para leitura automática. O nome indica uma IA para gerenciar campanhas no Google, território direto do seu tráfego pago.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>O <b>Product Hunt</b> é uma vitrine onde produtos novos são lançados. Estar lá não quer dizer que funciona. Quer dizer que alguém quer que você teste.</p></div>
+          <div class="link"><a href="https://www.producthunt.com/products/parallel-4">clique aqui para ler</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="materia" id="territorio">
+    <div class="titulo"><span class="n">03</span><h2>Seu território: robôs, automação e encaixes</h2><span class="fio"></span></div>
+    <p class="abertura">Leia o anúncio da Amazon com atenção e você reconhece a sua própria caixa de ferramentas: conector, robô, habilidade e pacote. É o mesmo jeito que você monta os seus times de robôs.</p>
+
+    <p class="texto">A AWS explica o catálogo com uma frase que você poderia ter escrito. O funcionário não precisa mais virar especialista em montar conector ou robô. Ele faz o trabalho para o qual foi contratado. É a sua venda, só que com o logo da Amazon.</p>
+    <p class="texto">A diferença está no público. Os parceiros do catálogo são Thomson Reuters, Morningstar, S&amp;P Global, GE Vernova e DocuSign. Fornecedor de grande empresa. Ninguém ali fala com o dono da loja de roupa de Fortaleza que vende pelo WhatsApp.</p>
+
+    <div class="traduz"><span class="r">Em português claro</span><p>Um <b>time de robôs</b> (squad de agentes) é um grupo de robôs em que cada um faz uma parte: um atende, outro consulta o estoque, outro manda o link de pagamento. A Amazon vende times prontos para setores grandes. Você monta times sob medida para setores pequenos.</p></div>
+
+    <p class="texto">A outra peça da semana é a tomada oficial do Google. Robô que entra no Gmail por atalho tem data para parar. E o susto do pacote da Microsoft adulterado, contado na edição 103, lembra o resto: tomada que ninguém conferiu é porta aberta.</p>
+
+    <div class="nota">
+      <div class="r">As tomadas que abriram nesta semana</div>
+      <ul class="lista">
+        <li><b>Amazon (AWS Quick):</b> conectores prontos para sete setores grandes.</li>
+        <li><b>Google Workspace:</b> só tomada oficial a partir de 2027.</li>
+        <li><b>Figma:</b> robô lê o desenho direto do projeto.</li>
+        <li><b>Núcleo Jornalismo:</b> um site de notícias brasileiro virou tomada.</li>
+      </ul>
+    </div>
+
+    <div class="hoje"><div class="r">O que isso significa para você</div><p>Tenha uma lista das tomadas que cada robô seu usa, e de quem é a chave de cada uma. Quando o cliente perguntar "isso vai parar de funcionar em 2027?", você responde na hora. Quem responde na hora é quem fica com o contrato.</p></div>
+  </section>
+
+  <section class="materia" id="negocio">
+    <div class="titulo"><span class="n">04</span><h2>IA aplicada a negócio</h2><span class="fio"></span></div>
+    <p class="abertura">Há uma frase escondida no meio do anúncio da Amazon que é o seu produto de acompanhamento de cliente. O assistente percebe o que mudou e prepara a próxima tarefa antes de você pedir.</p>
+
+    <p class="texto">Exemplo da própria AWS: chegou um e-mail do cliente que muda a proposta. O robô já deixa pronta a versão nova do slide para você revisar. É acompanhamento de cliente, só que feito por um robô dentro do arquivo.</p>
+    <p class="texto">No YouTube da semana, o mesmo assunto em versão brasileira. Um tutorial de acompanhamento com IA no Kommo, sistema de vendas muito usado por aqui, passou de 19 mil visualizações. Outros cinco vídeos ensinam a fazer o mesmo pelo WhatsApp. A procura existe.</p>
+
+    <div class="traduz"><span class="r">Em português claro</span><p><b>Follow-up</b> é o acompanhamento: a mensagem que você manda depois do orçamento para o cliente não esfriar. É o vendedor de loja de móveis que liga na semana seguinte perguntando se você mediu a sala.</p></div>
+
+    <p class="texto">A outra frente é aparecer nas respostas da IA. O iMasters publicou ontem um texto sobre como o Google escolhe quais sites cita no resumo de IA que aparece no topo da busca. O Monitor Mercantil resumiu o problema no título: a IA acabou com o clique fácil.</p>
+
+    <div class="olho"><p>"O Google responde antes do clique. Quem não é citado na resposta não existe para quem perguntou."</p><div class="quem">Para a conversa com quem vive de tráfego</div></div>
+
+    <div class="hoje"><div class="r">O que isso significa para você</div><p>Você já tem as duas peças: o acompanhamento automático e o trabalho de busca. A Amazon mostrou como embalar a primeira, como robô que prepara a próxima tarefa sozinho. Venda assim: "o orçamento que esfria ganha alguém cuidando, todo dia, sem você lembrar".</p></div>
+  </section>
+
+  <section class="materia" id="imagem">
+    <div class="titulo"><span class="n">05</span><h2>IA de imagem e vídeo</h2><span class="fio"></span></div>
+    <p class="abertura">Semana sem lançamento grande de gerar imagem ou vídeo no sinal do Radar. A notícia mais nova é sobre o caminho que essas imagens fazem na rede.</p>
+
+    <p class="texto">Hoje de madrugada, a Unite.AI publicou um estudo da Ericsson, fabricante de equipamento de telefonia. Pelo título, o tráfego de IA generativa ainda é pequeno, mas pesa mais na subida do que na descida. Ou seja: as pessoas mandam muita foto e vídeo para a IA trabalhar.</p>
+    <p class="texto">É como uma lavanderia. Antes, o cliente só buscava roupa pronta. Agora ele também leva o saco cheio. Para quem trabalha com conteúdo, isso confirma o uso real: o cliente usa a própria foto do produto como ponto de partida.</p>
+
+    <div class="traduz"><span class="r">Em português claro</span><p><b>IA generativa</b> é a IA que cria coisa nova, como texto, imagem ou vídeo, em vez de só classificar. <b>Subida</b> é o que sai do seu celular para a internet. <b>Descida</b> é o que chega.</p></div>
+
+    <p class="texto">No YouTube, o vídeo "pedi para uma IA montar um negócio, rodar anúncio e trazer cliente em 20 minutos" passou de 300 mil visualizações. É promessa de título, não prova. Mas mostra o que o público quer ver: imagem, anúncio e venda no mesmo fluxo.</p>
+
+    <div class="hoje"><div class="r">O que isso significa para você</div><p>Sem novidade de ferramenta, a semana favorece processo. Monte o fluxo "foto do celular do cliente vira anúncio pronto" com o que você já usa. É o que o vídeo de 300 mil visualizações promete. Você entrega de verdade.</p></div>
+  </section>
+
+  <section class="materia" id="mundo">
+    <div class="titulo"><span class="n">06</span><h2>🌍 Para onde o mundo vai</h2><span class="fio"></span></div>
+    <p class="abertura">Os gigantes estão construindo para o prédio comercial de 40 andares. A loja térrea da esquina continua sem atendimento. Esse é o espaço em aberto.</p>
+
+    <p class="texto">Três sinais da semana apontam na mesma direção. A Exame contou, segunda passada, que empresas brasileiras desafiam o domínio estrangeiro no mercado de automação. O Valor ouviu um executivo que prevê forte adoção de pagamento feito por robô em até cinco anos. E a Bloomberg Línea mostrou robôs como o Muse caçando desconto para o consumidor, enquanto as empresas erguem barreiras.</p>
+    <p class="texto">Junte com o catálogo da Amazon. O robô pronto chegou para quem tem orçamento de grande empresa. O consumidor já usa robô para comprar. No meio, o pequeno negócio não tem nem o robô que atende nem o preparo para receber o robô que compra.</p>
+
+    <div class="traduz"><span class="r">Em português claro</span><p><b>FinOps de IA</b>, tema de um texto da Microsoft na sexta, é controlar quanto a empresa gasta com IA, como quem acompanha a conta de luz no fim do mês. Grande empresa já tem gente para isso. Pequena não tem, e vai precisar.</p></div>
+
+    <p class="texto">Para quem está na primeira empresa, o planeta anão da seção 02 é a melhor lição da semana. Uma pessoa, com IA bem usada e paciência, achou o que estava esquecido em arquivo público. O equivalente no negócio é a conversa de WhatsApp parada, o orçamento esquecido, o cliente que não voltou.</p>
+
+    <div class="nota">
+      <div class="r">Espaços em aberto, pelo sinal da semana</div>
+      <ul class="lista">
+        <li><b>Robô pronto por setor pequeno:</b> a Amazon fez para sete setores grandes. Ninguém fez para clínica, imobiliária ou loja.</li>
+        <li><b>Troca de tomada até 2027:</b> todo robô ligado ao Google por atalho vai precisar migrar.</li>
+        <li><b>Conta de IA do pequeno:</b> alguém precisa dizer quanto o robô custa e quanto devolve.</li>
+      </ul>
+    </div>
+
+    <div class="hoje"><div class="r">O que isso significa para você</div><p>A primeira empresa não precisa inventar tecnologia. Precisa pegar o que os gigantes acabaram de embalar para o prédio grande e adaptar para a loja térrea, num setor que você conhece. Escolha um setor. Um só.</p></div>
+  </section>
+
+  <section class="materia" id="agora">
+    <div class="titulo"><span class="n">07</span><h2>⭐ Onde você deve estar agora</h2><span class="fio"></span></div>
+    <p class="abertura">Cruzando a semana com o que você já entrega, aparecem três movimentos. Eles saem do arco da Black Friday, em que o robô comprou e prometeu, e entram em dezembro: o robô agora trabalha dentro do arquivo do cliente.</p>
+
+    <p class="texto"><b>Movimento 1: o catálogo da esquina.</b> Faça para um setor pequeno o que a Amazon fez para sete setores grandes. Um pacote com nome, preço e três robôs prontos: o que atende no WhatsApp, o que acompanha o orçamento e o que agenda. Sempre o mesmo pacote, só ajustado de cliente para cliente.</p>
+    <p class="texto">Por que você: junta atendimento, IA de conversa, acompanhamento e times de robôs, que você já monta. Por que agora: a Amazon acabou de ensinar o mercado que "robô pronto por setor" é produto. Você aproveita a explicação de graça.</p>
+
+    <div class="traduz"><span class="r">Em português claro</span><p>Um pacote vende melhor que um projeto sob medida. É a diferença entre o pedreiro que faz orçamento caso a caso e a construtora que vende o apartamento de planta, com preço na parede. O cliente entende o que leva antes de comprar.</p></div>
+
+    <div class="hoje"><div class="r">O primeiro passo, esta semana</div><p>Olhe seus clientes e projetos dos últimos seis meses. Escolha o setor que mais se repete. Liste as cinco tarefas que mais tomam tempo nele. Escolha três que você já resolveu com robô. Dê um nome ao pacote, escreva uma página com o que ele faz e um preço. Mostre para dois donos desse setor até sexta.</p></div>
+
+    <p class="texto"><b>Movimento 2: o robô que cuida do orçamento dentro da planilha do dono.</b> O pequeno negócio já vive em planilha do Google. Monte um robô que lê toda manhã a planilha de orçamentos e acha os que estão sem resposta há mais de três dias. Ele escreve a mensagem de acompanhamento no WhatsApp e espera o dono aprovar.</p>
+    <p class="texto">Por que você: é acompanhamento, automação e vendas no mesmo entregável. Por que agora: a Amazon vai vender exatamente isso, o robô que prepara a próxima tarefa, para grande empresa a partir de janeiro. Você entrega para o pequeno em dezembro, na planilha que ele já tem.</p>
+
+    <div class="hoje"><div class="r">O primeiro passo, esta semana</div><p>Peça a um cliente a planilha ou a lista de orçamentos de novembro. Conte quantos ficaram sem retorno e some o valor. Esse número é o seu argumento. Monte o robô usando só a tomada oficial do Google, rode por cinco dias úteis com aprovação do dono, e conte quantos orçamentos voltaram a andar.</p></div>
+
+    <p class="texto"><b>Movimento 3: a revisão das tomadas antes de 2027.</b> Um serviço curto e com prazo: listar todo robô do cliente, por qual tomada ele entra em cada sistema, se a tomada é oficial e quem tem a chave. Sai com um mapa de uma página e a lista do que precisa mudar até 2027.</p>
+    <p class="texto">Por que você: você monta robôs e conhece as tomadas por dentro. Por que agora: o Google deu a data e o caso do pacote adulterado da Microsoft ainda está fresco. É a porta de entrada para os Movimentos 1 e 2, porque quem revisa a casa é chamado para reformar.</p>
+
+    <div class="traduz"><span class="r">Em português claro</span><p>É a vistoria do eletricista antes da mudança de padrão da companhia de luz. Ele passa de cômodo em cômodo, vê quais tomadas são antigas e entrega a lista do que trocar. Ninguém gosta de pagar pela vistoria, mas todo mundo paga quando tem prazo.</p></div>
+
+    <div class="hoje"><div class="r">O primeiro passo, esta semana</div><p>Faça a revisão primeiro nos seus próprios times de robôs. Numa planilha com quatro colunas: robô, sistema em que entra, se a tomada é oficial e quem tem a chave. Use esse mapa como modelo. Ofereça a mesma revisão a um cliente que usa Gmail ou Drive, com prazo de entrega de uma semana.</p></div>
+  </section>
+
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">08</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="abertura">Todos os links, com horário de Brasília. Títulos em inglês vêm com a tradução entre parênteses.</p>
+
+    <ol class="src">
+      <li>🟢 hoje, 6h02 (horário em que apareceu no Hacker News) — <b>"AWS Quick's new AI-native productivity tools transform how work gets done"</b> ("As novas ferramentas de produtividade com IA do AWS Quick mudam o jeito de trabalhar"), AWS, lida na íntegra · <a href="https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work">clique aqui</a></li>
+      <li>🟢 hoje, 8h44 — <b>"Amazon (AMZN) lança rivais de Word e Docs com agentes de IA"</b>, ADVFN (só o título) · <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQcURkNkhDWGdlX25NOXl2blExeXdrRHFqaE5rWmlaUU1MVjNhNFZCbTBXdmJGX3RlU01DUjV2U05QN0poT1RsbmtvQ3Y4S3JFMHhVSVdYVEV1TDhlZTFlemlJYzBVMkhVTDVxcG8zRlZPOXVualpCMjFvaE43SmliTTBBMWdWMzJWZ3JkSEN5eHd3dlJNbGREdkxVLVZla2drY08tdjl3?oc=5">clique aqui</a></li>
+      <li>🟢 hoje, 7h00 — <b>"Google exige servidores MCP oficiais para agentes de IA no Workspace a partir de 2027"</b>, SempreUpdate (só o título) · <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxQSWNQbVZqekRwVDBxNjNqMTF6UDg2VnJhcU10NEdreVJqRzY2TW1WOVQzbllvbkhDakFwSVVoSWJBaVRFNFhha3VmM1o1RGdzcXNkX1FYeGVzMmVodWFQX3pQZ2VVX3dibk9lN1VrVDB2VEVQc0pmU0hGOVpWdGs0bE1hR0tRX1pOcXc?oc=5">clique aqui</a></li>
+      <li>🟢 hoje, 8h05 — <b>"Dev Mode MCP Server do Figma expõe variáveis, componentes e specs de design para agentes de IA"</b>, iMasters (só o título) · <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxNWGl5QU5hMlpmZlJ0bFhxdXR5eXdiTGJuRm9kNF9hRjRfdzlsWU9FcF9nUEhKa3UtRUtuVjRtMW5NN3lCSUM5VUJtcWduOV9xOHRFTjFRQURhREkzYlF5dHVBRGNJQ0dIdFZnUkVLRllJTVZOX2dpR1M2LTl5OHdLWVpaOEVYNlg3aHhtSHdZRkYwTU9Gbm9CUjJ0YW1Qc3pLbE96NWRvNHNMTTY0WUM3elVCNA?oc=5">clique aqui</a></li>
+      <li>🟢 hoje, 8h22 — <b>"Você agora pode acessar o Núcleo em seu chatbot de IA"</b>, Núcleo Jornalismo (só o título) · <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxQcnptQUozRlpJaTc4bEtQZzl0cjVmdmlWQnY1bGh2Z3cxQUtrREM0cjAzb2s3MFJaWVNiaU9xdTM2N3lOR3ZOdjBwV3pxRDg2ZWlvcUVzN1g3RVowckVHdEh2TTVVTzM1NWpmejJHWXFBSnV3ZjBJUEVWWkp1WUFlTzlLeDEzdTZ4Y3JYbzRqZ2kxWHJDaWl1cV9URWhaTjgxdlR3?oc=5">clique aqui</a></li>
+      <li>🟡 sexta, 27 de novembro, 17h39 — <b>"O que é MCP? Saiba para que serve o padrão de inteligência artificial"</b>, Tecnoblog (só o título) · <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxNb01ZdE5nSW5USHVOSElJcE5pZFZCVlhzUDVxbnB2dk85MlFRTWdtbjhPUDhmbEpmNFYtNmZUeGxPTlRoMGYzVTBMWWdoSmtsQTRpTnh6NHRnd0psU1pLWXd4N1JqUFhpd2h4WEJkSktEX3VYUnVNamYzdmdfcUp1bXZTWER6NlRUMUdNT1Z1RkMzUXBVYnJoVUlKcmdLMnplQmc?oc=5">clique aqui</a></li>
+      <li>🟡 domingo, 29 de novembro, 20h39 (horário em que apareceu no Hacker News) — <b>"Claude and I found a dwarf planet candidate"</b> ("O Claude e eu achamos um candidato a planeta anão"), Joshua Wolk, lida na íntegra · <a href="https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate">clique aqui</a></li>
+      <li>🟡 domingo, 29 de novembro, 23h55 — <b>Parallel AI for Google Ads</b> ("IA Parallel para Google Ads"), Product Hunt (só o nome; a página bloqueou a leitura) · <a href="https://www.producthunt.com/products/parallel-4">clique aqui</a></li>
+      <li>🟡 domingo, 29 de novembro, 10h30 — <b>"AI Overviews: como o Google escolhe os links citados"</b>, iMasters (só o título) · <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPRDQ2MGFOUFFjRTBVNVJPNTI5VE41eGNBSXg5dHI2Wk90Ui1Nc00wTWZSX3dHbklUR2dDSmpjZVRoS1pTU2ZuZkE3VUo5eEtRdzFDUjhRVklFd0F3ZEpHbE1iSThLZk1uZjR6Ry03Zi0zZjYzMWNraFVyVHRCc2pzYllOcTV4dURQR3NHM1YwV2lVNTd2dWhESzFtbGlPY001clRKeW00bU50T1Ey?oc=5">clique aqui</a></li>
+      <li>🟡 18 de novembro — <b>"A IA acabou com o clique fácil, e sua empresa pode ser a próxima"</b>, Monitor Mercantil (só o título) · <a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxQRUVneEd3SkM5cktDalZhWjU4MkdzNkJiSG1MdEF2bk5iTFdjekw4dHRNTEc5TXpsLS1lcnFaX29VLVdGS2duaTIwdkZYamNFZnlaYm04YTBjZG44YUt2VmFpZHhRMnVpelNVbGczdnVJeC1QN2RWMk9OaktHQzREVWgybXk2RkNsYTQ3LWt4bEtDUGdJR19XTmFTUkc?oc=5">clique aqui</a></li>
+      <li>🟢 hoje, 4h38 — <b>"Ericsson constata que o tráfego de IA generativa é reduzido, mas mais intenso no sentido de subida"</b>, Unite.AI (só o título) · <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxQdmtyY2gwbklJRnlud1c0WTRLeXJGdHBIZWdXYld3ZFJsaU9rSS0yN1BSN2lzTkkzM053RXJRaTBvMlhVOUk0MF9UNlc3aGZ0SUtGakpzR1JpUWRsRzNKcjlwcDZpZnI4VlRsR3laWEN4ajBTUW5SZzRWaWRCRFNMUF9hbHFSdW84ZWFfVkN3?oc=5">clique aqui</a></li>
+      <li>🟡 domingo, 29 de novembro, 9h31 — <b>"Agentes como o Muse caçam descontos e cortam gastos, mas empresas já erguem barreiras"</b>, Bloomberg Línea Brasil (só o título) · <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxOdE9MT1hJU2tTQVVWN0gtUEhUTWdnVlJ6ZDlnOXdyb280VTRZTGJNNFlCOFhlblFyelFvSXU2ZnVHZkhNeFY1MHJaMVFNRkUtVkhQVWtyWWlLU3IwY0JwN3FKRFNxVGYyaVJqUE1TejlEcnhiVTROR2t0M3BhZl81X0hPdkpVbUQw?oc=5">clique aqui</a></li>
+      <li>🟡 domingo, 29 de novembro, 6h00 — <b>"Pagamentos via agentes de IA deve ter forte adoção em até cinco anos, diz executivo"</b>, Valor Econômico (só o título) · <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxQLTdEQTUxeEE0Um1DYk1IWFRDT2hiNjY3aEtKbEd0bDJIVFQxc3kwX0NTVVNBSThtcWUwc3BTWDlpbU9qS1c1U3BHZkgtTDhnWmt2YXJkcUtRUDJ5bzVJZEw5WWVXWVA2Z2wxR2xHdEZtT3NLaEg0ZC16T1ZnajhsVXd2ay00T1A1Mkd1Rk1EOTdkQnJNQ1pNT0VMLUYtU3pJSUFWZnZBaVRhdl9SeTZ2Rmp6S05RUQ?oc=5">clique aqui</a></li>
+      <li>🟡 sexta, 27 de novembro, 13h48 — <b>"Da experimentação à escala: FinOps de IA ajuda empresas a maximizar o valor dos investimentos em inteligência artificial"</b>, Microsoft Source (só o título) · <a href="https://news.google.com/rss/articles/CBMingJBVV95cUxNbFZsaUpXaVdCanNjb2ZxSENITDFJVnR5VjE5c0MzZk5ZaVA1SzZHNTVmVUstU1RYSlFvamhjak5rVlh2OFFZY2hMTlliOE9WMnNkYThUd2JudXBYOWgtTnNJNnRQYXVCTHFyM204cTRkaDZUdmFHZnVEeXJOVTQ2UG5oc0ZIdUZoTFlHenVDTFlnTEQ3ZnpMV3JudDFBTWJ1al9haUNqMVV3OEJWenhLRG9tMmRYdDVTNXVmRy13UHhZLUhwZXRQRHo0TWtYemg5NjFxQ2pidl81SFJfY1NuaF80cjZVUmV2VVNaVWlyT3d5N1IwSHpndVpwVFhsVVR4bE5ldE9iTUd2MWROMVlhX09FRTRSODZVc1p4a3BB?oc=5">clique aqui</a></li>
+      <li>🟡 segunda, 23 de novembro, 13h06 — <b>"Empresas brasileiras desafiam domínio estrangeiro no mercado de automação"</b>, Exame (só o título) · <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNRExfVkhzZXgzMDNXaHFaM1labzRlM2V4blNGcTJDNmFSdlNxR3oyMmVqZzdLYWVmdFVYZ3lVbnJGU0dacV9XMUtnUk5NaVVqQUFJdUUxY3VsWDJ5Snoyek1rcXlYUVdicHo3bTMzblhjNDVnVnVwLVBQa1hPMkNYbkk3c1JZWjVwQ0FVMDZWRi1FSGlHeWhKei1fM1ROeG1YaktfQTFRU0dEUFVqUVJn?oc=5">clique aqui</a></li>
+      <li>YouTube — <b>"Kommo CRM | Follow-up com IA - [SUA OPERAÇÃO NO AUTOMÁTICO] em 7 minutos"</b>, RBMIDIA, 19.213 visualizações · <a href="https://www.youtube.com/watch?v=2jbWT5-oAoU">clique aqui</a></li>
+      <li>YouTube — <b>"Follow-up Automático no WhatsApp com IA: O CRM que Responde, Agenda e Não Deixa Lead Esfriar"</b>, Mário Jorge, 308 visualizações · <a href="https://www.youtube.com/watch?v=iYFUtP91q4I">clique aqui</a></li>
+      <li>YouTube — <b>"I asked an AI to build an online business, run ads, and get me clients (all in 20 minutes)"</b> ("Pedi para uma IA montar um negócio on-line, rodar anúncios e trazer clientes, tudo em 20 minutos"), Hora de Negócios, 303.425 visualizações · <a href="https://www.youtube.com/watch?v=_8jmnIx8548">clique aqui</a></li>
+      <li>YouTube — <b>"Fable 5.2: o que a nova inteligência artificial da Anthropic é capaz de fazer na prática"</b>, InvestNews BR, 353.414 visualizações · <a href="https://www.youtube.com/watch?v=TXzL1tGkQxI">clique aqui</a></li>
+    </ol>
+
+    <div class="traduz"><span class="r">O que não deu para confirmar — leia antes de usar</span>
+      <p><b>Lidos na íntegra:</b> só o anúncio da AWS e o texto do planeta anão. Todo o resto veio pelo título, porque os links do Google News não abriram o texto original e o Product Hunt bloqueou a leitura.</p>
+      <p><b>Google e 2027:</b> o Radar não sabe a data exata, quais produtos entram na regra nem o que acontece com quem não migrar. "Robô por atalho vai parar" é leitura do Radar a partir do título.</p>
+      <p><b>AWS Quick:</b> os números (150 mil funcionários, 500 fórmulas, sete setores) são da própria Amazon. O anúncio não traz preço, não diz se o produto estará no Brasil nem em português. Docs em teste em dezembro, Sheets e Slides em janeiro, pela própria AWS.</p>
+      <p><b>Planeta anão:</b> é um candidato, não uma descoberta confirmada. O próprio autor diz que o tamanho pode variar entre 462 e 707 quilômetros e que o objeto ainda não tem designação oficial.</p>
+      <p><b>Parallel AI for Google Ads:</b> o Radar não sabe o que o produto faz além do nome, nem preço ou qualidade.</p>
+      <p><b>Ericsson:</b> a leitura "as pessoas mandam mais foto e vídeo para a IA" é interpretação do Radar a partir do título.</p>
+      <p><b>Os três movimentos da seção 07 são sugestão do Radar, não notícia.</b> Prazos como "até sexta" e "cinco dias úteis" são propostas.</p>
+      <p><b>Ficou de fora:</b> o pacote adulterado da Microsoft (já na 103, 107 e 110), o robô comprador da Black Friday (InvestNews, já no arco 108 a 112), a conta suspensa na Apple, o emulador de máquina antiga, o Sudoku, o Ozempic, as bactérias em Marte, o corte de placas de vídeo da Nvidia e o estudo sobre motores em laço, sem ligação direta com o seu terreno. No Product Hunt, os outros nove lançamentos não têm relação com IA de negócio pelo nome. Os assuntos do Google Trends (13º salário, feriado de dezembro, futebol, TV) não têm ligação com IA.</p>
+    </div>
+  </section>
+
+  <div class="assinatura">Radar André Oliveira · Nº 113 · segunda-feira, 30 de novembro de 2026<br>Próxima edição: Pulso de terça-feira, 1º de dezembro</div>
+</div>
+
+</body>
+</html>
