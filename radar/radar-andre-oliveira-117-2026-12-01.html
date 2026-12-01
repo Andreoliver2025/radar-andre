@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Radar André Oliveira Nº 117 · O motor da IA virou artigo de prateleira. O dinheiro agora está em saber em que negócio ligar</title>
+<style>
+  /* ============================================================
+     RADAR ANDRÉ OLIVEIRA — SISTEMA EDITORIAL "REVISTA"  v2
+     Princípios:
+     1. UMA escala tipográfica (não seis tamanhos avulsos)
+     2. Medida de leitura ~62 caracteres — a coluna estreita é o que faz parecer revista
+     3. Respiro em degraus: seção respira 4x mais que bloco
+     4. Serifa no texto longo, sans nos rótulos — o contraste é a linguagem de revista
+     5. Todo jargão tem tradução ao lado (.traduz), nunca solto
+     6. WCAG AA em todos os pares de cor, claro e escuro
+     ============================================================ */
+  :root{
+    /* — cor — */
+    --paper:oklch(0.977 0.008 85); --surface:oklch(0.993 0.006 85); --panel:oklch(0.958 0.013 80);
+    --ink:oklch(0.235 0.012 68); --ink-soft:oklch(0.435 0.015 68); --ink-faint:oklch(0.545 0.014 70);
+    --gold:oklch(0.68 0.086 67); --gold-deep:oklch(0.515 0.09 60); --gold-tint:oklch(0.947 0.03 82);
+    --line:oklch(0.875 0.015 78); --line-soft:oklch(0.925 0.01 78);
+    --card-dark:oklch(0.235 0.02 62); --amber:oklch(0.62 0.13 62);
+    --shadow:0 8px 30px oklch(0.55 0.05 65 / 0.10);
+
+    /* — tipografia — */
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --lh-tight:1.22; --lh-mid:1.45; --lh-read:1.72;
+
+    /* — espaço (degraus, não valores avulsos) — */
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+
+    /* — medida de leitura — */
+    --medida:62ch;
+  }
+  @media (prefers-color-scheme:dark){ :root{
+    --paper:oklch(0.185 0.014 65); --surface:oklch(0.235 0.016 65); --panel:oklch(0.262 0.017 64);
+    --ink:oklch(0.945 0.012 82); --ink-soft:oklch(0.80 0.015 80); --ink-faint:oklch(0.685 0.015 78);
+    --gold:oklch(0.79 0.088 72); --gold-deep:oklch(0.845 0.085 76); --gold-tint:oklch(0.295 0.032 66);
+    --line:oklch(0.345 0.02 66); --line-soft:oklch(0.285 0.016 66);
+    --card-dark:oklch(0.145 0.016 60); --amber:oklch(0.82 0.11 75);
+    --shadow:0 8px 30px oklch(0 0 0 / 0.45);
+  }}
+  :root[data-theme="light"]{ --paper:oklch(0.977 0.008 85); --surface:oklch(0.993 0.006 85); --panel:oklch(0.958 0.013 80); --ink:oklch(0.235 0.012 68); --ink-soft:oklch(0.435 0.015 68); --ink-faint:oklch(0.545 0.014 70); --gold:oklch(0.68 0.086 67); --gold-deep:oklch(0.515 0.09 60); --gold-tint:oklch(0.947 0.03 82); --line:oklch(0.875 0.015 78); --line-soft:oklch(0.925 0.01 78); --card-dark:oklch(0.235 0.02 62); --amber:oklch(0.62 0.13 62); }
+  :root[data-theme="dark"]{ --paper:oklch(0.185 0.014 65); --surface:oklch(0.235 0.016 65); --panel:oklch(0.262 0.017 64); --ink:oklch(0.945 0.012 82); --ink-soft:oklch(0.80 0.015 80); --ink-faint:oklch(0.685 0.015 78); --gold:oklch(0.79 0.088 72); --gold-deep:oklch(0.845 0.085 76); --gold-tint:oklch(0.295 0.032 66); --line:oklch(0.345 0.02 66); --line-soft:oklch(0.285 0.016 66); --card-dark:oklch(0.145 0.016 60); --amber:oklch(0.82 0.11 75); }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+        font-family:var(--sans); font-size:var(--t-base); line-height:var(--lh-read); }
+  ::selection{ background:var(--gold-tint); color:var(--ink); }
+  a{ color:var(--gold-deep); text-underline-offset:3px; }
+  a:focus-visible,[tabindex]:focus-visible{ outline:2px solid var(--gold-deep); outline-offset:3px; border-radius:3px; }
+
+  /* ── container ── */
+  .revista{ max-width:780px; margin:0 auto; padding:var(--sp-4) var(--sp-3) var(--sp-6); }
+  /* medida de leitura: a coluna de texto é estreita mesmo quando a página é larga */
+  .medida{ max-width:var(--medida); }
+
+  /* ══════════ CAPA ══════════ */
+  .capa{ padding:var(--sp-3) 0 var(--sp-4); }
+  .capa .selo{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); }
+  .capa h1{ font-family:var(--serif); font-weight:700; font-size:var(--t-xl);
+    line-height:var(--lh-tight); letter-spacing:-.015em; margin:var(--sp-2) 0 0; max-width:20ch; }
+  .capa .chamada{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid);
+    color:var(--ink-soft); margin:var(--sp-3) 0 0; max-width:46ch; }
+  .capa .dateline{ font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.12em;
+    text-transform:uppercase; color:var(--ink-faint); margin-top:var(--sp-4); }
+  .capa .fio{ height:4px; border-top:3px solid var(--gold); border-bottom:1px solid var(--gold);
+    margin-top:var(--sp-2); }
+
+  /* ══════════ SUMÁRIO ══════════ */
+  .sumario{ margin-top:var(--sp-5); }
+  .sumario .rot{ font-size:var(--t-xs); font-weight:700; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--ink-faint); }
+  .sumario ol{ list-style:none; counter-reset:sm; padding:0; margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line); }
+  .sumario li{ counter-increment:sm; border-bottom:1px solid var(--line-soft);
+    display:grid; grid-template-columns:2.6rem 1fr; gap:var(--sp-2); padding:var(--sp-2) 0; }
+  .sumario li::before{ content:counter(sm,decimal-leading-zero); font-family:var(--serif);
+    font-weight:700; font-size:15px; color:var(--gold); line-height:1.6; }
+  .sumario a{ font-family:var(--sans); font-weight:600; font-size:15px; line-height:1.4;
+    text-decoration:none; color:var(--ink); display:block; }
+  .sumario a:hover{ color:var(--gold-deep); }
+  .sumario .d{ font-size:var(--t-sm); color:var(--ink-faint); line-height:1.5; margin-top:2px; }
+
+  /* ══════════ MATÉRIA (seção) ══════════ */
+  .materia{ margin-top:var(--sp-6); scroll-margin-top:var(--sp-3); }
+  .materia > .titulo{ display:flex; align-items:baseline; gap:var(--sp-2); margin-bottom:var(--sp-4); }
+  .materia > .titulo .n{ font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold); }
+  .materia > .titulo h2{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.18em; text-transform:uppercase; margin:0; color:var(--ink); }
+  .materia > .titulo .fio{ flex:1; height:1px; background:var(--line); align-self:center; }
+
+  /* ── texto corrido ── */
+  .abertura{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid);
+    max-width:var(--medida); margin:0 0 var(--sp-3); }
+  .abertura b{ color:var(--gold-deep); font-weight:700; }
+  .texto{ font-family:var(--serif); font-size:var(--t-base); line-height:var(--lh-read);
+    max-width:var(--medida); margin:0 0 var(--sp-3); color:var(--ink); }
+  .texto:last-child{ margin-bottom:0; }
+  .texto b{ font-weight:700; }
+  /* capitular discreta: abre a matéria principal como revista */
+  .capitular::first-letter{ font-family:var(--serif); font-weight:700; float:left;
+    font-size:3.1em; line-height:.84; padding:6px 10px 0 0; color:var(--gold-deep); }
+
+  /* ── TRADUZ: o dispositivo central da linguagem não-técnica ──
+     Nunca deixe um termo técnico sozinho. Traduza ao lado, sem apagar a fonte. */
+  .traduz{ max-width:var(--medida); margin:var(--sp-3) 0; padding:var(--sp-2) var(--sp-3);
+    background:var(--gold-tint); border-radius:10px; border-left:3px solid var(--gold); }
+  .traduz .r{ display:block; font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); margin-bottom:var(--sp-1); }
+  .traduz p{ font-family:var(--sans); font-size:15px; line-height:1.6; margin:0; color:var(--ink); }
+
+  /* ── OLHO: frase solta que dá pausa e permite ler só os destaques ── */
+  .olho{ margin:var(--sp-5) 0; padding:var(--sp-3) 0; border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line); max-width:var(--medida); }
+  .olho p{ font-family:var(--serif); font-style:italic; font-size:var(--t-lg);
+    line-height:var(--lh-mid); margin:0; color:var(--ink); }
+  .olho .quem{ font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-faint); margin-top:var(--sp-2); display:block; }
+
+  /* ── NÚMEROS ── */
+  .numeros{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2); margin:var(--sp-4) 0; }
+  .numero{ background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:var(--sp-3); }
+  .numero .big{ font-family:var(--serif); font-size:26px; font-weight:700; color:var(--gold-deep);
+    line-height:1; letter-spacing:-.02em; }
+  .numero .lbl{ font-family:var(--sans); font-size:var(--t-sm); line-height:1.5;
+    color:var(--ink-soft); margin-top:var(--sp-1); }
+  .numero .lbl b{ color:var(--ink); }
+
+  /* ── NOTA (painel de apoio) ── */
+  .nota{ background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:var(--sp-3) var(--sp-3) calc(var(--sp-3) - 4px); margin:var(--sp-4) 0; }
+  .nota .r{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--gold-deep); }
+  .nota .texto{ margin-top:var(--sp-2); }
+  .lista{ list-style:none; padding:0; margin:var(--sp-2) 0 0; }
+  .lista li{ position:relative; padding-left:var(--sp-3); margin:var(--sp-2) 0;
+    font-family:var(--sans); font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  .lista li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px;
+    border-radius:50%; background:var(--gold); }
+  .lista li b{ color:var(--ink); }
+
+  /* ── HOJE: o bloco de ação, escuro, fim de seção ── */
+  .hoje{ background:var(--card-dark); color:oklch(0.955 0.03 85); border-radius:14px;
+    padding:var(--sp-3) var(--sp-3) calc(var(--sp-3) + 2px); margin:var(--sp-4) 0 0; }
+  .hoje .r{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--gold); }
+  .hoje p{ font-family:var(--serif); font-size:var(--t-base); line-height:1.62;
+    margin:var(--sp-2) 0 0; max-width:var(--medida); }
+  .hoje p + p{ margin-top:var(--sp-2); }
+  .hoje b{ color:oklch(0.90 0.09 82); }
+  .hoje a{ color:oklch(0.86 0.09 82); }
+
+  /* ── RECORTE (uma novidade) ── */
+  .recortes{ border-top:1px solid var(--line); }
+  .recorte{ padding:var(--sp-4) 0; border-bottom:1px solid var(--line-soft);
+    display:grid; grid-template-columns:2.4rem 1fr; gap:var(--sp-2); }
+  .recorte .ordem{ font-family:var(--serif); font-weight:700; font-size:17px; color:var(--gold);
+    line-height:1.35; }
+  .recorte h3{ font-family:var(--sans); font-weight:600; font-size:var(--t-md);
+    line-height:1.32; margin:0; letter-spacing:-.01em; max-width:34ch; }
+  .recorte .credito{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2); font-family:var(--sans); font-size:var(--t-xs); color:var(--ink-faint); }
+  /* inline-flex + line-height fixo: sem isso o emoji do selo estica a linha e desalinha o crédito */
+  .frescor{ display:inline-flex; align-items:center; line-height:1.45;
+    font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+    padding:3px 9px; border-radius:100px; white-space:nowrap; }
+  .frescor.hoje{ background:var(--gold-tint); color:var(--gold-deep); }
+  .frescor.antes{ border:1px solid var(--gold); color:var(--ink-soft); }
+  .recorte .texto{ margin-top:var(--sp-2); margin-bottom:0; }
+  .recorte .traduz{ margin:var(--sp-2) 0 0; }
+  .recorte .link{ margin-top:var(--sp-2); }
+  .recorte .link a{ font-family:var(--sans); font-size:var(--t-sm); font-weight:700;
+    text-decoration:none; border-bottom:2px solid var(--gold-tint); padding-bottom:1px; }
+  .recorte .link a:hover{ border-bottom-color:var(--gold); }
+
+  /* ── FONTES ── */
+  ol.src{ list-style:none; counter-reset:s; padding:0; margin:var(--sp-2) 0 0; }
+  ol.src li{ counter-increment:s; position:relative; padding-left:var(--sp-4);
+    margin:var(--sp-2) 0; font-family:var(--sans); font-size:var(--t-sm); line-height:1.6;
+    color:var(--ink-soft); }
+  ol.src li::before{ content:counter(s,decimal-leading-zero); position:absolute; left:0; top:0;
+    font-family:var(--serif); font-weight:700; color:var(--gold); }
+  ol.src b{ color:var(--ink); } ol.src a{ font-weight:600; }
+
+  /* ── assinatura ── */
+  .assinatura{ margin-top:var(--sp-6); padding-top:var(--sp-3); border-top:2px solid var(--gold);
+    text-align:center; font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-faint); line-height:1.9; }
+
+  /* ── telas pequenas: menos margem lateral, mesma hierarquia ── */
+  @media (max-width:520px){
+    :root{ --sp-6:60px; --sp-5:40px; }
+    .revista{ padding:var(--sp-3) 16px var(--sp-5); }
+    .recorte{ grid-template-columns:1.9rem 1fr; }
+    .capitular::first-letter{ font-size:2.7em; }
+  }
+
+  /* ── impressão / salvar como PDF pelo navegador ── */
+  @media print{
+    :root{ --paper:#fff; --surface:#fff; --panel:#faf7f0; --ink:#1a1a1a; --ink-soft:#3d3d3d;
+           --ink-faint:#5a5a5a; --line:#d8d2c4; --line-soft:#e8e4da; --card-dark:#2a2419; }
+    body{ font-size:11.5pt; }
+    .revista{ max-width:none; padding:0; }
+    .materia{ margin-top:28pt; break-inside:auto; }
+    .recorte,.nota,.hoje,.numero,.olho,.traduz{ break-inside:avoid; }
+    .sumario{ break-after:page; }
+    a{ text-decoration:none; }
+    .recorte .link a::after{ content:" (" attr(href) ")"; font-size:8pt; color:#5a5a5a; word-break:break-all; }
+  }
+
+  /* ══════════ COMPATIBILIDADE (edições 001-005) ══════════
+     Mapeia os nomes antigos para o sistema novo. Não use em edições novas. */
+  .wrap{ max-width:780px; margin:0 auto; padding:var(--sp-4) var(--sp-3) var(--sp-6); }
+  .eyebrow{ font-size:var(--t-xs); font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); }
+  h1{ font-family:var(--serif); font-weight:700; font-size:var(--t-xl); line-height:var(--lh-tight); margin:var(--sp-2) 0 var(--sp-1); }
+  .dateline{ font-size:var(--t-xs); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); }
+  .rule2{ height:4px; border-top:3px solid var(--gold); border-bottom:1px solid var(--gold); margin:var(--sp-2) 0 0; }
+  section{ scroll-margin-top:var(--sp-3); margin-top:var(--sp-6); }
+  .sechead{ display:flex; align-items:baseline; gap:var(--sp-2); margin-bottom:var(--sp-4); }
+  .sechead .n{ font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold); }
+  .sechead h2{ font-size:var(--t-xs); font-weight:700; letter-spacing:.18em; text-transform:uppercase; margin:0; }
+  .sechead .fill{ flex:1; height:1px; background:var(--line); align-self:center; }
+  .standfirst{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid); max-width:var(--medida); }
+  .standfirst b{ color:var(--gold-deep); }
+  .action{ margin-top:var(--sp-3); padding-top:var(--sp-2); border-top:1px solid var(--line); font-family:var(--sans); font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  .action b{ color:var(--ink); }
+  .fmt{ display:block; margin-top:var(--sp-1); font-size:var(--t-xs); letter-spacing:.06em; text-transform:uppercase; color:var(--gold-deep); }
+  .news{ border-top:1px solid var(--line); }
+  .item{ padding:var(--sp-4) 0; border-bottom:1px solid var(--line-soft); display:grid; grid-template-columns:2.4rem 1fr; gap:var(--sp-2); }
+  .item .num{ font-family:var(--serif); font-weight:700; color:var(--gold); font-size:17px; }
+  .item .h{ font-weight:600; font-size:var(--t-md); line-height:1.32; }
+  .item .sub{ margin-top:var(--sp-2); font-size:var(--t-xs); color:var(--ink-faint); display:flex; flex-wrap:wrap; gap:var(--sp-1) var(--sp-2); align-items:center; }
+  .fresh{ font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; padding:3px 9px; border-radius:100px; }
+  .fresh.hoje{ background:var(--gold-tint); color:var(--gold-deep); } .fresh.sem{ border:1px solid var(--gold); color:var(--ink-soft); }
+  .item .read{ margin-top:var(--sp-2); font-family:var(--serif); font-size:var(--t-base); line-height:var(--lh-read); color:var(--ink); max-width:var(--medida); }
+  .item .more{ margin-top:var(--sp-2); } .item .more a{ font-size:var(--t-sm); font-weight:700; text-decoration:none; border-bottom:2px solid var(--gold-tint); }
+  .panel{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:var(--sp-3); margin:var(--sp-4) 0; }
+  .panel .flag{ font-size:var(--t-xs); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  ul.clean{ list-style:none; padding:0; margin:var(--sp-2) 0 0; }
+  ul.clean li{ position:relative; padding-left:var(--sp-3); margin:var(--sp-2) 0; font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  ul.clean li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--gold); }
+  ul.clean li b{ color:var(--ink); }
+  .stat{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--sp-2); margin:var(--sp-4) 0; }
+  .stat .s{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:var(--sp-3); }
+  .stat .big{ font-family:var(--serif); font-size:26px; font-weight:700; color:var(--gold-deep); line-height:1; }
+  .stat .lbl{ font-size:var(--t-sm); line-height:1.5; color:var(--ink-soft); margin-top:var(--sp-1); }
+  .sop{ margin-top:var(--sp-4); background:var(--card-dark); color:oklch(0.955 0.03 85); border-radius:14px; padding:var(--sp-3); }
+  .sop .l{ font-size:var(--t-xs); font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+  .sop p{ margin:var(--sp-2) 0 0; font-family:var(--serif); font-size:var(--t-base); line-height:1.62; max-width:var(--medida); }
+  .sop b{ color:oklch(0.90 0.09 82); } .sop a{ color:oklch(0.86 0.09 82); }
+  .idea{ margin:var(--sp-4) 0; }
+  .idea .t{ font-size:var(--t-xs); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  .idea blockquote{ margin:var(--sp-2) 0 0; font-family:var(--serif); font-style:italic; font-size:var(--t-lg); line-height:var(--lh-mid); padding-left:var(--sp-3); position:relative; max-width:var(--medida); }
+  .idea blockquote::before{ content:"\201C"; position:absolute; left:-2px; top:-6px; font-size:30px; color:var(--gold); }
+  .idea .b{ font-size:15px; line-height:1.62; color:var(--ink-soft); margin-top:var(--sp-2); max-width:var(--medida); }
+  nav.toc{ display:flex; gap:var(--sp-1); overflow-x:auto; padding:var(--sp-2) 0; margin:var(--sp-3) 0 0; border-bottom:1px solid var(--line); }
+  nav.toc a{ flex:0 0 auto; font-size:var(--t-xs); font-weight:600; letter-spacing:.05em; text-transform:uppercase; text-decoration:none; color:var(--ink-soft); padding:6px 12px; border-radius:100px; border:1px solid var(--line); white-space:nowrap; }
+  nav.toc a:hover{ color:var(--gold-deep); border-color:var(--gold); }
+  .foot{ margin-top:var(--sp-6); padding-top:var(--sp-3); border-top:2px solid var(--gold); text-align:center; font-size:var(--t-xs); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); line-height:1.9; }
+</style>
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🧠 Radar André Oliveira · Pulso diário</div>
+    <h1>O motor da IA virou artigo de prateleira. O dinheiro agora está em saber em que negócio ligar</h1>
+    <p class="chamada">Hoje de madrugada, uma empresa europeia de servidores passou a vender IA a preço de tarifa de luz. A Cloudflare deixou qualquer um baixar a sua IA que lê documentos. Quando o motor fica barato e aberto, quem ganha é quem sabe em que máquina encaixar.</p>
+    <div class="dateline">Edição Nº 117 · terça-feira, 1 de dezembro de 2026</div>
+    <div class="fio"></div>
+  </header>
+
+  <div class="sumario">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><div><a href="#hoje">O que aconteceu hoje</a><div class="d">O motor da IA ficou barato como energia elétrica, e o que isso muda no seu preço.</div></div></li>
+      <li><div><a href="#novidades">As novidades do dia</a><div class="d">IA europeia a preço de centavo, a leitora de notas aberta, o dono que trocou a equipe e 40 milhões de euros para um nicho.</div></div></li>
+      <li><div><a href="#territorio">Seu território: automação</a><div class="d">A Microsoft tirou do ar o kit de robôs. O Google vai aceitar só tomada oficial. A era do "pega qualquer peça" acabou.</div></div></li>
+      <li><div><a href="#oportunidade">A oportunidade do dia</a><div class="d">O robô que recebe a foto da nota pelo WhatsApp e entrega a planilha pronta para o contador.</div></div></li>
+      <li><div><a href="#fontes">De onde veio cada informação</a><div class="d">Todos os links e o que o Radar não conseguiu confirmar.</div></div></li>
+    </ol>
+  </div>
+
+  <!-- 01 -->
+  <section class="materia" id="hoje">
+    <div class="titulo"><span class="n">01</span><h2>O que aconteceu hoje</h2><span class="fio"></span></div>
+    <p class="abertura">Ontem, a edição 116 mostrou que construir ficou barato. Hoje de madrugada chegou a etiqueta de preço: o motor da IA está sendo vendido a centavos, por gente que nunca foi empresa de IA.</p>
+    <p class="texto capitular">Às 5h51, apareceu no Hacker News, o mural onde programadores do mundo todo postam o que saiu, a nova tomada de IA da Hetzner. É uma empresa alemã que aluga servidores, conhecida por cobrar barato.</p>
+    <p class="texto">O modelo mais em conta sai por 10 centavos de euro para cada milhão de unidades de texto lido. A Hetzner diz que não guarda nada do que você manda. E tudo roda na Europa.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>Pense na energia elétrica. No começo, só a usina grande vendia. Depois virou serviço comum, que qualquer distribuidora entrega. Ninguém escolhe padaria pela marca da usina. Escolhe pelo pão. A IA está virando a energia elétrica: o que vale é o pão que você faz com ela.</p></div>
+    <p class="texto">No mesmo mural, à meia-noite, voltou a circular o anúncio da Cloudflare de 18 de novembro. A empresa liberou para qualquer um baixar as suas IAs que leem documentos, recibos e fotos.</p>
+    <div class="numeros">
+      <div class="numero"><div class="big">€ 0,10</div><div class="lbl">por milhão de unidades de texto lido no motor mais barato da <b>Hetzner</b>. Unidade é como a IA cobra, igual ao minuto da conta de telefone</div></div>
+      <div class="numero"><div class="big">0,15 s</div><div class="lbl">tempo típico da <b>IA de leitura da Cloudflare</b> para tirar um campo de texto de um documento, segundo a própria empresa</div></div>
+      <div class="numero"><div class="big">€ 40 mi</div><div class="lbl">captados hoje pela <b>Reonic</b>, uma IA feita só para instaladores de energia solar</div></div>
+      <div class="numero"><div class="big">3</div><div class="lbl">engenheiros que o "Bob" manteve, só para <b>revisar o que a IA escreve</b>, na história de Armin Ronacher</div></div>
+    </div>
+    <div class="olho"><p>"O motor ficou barato como a luz. Ninguém paga pela tomada. Paga pelo que você liga nela."</p><div class="quem">A frase para levar à reunião</div></div>
+    <div class="hoje"><div class="r">O que isso significa para você</div><p>Se a sua margem depende de o cliente achar que IA é cara, ela vai sumir. Se depende de você saber onde ligar a IA, no atendimento, no acompanhamento, na papelada, ela cresce a cada mês, porque o seu custo cai e o resultado do cliente não.</p></div>
+  </section>
+
+  <!-- 02 -->
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades do dia</h2><span class="fio"></span></div>
+    <p class="abertura">Só o que é novo desde a edição de ontem. Figma, Black Friday dos robôs, Boost.ai e George Hotz já foram contados nas edições 113 a 116.</p>
+
+    <div class="recortes">
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>Uma alugadora alemã de servidores passou a vender IA a centavos, sem guardar seus dados</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 5h51</span><span>Hetzner, via Hacker News</span></div>
+          <p class="texto">A Hetzner lançou a sua tomada de IA, por onde um sistema conversa com outro. Ela encaixa no mesmo formato da OpenAI e da Anthropic. Quem já usa uma dessas troca o endereço e pronto.</p>
+          <p class="texto">São quatro motores de código aberto. O mais barato custa 7 centavos de euro por milhão de unidades lidas. A empresa promete não guardar nenhuma pergunta nem resposta. Não há período de teste grátis.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>É como trocar de operadora sem trocar de aparelho: o chip muda, o celular continua o mesmo. E "não guardar nada" pesa para clínica, escritório de advocacia e contador, que têm medo de mandar dado de cliente para fora.</p></div>
+          <div class="link"><a href="https://www.hetzner.com/ai/inference-api/">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>A Cloudflare liberou para qualquer um baixar a IA que lê nota, recibo e PDF</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 0h08</span><span>blog da Cloudflare (texto de 18 de novembro), via Hacker News</span></div>
+          <p class="texto">São duas IAs feitas para uma tarefa só: tirar dados de documento. O valor da nota, o CNPJ, a data. A versão rápida responde em cerca de 0,15 segundo por campo, segundo a empresa.</p>
+          <p class="texto">Quem não quiser instalar paga 10 centavos de dólar por milhão de unidades lidas. É um preço promocional que termina hoje. Depois, a versão maior sobe para 24 centavos de dólar. Os números de acerto são testes da própria Cloudflare.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>"Pesos abertos" quer dizer que a receita inteira da IA está na rua. Você pode rodar no seu próprio computador, sem pagar ninguém por uso. É como ganhar a máquina de cartão em vez de pagar aluguel mensal por ela.</p></div>
+          <div class="link"><a href="https://blog.cloudflare.com/open-clairic/">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>A história do dono de empresa pequena que trocou quase toda a equipe por IA</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 5h46</span><span>blog de Armin Ronacher, via Hacker News</span></div>
+          <p class="texto">Armin Ronacher é um programador respeitado. Ele escreveu um ensaio sobre "Bob", dono de uma empresa de programas para fãs de carro, aberta em 1999. Nos últimos nove meses, Bob ficou obcecado com o Claude e o Codex.</p>
+          <p class="texto">O desfecho: Bob dispensou quase todos os engenheiros. Ficaram três, cuja função agora é revisar o código que a IA escreve a pedido dele.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>É um texto em forma de história, não uma reportagem com nome e CNPJ. Vale como retrato do que está acontecendo. É o dono da obra que dispensou os pedreiros e ficou só com o mestre de obras para conferir a betoneira. A pergunta para você: quem é o mestre de obras dos seus clientes?</p></div>
+          <div class="link"><a href="https://lucumr.pocoo.org/2026/11/28/bob/">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>Uma IA feita só para instaladores de energia solar captou 40 milhões de euros</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 4h00</span><span>Startups</span></div>
+          <p class="texto">A Reonic captou 40 milhões de euros para crescer. O produto é uma IA para um único tipo de cliente: a empresa que instala placa solar.</p>
+          <p class="texto">O Radar só tem o título. Mas o recado combina com a edição de ontem: as startups que avançam são as de nicho, com dono que conhece o cliente por dentro.</p>
+          <div class="traduz"><span class="r">O que fazer com isso</span><p>Ninguém investe 40 milhões numa "IA para empresas". Investe numa IA para instalador solar. É a diferença entre uma loja de departamentos e a loja de peças que todo mecânico do bairro conhece pelo nome.</p></div>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMiSEFVX3lxTFBUV0kxZGtkSXVJXzNWb3ZWZzZxTnp4QzRnNURabUxtUC1HRl9tNFpNSl9BQkNfclp3VUxZV3ZTaDE5OWdSTFVWcA?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">05</div>
+        <div>
+          <h3>Ata de reunião automática, sem aquele robô estranho entrando na chamada</h3>
+          <div class="credito"><span class="frescor antes">🟡 ontem · 21h17</span><span>Product Hunt</span></div>
+          <p class="texto">O ViNote chegou ao Product Hunt, a vitrine onde produtos novos são lançados. É uma extensão do navegador Chrome que transcreve reuniões no Meet, no Zoom e no Teams.</p>
+          <p class="texto">No fim, entrega a ata com tarefas e decisões. A promessa é que nenhum participante-robô entra na sala. Há versão gratuita.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>Muito cliente seu já se incomodou com o "assistente de anotações" que aparece na chamada como se fosse uma pessoa. Aqui a anotação fica no navegador de quem usa, como um bloco de notas debaixo da mesa.</p></div>
+          <div class="link"><a href="https://www.producthunt.com/products/vinote">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">06</div>
+        <div>
+          <h3>Mande a foto do recibo por mensagem e a IA separa a despesa para o imposto</h3>
+          <div class="credito"><span class="frescor antes">🟡 ontem · 17h58</span><span>Product Hunt</span></div>
+          <p class="texto">O Tally é para autônomos nos Estados Unidos. Você manda por mensagem de texto a foto ou a nota de um gasto. A IA classifica no código certo do imposto de renda americano.</p>
+          <p class="texto">Está em teste fechado, com 15 vagas grátis. Tem detecção de despesa repetida e um painel que exporta tudo para o contador.</p>
+          <div class="traduz"><span class="r">O que fazer com isso</span><p>Junte este com a novidade 02. A IA que lê nota ficou de graça. O produto que vende é a conveniência de mandar uma foto pelo celular e esquecer. No Brasil, o celular é o WhatsApp. Veja a seção 04.</p></div>
+          <div class="link"><a href="https://www.producthunt.com/products/tally-15">clique aqui para ler</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="materia" id="territorio">
+    <div class="titulo"><span class="n">03</span><h2>Seu território: automação</h2><span class="fio"></span></div>
+    <p class="abertura">A história do kit de robôs da Microsoft andou. E aponta para o mesmo lado da regra nova do Google: só vale peça com selo de fábrica.</p>
+    <p class="texto">Ontem à tarde, às 16h24, o site lavx noticiou que a Microsoft mantém fora do ar o repositório do Agent Framework. É o seu kit oficial para montar robôs de IA, programas que executam uma tarefa do início ao fim sozinhos.</p>
+    <p class="texto">O motivo, segundo o título: novas versões maliciosas publicadas no PyPI, a prateleira de onde programadores baixam esses kits. Em 17 de novembro, o kit já tinha sido sequestrado por 41 minutos, como a edição 116 contou.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>É como um fabricante de fechaduras recolher o modelo da loja porque alguém trocou as chaves dentro da caixa. Quem já instalou precisa conferir a porta. Quem ia comprar, espera.</p></div>
+    <p class="texto">Ontem à noite, o NeoTeo voltou à regra que o Google anunciou: a partir de 2027, robôs só entram no Workspace, o pacote de Gmail, Drive e Agenda das empresas, por tomadas MCP oficiais.</p>
+    <p class="texto">MCP é um padrão de encaixe, como a tomada de três pinos, que faz a IA conversar com as suas ferramentas. "Oficial" quer dizer feito ou aprovado pelo próprio dono do sistema.</p>
+    <div class="nota">
+      <div class="r">Para conferir hoje nos robôs dos seus clientes</div>
+      <ul class="lista">
+        <li><b>Kit da Microsoft:</b> algum robô usa o Agent Framework? Anote a versão e a data em que foi instalado.</li>
+        <li><b>Tomadas do Google:</b> algum robô entra no Gmail ou no Drive por tomada que não é do Google? Ela vai parar em 2027.</li>
+        <li><b>Lista de peças:</b> você tem, por escrito, de onde veio cada peça de cada robô?</li>
+      </ul>
+    </div>
+    <div class="hoje"><div class="r">O que isso significa para você</div><p>A fase do "pega qualquer peça da internet e monta" está acabando. Quem tiver a lista de peças de cada robô em ordem vende tranquilidade. É o mesmo laudo do bombeiro da edição 116, agora com dois motivos novos e datados para o cliente assinar.</p></div>
+  </section>
+
+  <!-- 04 -->
+  <section class="materia" id="oportunidade">
+    <div class="titulo"><span class="n">04</span><h2>A oportunidade do dia</h2><span class="fio"></span></div>
+    <p class="abertura">Some três peças do dia: uma IA que lê nota de graça, um motor a centavos e um produto americano que vive de "mande a foto e esqueça". Dá um serviço para o pequeno negócio brasileiro.</p>
+    <p class="texto">A ideia: um robô no WhatsApp do cliente. O dono, o autônomo ou o vendedor externo manda a foto do recibo, da nota ou do boleto. O robô lê, separa por tipo de gasto e lança numa planilha que o contador recebe pronta no fim do mês.</p>
+    <p class="texto">Quem paga: o pequeno negócio que entrega uma sacola de papel ao contador todo mês. Também o próprio escritório de contabilidade, que cobra caro para digitar essa sacola.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>É o office-boy que buscava os papéis na sua loja e levava ao contador. Só que mora no WhatsApp, trabalha de madrugada e não perde recibo. O custo de leitura de cada foto, pelo preço que a Cloudflare publica, deve ficar abaixo de um centavo. É estimativa do Radar, não número da empresa.</p></div>
+    <div class="olho"><p>"Não estou vendendo IA. Estou acabando com a sacola de papel que você entrega ao contador."</p><div class="quem">A frase para o dono do negócio</div></div>
+    <p class="texto">Isso conversa com três forças suas ao mesmo tempo: atendimento no WhatsApp, automação e acompanhamento. E o escritório de contabilidade é o canal: um contador tem dezenas de clientes iguais.</p>
+    <div class="hoje"><div class="r">O primeiro passo, hoje, em uma tarde</div><p>Junte 20 recibos e notas seus, em foto de celular. Rode cada um numa IA de leitura de documentos, como a Clairic, e peça cinco campos: data, valor, fornecedor, CNPJ e tipo de gasto. Conte quantos vieram certos. Se passar de 17, ligue para um contador que você conhece e mostre a planilha.</p></div>
+  </section>
+
+  <!-- 05 -->
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">05</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="abertura">Todos os links, com horário de Brasília. Títulos em inglês vêm com a tradução entre parênteses.</p>
+    <ol class="src">
+      <li>🟢 hoje, 5h51 (horário em que apareceu no Hacker News) — <b>"Hetzner Inference API"</b> ("A tomada de IA da Hetzner"), Hetzner, lida na íntegra · <a href="https://www.hetzner.com/ai/inference-api/">clique aqui</a></li>
+      <li>🟢 hoje, 0h08 (horário em que apareceu no Hacker News; texto de 18 de novembro) — <b>"Cloudflare Clairic System One Extraction Models Are Now Open-Weight"</b> ("Os modelos de extração Clairic, da Cloudflare, agora têm pesos abertos"), blog da Cloudflare, lida na íntegra · <a href="https://blog.cloudflare.com/open-clairic/">clique aqui</a></li>
+      <li>🟢 hoje, 5h46 (horário em que apareceu no Hacker News; texto de 28 de novembro) — <b>"Bob's Company"</b> ("A empresa do Bob"), Armin Ronacher, lida na íntegra · <a href="https://lucumr.pocoo.org/2026/11/28/bob/">clique aqui</a></li>
+      <li>🟢 hoje, 4h00 — <b>"Reonic capta € 40M para expandir negócio de IA para instaladores solares"</b>, Startups (só o título) · <a href="https://news.google.com/rss/articles/CBMiSEFVX3lxTFBUV0kxZGtkSXVJXzNWb3ZWZzZxTnp4QzRnNURabUxtUC1HRl9tNFpNSl9BQkNfclp3VUxZV3ZTaDE5OWdSTFVWcA?oc=5">clique aqui</a></li>
+      <li>🟡 ontem, 21h17 — <b>ViNote</b>, Product Hunt, lida na íntegra · <a href="https://www.producthunt.com/products/vinote">clique aqui</a></li>
+      <li>🟡 ontem, 17h58 — <b>Tally</b>, Product Hunt, lida na íntegra · <a href="https://www.producthunt.com/products/tally-15">clique aqui</a></li>
+      <li>🟡 ontem, 16h24 — <b>"A Microsoft mantém o repositório do Agent Framework offline após lançamentos maliciosos no PyPI"</b>, news.lavx.hu (só o título) · <a href="https://news.google.com/rss/articles/CBMiygFBVV95cUxQcmpWbmJ3R25Sa3pfRHQtU2F5R2Z4elZqWDlQS0drd1A4ajNTTmFVeWhGWGxncWNnV2ZzTXNJdTNrdjkyV09zVXpORE0xNTNwMmsxOHlOdkRINktzanJtZGYyakY5RWR0RTlhRnBwMHM0Ui1JTTNRMEw5LUxzOG9aSkpDb2hKelBNa2k3MmtLRGdsN0I0a3J2Rm9PVDk1QnN5bHZmWDh4bTBZVWhncUdJWnRFNXZRX19oT2szSGxQb0ZEdW9LaWFqMFV3?oc=5">clique aqui</a></li>
+      <li>🟡 ontem, 23h13 — <b>"MCP obrigatório no Google Workspace: regras de 2027"</b>, NeoTeo (só o título) · <a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxOcG1wSURyNmVGcXRUUHFGRlB6eFB3Zy14cXRQdHdQZEpSVV9wZHNKTnFEVkt4aEtWNjJoU3lTaHBfd0VRU0hFd2VQTUdHSDBqTkxYazhqMVlXaXVCdGNvXzlMYTBLdl9peFBOdVdFdWlDOTRscXh5RVJVZ1g0bnZlaEg1VGY?oc=5">clique aqui</a></li>
+      <li>🟡 17 de novembro — <b>"agent-framework da Microsoft sequestrado no PyPI por 41 minutos"</b>, OrcaRouter (só o título) · <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxQSHNJTlBYVFlRTXR4ZXowcnI5a0xvdFhic2lPSVV3ZlFXMWQzdXJTQ0FCbHc1Y0RtalpiRUtUSmZVS2VfRm52ZUVQOVVGcDJYX2VDT0tTeWxkRlVTdDlBWTdoMEVBUVI5RFpGR04wTk9sQ1FVY0tDc2UxSGdXRXNNdmI2eW5OaHlidVE?oc=5">clique aqui</a></li>
+    </ol>
+    <div class="traduz"><span class="r">O que não deu para confirmar — leia antes de usar</span><p><b>Lidos na íntegra:</b> Hetzner, Cloudflare, o ensaio de Armin Ronacher, ViNote e Tally. O resto veio pelo título, porque os links do Google News não abrem o texto original.</p>
+      <p><b>Hetzner:</b> a página não diz a data de lançamento, só que os modelos são "de novembro de 2026". O Radar usou o horário em que apareceu no mural. <b>Cloudflare:</b> o texto é de 18 de novembro, voltou a circular hoje. Tempo de resposta e taxa de acerto são testes da própria empresa. O preço promocional de 10 centavos de dólar termina hoje, 1º de dezembro.</p>
+      <p><b>"A empresa do Bob":</b> é um ensaio em forma de história. O Radar não sabe se Bob é uma pessoa real ou um personagem que resume vários casos. <b>Reonic, Microsoft e NeoTeo:</b> só os títulos. O Radar não sabe por que as novas versões foram maliciosas nem quantas pessoas baixaram. <b>Custo por foto de recibo, na seção 04:</b> conta do Radar a partir do preço publicado, não teste real.</p>
+      <p><b>Ficou de fora:</b> o que as edições 113 a 116 já contaram (Figma, Núcleo, Black Friday dos robôs, Boost.ai, Vivo, Ericsson, George Hotz). Também Raybeam e Arcangel, cujas páginas mostram lançamentos antigos. Os assuntos em alta no Google hoje (The Town 2027, recesso, Mega-Sena, Sandy e Junior) não têm ligação com IA.</p></div>
+  </section>
+
+  <div class="assinatura">Radar André Oliveira · Nº 117 · terça-feira, 1 de dezembro de 2026<br>Próxima edição: Pulso de quarta-feira, 2 de dezembro</div>
+</div>
+
+</body>
+</html>
