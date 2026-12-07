@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Radar André Oliveira Nº 122 · As ferramentas de vendas ganharam tomada para o ChatGPT. O dinheiro está em quem liga os fios, e vigia cada um</title>
+<style>
+  /* ============================================================
+     RADAR ANDRÉ OLIVEIRA — SISTEMA EDITORIAL "REVISTA"  v2
+     Princípios:
+     1. UMA escala tipográfica (não seis tamanhos avulsos)
+     2. Medida de leitura ~62 caracteres — a coluna estreita é o que faz parecer revista
+     3. Respiro em degraus: seção respira 4x mais que bloco
+     4. Serifa no texto longo, sans nos rótulos — o contraste é a linguagem de revista
+     5. Todo jargão tem tradução ao lado (.traduz), nunca solto
+     6. WCAG AA em todos os pares de cor, claro e escuro
+     ============================================================ */
+  :root{
+    /* — cor — */
+    --paper:oklch(0.977 0.008 85); --surface:oklch(0.993 0.006 85); --panel:oklch(0.958 0.013 80);
+    --ink:oklch(0.235 0.012 68); --ink-soft:oklch(0.435 0.015 68); --ink-faint:oklch(0.545 0.014 70);
+    --gold:oklch(0.68 0.086 67); --gold-deep:oklch(0.515 0.09 60); --gold-tint:oklch(0.947 0.03 82);
+    --line:oklch(0.875 0.015 78); --line-soft:oklch(0.925 0.01 78);
+    --card-dark:oklch(0.235 0.02 62); --amber:oklch(0.62 0.13 62);
+    --shadow:0 8px 30px oklch(0.55 0.05 65 / 0.10);
+
+    /* — tipografia — */
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --lh-tight:1.22; --lh-mid:1.45; --lh-read:1.72;
+
+    /* — espaço (degraus, não valores avulsos) — */
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+
+    /* — medida de leitura — */
+    --medida:62ch;
+  }
+  @media (prefers-color-scheme:dark){ :root{
+    --paper:oklch(0.185 0.014 65); --surface:oklch(0.235 0.016 65); --panel:oklch(0.262 0.017 64);
+    --ink:oklch(0.945 0.012 82); --ink-soft:oklch(0.80 0.015 80); --ink-faint:oklch(0.685 0.015 78);
+    --gold:oklch(0.79 0.088 72); --gold-deep:oklch(0.845 0.085 76); --gold-tint:oklch(0.295 0.032 66);
+    --line:oklch(0.345 0.02 66); --line-soft:oklch(0.285 0.016 66);
+    --card-dark:oklch(0.145 0.016 60); --amber:oklch(0.82 0.11 75);
+    --shadow:0 8px 30px oklch(0 0 0 / 0.45);
+  }}
+  :root[data-theme="light"]{ --paper:oklch(0.977 0.008 85); --surface:oklch(0.993 0.006 85); --panel:oklch(0.958 0.013 80); --ink:oklch(0.235 0.012 68); --ink-soft:oklch(0.435 0.015 68); --ink-faint:oklch(0.545 0.014 70); --gold:oklch(0.68 0.086 67); --gold-deep:oklch(0.515 0.09 60); --gold-tint:oklch(0.947 0.03 82); --line:oklch(0.875 0.015 78); --line-soft:oklch(0.925 0.01 78); --card-dark:oklch(0.235 0.02 62); --amber:oklch(0.62 0.13 62); }
+  :root[data-theme="dark"]{ --paper:oklch(0.185 0.014 65); --surface:oklch(0.235 0.016 65); --panel:oklch(0.262 0.017 64); --ink:oklch(0.945 0.012 82); --ink-soft:oklch(0.80 0.015 80); --ink-faint:oklch(0.685 0.015 78); --gold:oklch(0.79 0.088 72); --gold-deep:oklch(0.845 0.085 76); --gold-tint:oklch(0.295 0.032 66); --line:oklch(0.345 0.02 66); --line-soft:oklch(0.285 0.016 66); --card-dark:oklch(0.145 0.016 60); --amber:oklch(0.82 0.11 75); }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+        font-family:var(--sans); font-size:var(--t-base); line-height:var(--lh-read); }
+  ::selection{ background:var(--gold-tint); color:var(--ink); }
+  a{ color:var(--gold-deep); text-underline-offset:3px; }
+  a:focus-visible,[tabindex]:focus-visible{ outline:2px solid var(--gold-deep); outline-offset:3px; border-radius:3px; }
+
+  /* ── container ── */
+  .revista{ max-width:780px; margin:0 auto; padding:var(--sp-4) var(--sp-3) var(--sp-6); }
+  /* medida de leitura: a coluna de texto é estreita mesmo quando a página é larga */
+  .medida{ max-width:var(--medida); }
+
+  /* ══════════ CAPA ══════════ */
+  .capa{ padding:var(--sp-3) 0 var(--sp-4); }
+  .capa .selo{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); }
+  .capa h1{ font-family:var(--serif); font-weight:700; font-size:var(--t-xl);
+    line-height:var(--lh-tight); letter-spacing:-.015em; margin:var(--sp-2) 0 0; max-width:20ch; }
+  .capa .chamada{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid);
+    color:var(--ink-soft); margin:var(--sp-3) 0 0; max-width:46ch; }
+  .capa .dateline{ font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.12em;
+    text-transform:uppercase; color:var(--ink-faint); margin-top:var(--sp-4); }
+  .capa .fio{ height:4px; border-top:3px solid var(--gold); border-bottom:1px solid var(--gold);
+    margin-top:var(--sp-2); }
+
+  /* ══════════ SUMÁRIO ══════════ */
+  .sumario{ margin-top:var(--sp-5); }
+  .sumario .rot{ font-size:var(--t-xs); font-weight:700; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--ink-faint); }
+  .sumario ol{ list-style:none; counter-reset:sm; padding:0; margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line); }
+  .sumario li{ counter-increment:sm; border-bottom:1px solid var(--line-soft);
+    display:grid; grid-template-columns:2.6rem 1fr; gap:var(--sp-2); padding:var(--sp-2) 0; }
+  .sumario li::before{ content:counter(sm,decimal-leading-zero); font-family:var(--serif);
+    font-weight:700; font-size:15px; color:var(--gold); line-height:1.6; }
+  .sumario a{ font-family:var(--sans); font-weight:600; font-size:15px; line-height:1.4;
+    text-decoration:none; color:var(--ink); display:block; }
+  .sumario a:hover{ color:var(--gold-deep); }
+  .sumario .d{ font-size:var(--t-sm); color:var(--ink-faint); line-height:1.5; margin-top:2px; }
+
+  /* ══════════ MATÉRIA (seção) ══════════ */
+  .materia{ margin-top:var(--sp-6); scroll-margin-top:var(--sp-3); }
+  .materia > .titulo{ display:flex; align-items:baseline; gap:var(--sp-2); margin-bottom:var(--sp-4); }
+  .materia > .titulo .n{ font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold); }
+  .materia > .titulo h2{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.18em; text-transform:uppercase; margin:0; color:var(--ink); }
+  .materia > .titulo .fio{ flex:1; height:1px; background:var(--line); align-self:center; }
+
+  /* ── texto corrido ── */
+  .abertura{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid);
+    max-width:var(--medida); margin:0 0 var(--sp-3); }
+  .abertura b{ color:var(--gold-deep); font-weight:700; }
+  .texto{ font-family:var(--serif); font-size:var(--t-base); line-height:var(--lh-read);
+    max-width:var(--medida); margin:0 0 var(--sp-3); color:var(--ink); }
+  .texto:last-child{ margin-bottom:0; }
+  .texto b{ font-weight:700; }
+  /* capitular discreta: abre a matéria principal como revista */
+  .capitular::first-letter{ font-family:var(--serif); font-weight:700; float:left;
+    font-size:3.1em; line-height:.84; padding:6px 10px 0 0; color:var(--gold-deep); }
+
+  /* ── TRADUZ: o dispositivo central da linguagem não-técnica ──
+     Nunca deixe um termo técnico sozinho. Traduza ao lado, sem apagar a fonte. */
+  .traduz{ max-width:var(--medida); margin:var(--sp-3) 0; padding:var(--sp-2) var(--sp-3);
+    background:var(--gold-tint); border-radius:10px; border-left:3px solid var(--gold); }
+  .traduz .r{ display:block; font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); margin-bottom:var(--sp-1); }
+  .traduz p{ font-family:var(--sans); font-size:15px; line-height:1.6; margin:0; color:var(--ink); }
+
+  /* ── OLHO: frase solta que dá pausa e permite ler só os destaques ── */
+  .olho{ margin:var(--sp-5) 0; padding:var(--sp-3) 0; border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line); max-width:var(--medida); }
+  .olho p{ font-family:var(--serif); font-style:italic; font-size:var(--t-lg);
+    line-height:var(--lh-mid); margin:0; color:var(--ink); }
+  .olho .quem{ font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-faint); margin-top:var(--sp-2); display:block; }
+
+  /* ── NÚMEROS ── */
+  .numeros{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2); margin:var(--sp-4) 0; }
+  .numero{ background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:var(--sp-3); }
+  .numero .big{ font-family:var(--serif); font-size:26px; font-weight:700; color:var(--gold-deep);
+    line-height:1; letter-spacing:-.02em; }
+  .numero .lbl{ font-family:var(--sans); font-size:var(--t-sm); line-height:1.5;
+    color:var(--ink-soft); margin-top:var(--sp-1); }
+  .numero .lbl b{ color:var(--ink); }
+
+  /* ── NOTA (painel de apoio) ── */
+  .nota{ background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:var(--sp-3) var(--sp-3) calc(var(--sp-3) - 4px); margin:var(--sp-4) 0; }
+  .nota .r{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--gold-deep); }
+  .nota .texto{ margin-top:var(--sp-2); }
+  .lista{ list-style:none; padding:0; margin:var(--sp-2) 0 0; }
+  .lista li{ position:relative; padding-left:var(--sp-3); margin:var(--sp-2) 0;
+    font-family:var(--sans); font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  .lista li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px;
+    border-radius:50%; background:var(--gold); }
+  .lista li b{ color:var(--ink); }
+
+  /* ── HOJE: o bloco de ação, escuro, fim de seção ── */
+  .hoje{ background:var(--card-dark); color:oklch(0.955 0.03 85); border-radius:14px;
+    padding:var(--sp-3) var(--sp-3) calc(var(--sp-3) + 2px); margin:var(--sp-4) 0 0; }
+  .hoje .r{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--gold); }
+  .hoje p{ font-family:var(--serif); font-size:var(--t-base); line-height:1.62;
+    margin:var(--sp-2) 0 0; max-width:var(--medida); }
+  .hoje p + p{ margin-top:var(--sp-2); }
+  .hoje b{ color:oklch(0.90 0.09 82); }
+  .hoje a{ color:oklch(0.86 0.09 82); }
+
+  /* ── RECORTE (uma novidade) ── */
+  .recortes{ border-top:1px solid var(--line); }
+  .recorte{ padding:var(--sp-4) 0; border-bottom:1px solid var(--line-soft);
+    display:grid; grid-template-columns:2.4rem 1fr; gap:var(--sp-2); }
+  .recorte .ordem{ font-family:var(--serif); font-weight:700; font-size:17px; color:var(--gold);
+    line-height:1.35; }
+  .recorte h3{ font-family:var(--sans); font-weight:600; font-size:var(--t-md);
+    line-height:1.32; margin:0; letter-spacing:-.01em; max-width:34ch; }
+  .recorte .credito{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2); font-family:var(--sans); font-size:var(--t-xs); color:var(--ink-faint); }
+  /* inline-flex + line-height fixo: sem isso o emoji do selo estica a linha e desalinha o crédito */
+  .frescor{ display:inline-flex; align-items:center; line-height:1.45;
+    font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+    padding:3px 9px; border-radius:100px; white-space:nowrap; }
+  .frescor.hoje{ background:var(--gold-tint); color:var(--gold-deep); }
+  .frescor.antes{ border:1px solid var(--gold); color:var(--ink-soft); }
+  .recorte .texto{ margin-top:var(--sp-2); margin-bottom:0; }
+  .recorte .traduz{ margin:var(--sp-2) 0 0; }
+  .recorte .link{ margin-top:var(--sp-2); }
+  .recorte .link a{ font-family:var(--sans); font-size:var(--t-sm); font-weight:700;
+    text-decoration:none; border-bottom:2px solid var(--gold-tint); padding-bottom:1px; }
+  .recorte .link a:hover{ border-bottom-color:var(--gold); }
+
+  /* ── FONTES ── */
+  ol.src{ list-style:none; counter-reset:s; padding:0; margin:var(--sp-2) 0 0; }
+  ol.src li{ counter-increment:s; position:relative; padding-left:var(--sp-4);
+    margin:var(--sp-2) 0; font-family:var(--sans); font-size:var(--t-sm); line-height:1.6;
+    color:var(--ink-soft); }
+  ol.src li::before{ content:counter(s,decimal-leading-zero); position:absolute; left:0; top:0;
+    font-family:var(--serif); font-weight:700; color:var(--gold); }
+  ol.src b{ color:var(--ink); } ol.src a{ font-weight:600; }
+
+  /* ── assinatura ── */
+  .assinatura{ margin-top:var(--sp-6); padding-top:var(--sp-3); border-top:2px solid var(--gold);
+    text-align:center; font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-faint); line-height:1.9; }
+
+  /* ── telas pequenas: menos margem lateral, mesma hierarquia ── */
+  @media (max-width:520px){
+    :root{ --sp-6:60px; --sp-5:40px; }
+    .revista{ padding:var(--sp-3) 16px var(--sp-5); }
+    .recorte{ grid-template-columns:1.9rem 1fr; }
+    .capitular::first-letter{ font-size:2.7em; }
+  }
+
+  /* ── impressão / salvar como PDF pelo navegador ── */
+  @media print{
+    :root{ --paper:#fff; --surface:#fff; --panel:#faf7f0; --ink:#1a1a1a; --ink-soft:#3d3d3d;
+           --ink-faint:#5a5a5a; --line:#d8d2c4; --line-soft:#e8e4da; --card-dark:#2a2419; }
+    body{ font-size:11.5pt; }
+    .revista{ max-width:none; padding:0; }
+    .materia{ margin-top:28pt; break-inside:auto; }
+    .recorte,.nota,.hoje,.numero,.olho,.traduz{ break-inside:avoid; }
+    .sumario{ break-after:page; }
+    a{ text-decoration:none; }
+    .recorte .link a::after{ content:" (" attr(href) ")"; font-size:8pt; color:#5a5a5a; word-break:break-all; }
+  }
+
+  /* ══════════ COMPATIBILIDADE (edições 001-005) ══════════
+     Mapeia os nomes antigos para o sistema novo. Não use em edições novas. */
+  .wrap{ max-width:780px; margin:0 auto; padding:var(--sp-4) var(--sp-3) var(--sp-6); }
+  .eyebrow{ font-size:var(--t-xs); font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); }
+  h1{ font-family:var(--serif); font-weight:700; font-size:var(--t-xl); line-height:var(--lh-tight); margin:var(--sp-2) 0 var(--sp-1); }
+  .dateline{ font-size:var(--t-xs); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); }
+  .rule2{ height:4px; border-top:3px solid var(--gold); border-bottom:1px solid var(--gold); margin:var(--sp-2) 0 0; }
+  section{ scroll-margin-top:var(--sp-3); margin-top:var(--sp-6); }
+  .sechead{ display:flex; align-items:baseline; gap:var(--sp-2); margin-bottom:var(--sp-4); }
+  .sechead .n{ font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold); }
+  .sechead h2{ font-size:var(--t-xs); font-weight:700; letter-spacing:.18em; text-transform:uppercase; margin:0; }
+  .sechead .fill{ flex:1; height:1px; background:var(--line); align-self:center; }
+  .standfirst{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid); max-width:var(--medida); }
+  .standfirst b{ color:var(--gold-deep); }
+  .action{ margin-top:var(--sp-3); padding-top:var(--sp-2); border-top:1px solid var(--line); font-family:var(--sans); font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  .action b{ color:var(--ink); }
+  .fmt{ display:block; margin-top:var(--sp-1); font-size:var(--t-xs); letter-spacing:.06em; text-transform:uppercase; color:var(--gold-deep); }
+  .news{ border-top:1px solid var(--line); }
+  .item{ padding:var(--sp-4) 0; border-bottom:1px solid var(--line-soft); display:grid; grid-template-columns:2.4rem 1fr; gap:var(--sp-2); }
+  .item .num{ font-family:var(--serif); font-weight:700; color:var(--gold); font-size:17px; }
+  .item .h{ font-weight:600; font-size:var(--t-md); line-height:1.32; }
+  .item .sub{ margin-top:var(--sp-2); font-size:var(--t-xs); color:var(--ink-faint); display:flex; flex-wrap:wrap; gap:var(--sp-1) var(--sp-2); align-items:center; }
+  .fresh{ font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; padding:3px 9px; border-radius:100px; }
+  .fresh.hoje{ background:var(--gold-tint); color:var(--gold-deep); } .fresh.sem{ border:1px solid var(--gold); color:var(--ink-soft); }
+  .item .read{ margin-top:var(--sp-2); font-family:var(--serif); font-size:var(--t-base); line-height:var(--lh-read); color:var(--ink); max-width:var(--medida); }
+  .item .more{ margin-top:var(--sp-2); } .item .more a{ font-size:var(--t-sm); font-weight:700; text-decoration:none; border-bottom:2px solid var(--gold-tint); }
+  .panel{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:var(--sp-3); margin:var(--sp-4) 0; }
+  .panel .flag{ font-size:var(--t-xs); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  ul.clean{ list-style:none; padding:0; margin:var(--sp-2) 0 0; }
+  ul.clean li{ position:relative; padding-left:var(--sp-3); margin:var(--sp-2) 0; font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  ul.clean li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--gold); }
+  ul.clean li b{ color:var(--ink); }
+  .stat{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--sp-2); margin:var(--sp-4) 0; }
+  .stat .s{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:var(--sp-3); }
+  .stat .big{ font-family:var(--serif); font-size:26px; font-weight:700; color:var(--gold-deep); line-height:1; }
+  .stat .lbl{ font-size:var(--t-sm); line-height:1.5; color:var(--ink-soft); margin-top:var(--sp-1); }
+  .sop{ margin-top:var(--sp-4); background:var(--card-dark); color:oklch(0.955 0.03 85); border-radius:14px; padding:var(--sp-3); }
+  .sop .l{ font-size:var(--t-xs); font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+  .sop p{ margin:var(--sp-2) 0 0; font-family:var(--serif); font-size:var(--t-base); line-height:1.62; max-width:var(--medida); }
+  .sop b{ color:oklch(0.90 0.09 82); } .sop a{ color:oklch(0.86 0.09 82); }
+  .idea{ margin:var(--sp-4) 0; }
+  .idea .t{ font-size:var(--t-xs); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  .idea blockquote{ margin:var(--sp-2) 0 0; font-family:var(--serif); font-style:italic; font-size:var(--t-lg); line-height:var(--lh-mid); padding-left:var(--sp-3); position:relative; max-width:var(--medida); }
+  .idea blockquote::before{ content:"\201C"; position:absolute; left:-2px; top:-6px; font-size:30px; color:var(--gold); }
+  .idea .b{ font-size:15px; line-height:1.62; color:var(--ink-soft); margin-top:var(--sp-2); max-width:var(--medida); }
+  nav.toc{ display:flex; gap:var(--sp-1); overflow-x:auto; padding:var(--sp-2) 0; margin:var(--sp-3) 0 0; border-bottom:1px solid var(--line); }
+  nav.toc a{ flex:0 0 auto; font-size:var(--t-xs); font-weight:600; letter-spacing:.05em; text-transform:uppercase; text-decoration:none; color:var(--ink-soft); padding:6px 12px; border-radius:100px; border:1px solid var(--line); white-space:nowrap; }
+  nav.toc a:hover{ color:var(--gold-deep); border-color:var(--gold); }
+  .foot{ margin-top:var(--sp-6); padding-top:var(--sp-3); border-top:2px solid var(--gold); text-align:center; font-size:var(--t-xs); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); line-height:1.9; }
+</style>
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🧠 Radar André Oliveira · Edição completa</div>
+    <h1>As ferramentas de vendas ganharam tomada para o ChatGPT. O dinheiro está em quem liga os fios, e vigia cada um</h1>
+    <p class="chamada">Nesta semana, um sistema de vendas, uma empresa de crédito e um criador de vídeo lançaram encaixes para o ChatGPT e o Claude. Hoje cedo, uma falha com nota 10 de 10 no TeamViewer lembrou o outro lado: toda tomada nova é também uma porta nova. Quem instala e vigia essas tomadas ocupa o espaço de 2027.</p>
+    <div class="dateline">Edição Nº 122 · segunda-feira, 7 de dezembro de 2026</div>
+    <div class="fio"></div>
+  </header>
+
+  <div class="sumario">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><div><a href="#movimento">O movimento da semana</a><div class="d">O ChatGPT do dono está virando a mesa de trabalho da empresa. E as ferramentas estão vindo até ela.</div></div></li>
+      <li><div><a href="#novidades">As novidades da semana</a><div class="d">Base, Quick Soft, Motn, Gemini 4 Live, OmniAI, a falha do TeamViewer e o ensaio "todo software agora é de graça?".</div></div></li>
+      <li><div><a href="#territorio">Seu território: robôs, automação e encaixes</a><div class="d">A onda de encaixes chegou ao Brasil. Junto, a pergunta que ninguém faz: quem tem a chave?</div></div></li>
+      <li><div><a href="#negocio">IA aplicada a negócio</a><div class="d">O cliente confia mais na IA do que no anúncio, a voz da IA ficou instantânea e o acompanhamento de cliente virou aula no YouTube.</div></div></li>
+      <li><div><a href="#imagem">IA de imagem e vídeo</a><div class="d">O anúncio em vídeo agora nasce dentro da conversa com a IA.</div></div></li>
+      <li><div><a href="#mundo">🌍 Para onde o mundo vai</a><div class="d">Copiar um software inteiro ficou barato. O que não se copia é a confiança.</div></div></li>
+      <li><div><a href="#posicionamento">⭐ Onde você deve estar agora</a><div class="d">Três movimentos: instalar tomadas, vigiar tomadas e provar que a IA recomenda o cliente.</div></div></li>
+      <li><div><a href="#fontes">De onde veio cada informação</a><div class="d">Todos os links, com horário de Brasília, e o que não deu para confirmar.</div></div></li>
+    </ol>
+  </div>
+
+  <!-- 01 -->
+  <section class="materia" id="movimento">
+    <div class="titulo"><span class="n">01</span><h2>O movimento da semana</h2><span class="fio"></span></div>
+    <p class="abertura">Na segunda passada, a conclusão foi: fazer ficou barato, decidir ficou caro. Nesta semana, o mercado mostrou onde a decisão vai acontecer. É dentro do ChatGPT e do Claude que o dono já usa.</p>
+    <p class="texto capitular">Na quinta, o Valor noticiou que a Base, um sistema de gestão de vendas, ganhou um encaixe para o ChatGPT e o Claude. Na sexta, a Quick Soft lançou um encaixe parecido para o mercado de crédito. No sábado à noite, a Motn apresentou uma ferramenta que monta anúncio em vídeo dentro do Claude ou do ChatGPT.</p>
+    <p class="texto">São três setores diferentes fazendo o mesmo gesto. Em vez de pedir que o dono abra mais um sistema, a ferramenta vai até a conversa onde ele já está. O dono pergunta "quais vendas estão paradas há uma semana?" e a resposta sai do sistema de vendas dele, não de um palpite da IA.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>O nome técnico disso é MCP. É um padrão de encaixe, como a tomada de três pinos, que faz a IA conversar com as suas ferramentas. Antes, cada aparelho tinha um plugue diferente. Agora o plugue é um só, e as ferramentas estão saindo de fábrica com ele.</p></div>
+    <p class="texto">Pense na reforma de um escritório. A tomada padrão saiu, os aparelhos já vêm com o plugue certo. Mesmo assim, alguém precisa decidir onde cada tomada vai, ligar no quadro de luz e conferir se nenhuma está dando choque. Esse alguém é o eletricista. Ele não fabrica nada, e mesmo assim ninguém reforma sem ele.</p>
+    <p class="texto">E o choque apareceu hoje mesmo. Às 8h35, o boletim de segurança do TeamViewer, programa usado para acessar computadores à distância, entrou no Hacker News. A falha recebeu nota 10 de 10 em gravidade. A empresa diz que não viu ninguém explorando e pede atualização imediata.</p>
+    <div class="numeros">
+      <div class="numero"><div class="big">2 em 3</div><div class="lbl">empresas brasileiras já têm <b>robô de IA trabalhando</b>, mas poucas sabem quem o controla (Startups, 2 de dezembro)</div></div>
+      <div class="numero"><div class="big">10 de 10</div><div class="lbl">é a nota de gravidade da <b>falha no TeamViewer</b> publicada hoje. A empresa pede atualização imediata</div></div>
+      <div class="numero"><div class="big">0,39 s</div><div class="lbl">é o tempo da <b>primeira resposta falada</b> do Gemini 4 Live, segundo números do próprio Google</div></div>
+      <div class="numero"><div class="big">70+</div><div class="lbl">idiomas na <b>tradução ao vivo</b> do Gemini 4 Live, lançada na vitrine de produtos na quarta</div></div>
+    </div>
+    <div class="olho"><p>"O ChatGPT do dono virou o balcão da empresa. Eu ligo as ferramentas nele e cuido para nenhuma tomada virar porta aberta."</p><div class="quem">A frase para levar à reunião</div></div>
+    <div class="nota">
+      <div class="r">O arco da semana que passou</div>
+      <ul class="lista">
+        <li><b>116 (segunda):</b> fazer ficou barato. O preço migra para o julgamento.</li>
+        <li><b>117 (terça):</b> o motor da IA virou artigo de prateleira. O dinheiro está em saber em que negócio ligar.</li>
+        <li><b>118 e 119 (quarta):</b> o robô foi trabalhar. Dois terços das empresas têm um, poucas sabem quem manda nele.</li>
+        <li><b>120 (quinta):</b> o robô precisa conhecer a casa.</li>
+        <li><b>121 (sexta):</b> o cliente confia mais na resposta da IA do que no anúncio.</li>
+        <li><b>122 (hoje):</b> as ferramentas da casa estão ganhando tomada para a IA. Falta o eletricista.</li>
+      </ul>
+    </div>
+    <div class="hoje"><div class="r">O que isso significa para você</div><p>Você já liga ferramentas umas nas outras: WhatsApp, CRM, anúncio, planilha. A diferença agora é que o fio termina na conversa com a IA. Quem souber fazer essa ligação no negócio do cliente, com segurança, vende um serviço que o dono entende em uma frase: "pergunte ao ChatGPT e ele responde com os seus números".</p></div>
+  </section>
+
+  <!-- 02 -->
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades da semana</h2><span class="fio"></span></div>
+    <p class="abertura">Oito recortes. Os quatro primeiros contam o movimento: as ferramentas chegando à conversa com a IA. Os outros mostram o risco, a voz e o preço.</p>
+    <div class="recortes">
+
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>Sistema de vendas da Base passa a conversar com o ChatGPT e o Claude</h3>
+          <div class="credito"><span class="frescor antes">🟡 quinta, 3 de dezembro · 10h01</span><span>Valor Econômico, via Google Notícias</span></div>
+          <p class="texto">Segundo a manchete do Valor, a Base lançou um encaixe que liga o ChatGPT e o Claude ao seu sistema de gestão de vendas. É o recorte mais perto do seu terreno nesta semana.</p>
+          <p class="texto">Na prática, o vendedor ou o dono pode perguntar sobre as próprias vendas dentro da IA, sem abrir o sistema.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>CRM é o caderno digital onde a empresa anota cada cliente e cada negociação. Com o encaixe, esse caderno passa a "falar" com o ChatGPT. O Radar leu só o título; o texto completo do Valor é para assinantes.</p></div>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQVExZjVhY1FPNE82MW9Sc3M0TFAzVl9jMzNodW1kZTdDaU9VSG5tSFFvY01XdWtBS2JPZzFIdkJWWV8xOUNHcnV0R1UxMDMxa1pBMHpDYS04WlhobE10ZlVTdk80bkZnZkR2cTVOSWxLRkpNaVUyZFFRQUZiSjQwRUZOeDQzOUFncFNja1cyVnlMZWdTSHJHbFlHeFBYdnZSbzdHS0Y1WnIzekx4VU5iamV0X1BBRGh3RjJSLVpmb2nSAc8BQVVfeXFMUE9lS25FMnJvVjM5OGp6c21PaGc1WjVtSjJDSzlQcnAxX082eFNmcjVDbXloc0R4R3RHbzB0RmJoZGxxUU1meGJybEZsV2dEQnJVeFJDNWdHeDluYjdWZk4zY0doTnVtdmdsSEhhZThNSmgzbjlQRkJhWWNfeThPSWZacDdsMlIwSEVjamx4ZjBnaHhfbXdXN2JfcVA2Q09HWW9YSWhUY2pJcVYtSEttemhqbHVZY1NaRFVQMEgyaHRtRTVDWXZsb29DeWxHQ0Nn?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>Quick Soft leva o mesmo encaixe para o mercado de crédito</h3>
+          <div class="credito"><span class="frescor antes">🟡 sexta, 4 de dezembro · 16h46</span><span>Mobile Time e Let's Money, via Google Notícias</span></div>
+          <p class="texto">A Quick Soft, que faz sistemas para empresas de recebíveis, lançou um conector de IA para esse mercado. Duas publicações diferentes deram a notícia, na sexta e no domingo.</p>
+          <p class="texto">Por que importa: se até o setor de crédito, que é cheio de regra, está abrindo tomada para a IA, o comércio comum vai pelo mesmo caminho.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE5oUnV5WGpxQ05Kcm95RVBQOGduMUZRMDh0aEdfOGZTVzlHVFNpS3JLRnpxZC0wb2dqbnZyXzYzQWVGR3hyZng1LTNsVDZqVnlCdWNZRGdFOVBvaTFhWDdqa015bFJzVXJ5S19ndktmX0dOUGhaclRF?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>Motn 2.0: o anúncio em vídeo agora nasce dentro do Claude ou do ChatGPT</h3>
+          <div class="credito"><span class="frescor antes">🟡 sábado, 5 de dezembro · 23h20</span><span>Product Hunt</span></div>
+          <p class="texto">A Motn cria animações a partir de uma instrução escrita. Na versão 2.0, segundo a página do produto, dá para montar anúncios em vídeo pelo encaixe dentro do Claude ou do ChatGPT. Os elementos continuam editáveis depois, e o resultado sai em vídeo comum (MP4).</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>O Product Hunt é uma vitrine onde produtos novos são lançados. A instrução escrita que você dá para a IA se chama prompt. Aqui, o prompt vira um vídeo de anúncio sem sair da conversa.</p></div>
+          <div class="link"><a href="https://www.producthunt.com/products/motn-ai">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>OmniAI junta WhatsApp, CRM, telefone e robôs de IA num sistema só</h3>
+          <div class="credito"><span class="frescor antes">🟡 sexta, 4 de dezembro · 14h34</span><span>O Globo, via Google Notícias</span></div>
+          <p class="texto">É o caminho oposto ao da tomada. Em vez de ligar ferramentas na IA, a OmniAI põe tudo debaixo do mesmo teto: conversa no WhatsApp, cadastro de cliente, telefone e robôs.</p>
+          <p class="texto">Os dois caminhos vão disputar o mesmo cliente em 2027: o shopping que tem tudo ou a casa com tomada para qualquer aparelho. Saber explicar essa diferença ao dono já é consultoria.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxNM0Fkek9Jbms2VGh0ZEdPd0I5MXUxUGtqREpWYXZzWURKUlBGM1ZqZGhJVXB3RzF4UjJwTmZyenVYejZjcENzNzNLZkxaS1BNdG01TDViSlJEaDFWR25sRmEzT2RsbEctaVFmenU4ZjhNb19NTklNazlOSFpWUWtTWnktZVlacm1PY0dQd0NIZnlyWlNyU1JjVEZXYzR5QnY1RmR1QjlGN1htRmRjc0NOWTkwS181cGNmTy1KLWJGcnBXcldacVRNbFV2eWtWWWxadkdLdkJFN1hRZ9IB6AFBVV95cUxNaHk4WGptbHV3eWh5X3ZIZENtMzhaQ3VQTmpLZUVDSnplQ2ptSEFUVzhUb1BFeHNFVTQzVEhIMXhESTBhRnFPeW9qOGhfZHBlMkhQV2k5Q0g1MlZCV1A2ZFFOcU9LY0pWSDE1XzdoZ1ZrSGRIbVVOMW5YZlJJWEVjNEhHT3lzRFBWektKakc3UmNkSF9SbVNDSnoya2JjaVVOR2RKUzc0cktmMnlIWW0tSWJqM1RTd1N2NDNNdVpRV2lsVG91MlhqdmIxdmZmQlY2ZnF2Tm9mZHlseThtcFgtNFJ1aFlRN1Rz?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">05</div>
+        <div>
+          <h3>Falha com nota máxima de gravidade no TeamViewer</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 8h35</span><span>TeamViewer, via Hacker News</span></div>
+          <p class="texto">O TeamViewer publicou hoje um alerta sobre uma sequência de falhas que permitiria rodar programas no computador da vítima pela internet. A nota é 10 de 10. A correção está na versão 15.84.7.</p>
+          <p class="texto">A empresa diz não ter visto ataque. Como proteção extra, os aparelhos com versão antiga só aceitam conexão de quem já se conectou antes.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>O Hacker News é um mural onde programadores do mundo todo postam o que saiu. O TeamViewer é a "chave de casa" que muita empresa entrega ao técnico para mexer no computador à distância. Uma falha assim é a fechadura com defeito de fábrica. Se o seu cliente usa, a atualização é para hoje.</p></div>
+          <div class="link"><a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">06</div>
+        <div>
+          <h3>Gemini 4 Live: a IA do Google responde falando em 0,39 segundo e traduz ao vivo</h3>
+          <div class="credito"><span class="frescor antes">🟡 quarta, 2 de dezembro · 14h19</span><span>Product Hunt</span></div>
+          <p class="texto">O Google colocou na vitrine o Gemini 4 Live e o Live Translate. São versões feitas para conversa por voz em tempo real, com tradução em mais de 70 idiomas.</p>
+          <p class="texto">Segundo números do próprio Google, a primeira resposta sai em 0,39 segundo. As avaliações elogiam a velocidade e reclamam de respostas inventadas de vez em quando.</p>
+          <div class="link"><a href="https://www.producthunt.com/products/gemini-6">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">07</div>
+        <div>
+          <h3>"Então todo software agora é de graça?"</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 5h43</span><span>Mat Duggan, via Hacker News</span></div>
+          <p class="texto">Um ensaio de 13 de novembro que voltou à discussão hoje. O autor conta que viu um clone do pacote da Adobe, com versões do Lightroom e do InDesign, feito com IA.</p>
+          <p class="texto">A tese dele: a vantagem da Adobe nunca foi a dificuldade de copiar. Foi a confiança e o hábito de mais de 15 anos dos usuários. É opinião, não estudo, mas acerta em cheio o seu posicionamento.</p>
+          <div class="link"><a href="https://matduggan.com/so-all-software-is-free-as-in-money-now/">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">08</div>
+        <div>
+          <h3>A IA chinesa DeepSeek ficou mais rápida em máquina mais barata</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 5h28</span><span>doubleAI, via Hacker News</span></div>
+          <p class="texto">A doubleAI diz ter feito o DeepSeek rodar até três vezes mais rápido do que a forma usual, numa placa da Nvidia de geração anterior. O texto é de 11 de novembro e apareceu hoje no mural.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>É o mesmo carro andando mais com menos gasolina. Para você, significa que o custo de usar IA continua caindo. Volta o recado da edição 117: o motor virou artigo de prateleira. É a afirmação da própria empresa, sem teste independente.</p></div>
+          <div class="link"><a href="https://www.doubleai.com/research/gb300-speed-on-b200-hardware">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="materia" id="territorio">
+    <div class="titulo"><span class="n">03</span><h2>Seu território: robôs, automação e encaixes</h2><span class="fio"></span></div>
+    <p class="abertura">Até o mês passado, o encaixe era assunto de programador. Nesta semana, virou notícia no Valor e no Mobile Time. Quando o jornal de negócios publica, o dono da empresa começa a perguntar.</p>
+    <p class="texto">Some a semana: Base (vendas), Quick Soft (crédito), Motn (vídeo) e o Figma, que o iMasters explicou na quinta à noite. São quatro ferramentas que agora conversam com a IA do cliente. E uma pesquisa publicada na quinta pelo ES Hoje diz que automação passou a IA na lista de prioridades das empresas para 2027.</p>
+    <p class="texto">Juntando as duas coisas, o dono não quer "uma IA". Ele quer que o trabalho aconteça sozinho. O encaixe é o que transforma a conversa com a IA em trabalho feito.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>Robô de IA é um programa que executa uma tarefa do início ao fim sozinho. Um time de robôs trabalhando juntos é o que você chama de squad. Sem encaixe, o robô só conversa. Com encaixe, ele consulta o CRM, manda a mensagem e anota o resultado.</p></div>
+    <p class="texto">Agora o outro lado. Cada encaixe é uma chave de casa entregue a um programa. No dia 19 de novembro, o pacote oficial do kit de robôs da Microsoft foi adulterado por hackers, segundo o IT Forum. Hoje, o TeamViewer. E a reportagem da Startups de quarta lembra que poucas empresas sabem quem controla os robôs que já têm.</p>
+    <p class="texto">É como um condomínio que distribuiu cópia da chave para o jardineiro, a faxineira e o entregador. Ninguém anotou quem tem qual. Funciona até o dia em que some alguma coisa.</p>
+    <div class="nota">
+      <div class="r">As quatro perguntas de cada tomada</div>
+      <ul class="lista">
+        <li><b>O que ela liga:</b> qual ferramenta, qual IA, e o que passa pelo fio (cliente, preço, conversa).</li>
+        <li><b>O que ela pode fazer:</b> só ler, ou também mandar mensagem, apagar e mudar preço?</li>
+        <li><b>Com que chave:</b> a senha de quem? Vence quando? Quem desliga se der problema?</li>
+        <li><b>Qual a prova:</b> fica registrado o que o robô fez, para conferir depois?</li>
+      </ul>
+    </div>
+    <div class="hoje"><div class="r">O que isso significa para você</div><p>Você já tem as duas metades do serviço: sabe ligar as ferramentas (automação) e já pensou no check-up dos robôs (edição 116). A semana juntou as duas num pacote só: instalar a tomada e entregar junto a ficha das quatro perguntas. É o que separa você de quem só segue tutorial do YouTube.</p></div>
+  </section>
+
+  <!-- 04 -->
+  <section class="materia" id="negocio">
+    <div class="titulo"><span class="n">04</span><h2>IA aplicada a negócio</h2><span class="fio"></span></div>
+    <p class="abertura">Três mudanças na semana, todas no balcão: onde o cliente decide, como a IA atende por voz e como se acompanha quem sumiu.</p>
+    <p class="texto"><b>Onde o cliente decide.</b> Na sexta, o Meio e Mensagem publicou um estudo: o consumidor confia mais na IA do que em anúncios. Na quarta, o G7 ABC escreveu que a IA acabou com o clique fácil. E um post atribuído ao Google falou de um painel para medir as visitas que vêm da busca com IA. A edição 121 contou essa história em detalhe.</p>
+    <p class="texto">Também na sexta, o site quasa.io apresentou a Opinly, plataforma que pesquisa concorrentes e publica conteúdo para busca de forma automática. A ferramenta de fazer está ficando barata. O que continua raro é saber o que publicar e medir se a IA passou a recomendar a empresa.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>Aparecer nas respostas da IA, como antes se buscava aparecer no Google, tem nome na área: GEO. O SEO arrumava a loja para o Google achar. O GEO arruma a loja para a IA entender e indicar.</p></div>
+    <p class="texto"><b>Como a IA atende por voz.</b> O Gemini 4 Live responde falando em menos de meio segundo, segundo o Google. Em novembro, a Vivo anunciou que vai trocar o menu do "digite 1" por IA que conversa. Quando a voz da IA fica tão rápida quanto a de uma pessoa, o atendimento por telefone da pequena empresa entra no jogo.</p>
+    <p class="texto"><b>Como se acompanha quem sumiu.</b> No YouTube, os vídeos de acompanhamento de cliente com IA seguem subindo: um tutorial de follow-up no Kommo passou de 19 mil visualizações, e um curso de CRM com WhatsApp, de 15 mil. Um deles é só para imobiliárias. O mercado está aprendendo o seu ofício.</p>
+    <div class="olho"><p>"Software ficou quase de graça. Confiança não. É ela que eu vendo."</p><div class="quem">A segunda frase para a reunião</div></div>
+    <div class="hoje"><div class="r">O que isso significa para você</div><p>Follow-up significa voltar a falar com quem pediu preço e sumiu. Os vídeos ensinam a montar. Quase nenhum ensina a decidir para quem mandar, quando e com qual mensagem. Venda essa parte, e venda por nicho: "acompanhamento de cliente para imobiliária" é mais fácil de comprar do que "automação".</p></div>
+  </section>
+
+  <!-- 05 -->
+  <section class="materia" id="imagem">
+    <div class="titulo"><span class="n">05</span><h2>IA de imagem e vídeo</h2><span class="fio"></span></div>
+    <p class="abertura">Semana fraca em ferramenta nova de imagem. A notícia é outra: o vídeo de anúncio mudou de endereço.</p>
+    <p class="texto">A Motn 2.0 é o melhor exemplo. Você descreve o anúncio na conversa com o Claude ou o ChatGPT, e o vídeo sai pronto, com textos e elementos que dá para ajustar depois. Segundo a página do produto, também conversa com sites montados no Framer e no Lovable.</p>
+    <p class="texto">É a mesma lógica da seção 01. Antes, o vídeo nascia num programa de edição, aberto por um especialista. Agora pode nascer na conversa do dono. É como a gráfica rápida que foi parar dentro da papelaria: o cliente nem precisa atravessar a rua.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>"Motion graphics" é aquele vídeo de anúncio feito de textos, formas e logos que se mexem, sem filmagem. É o formato mais usado em anúncio de rede social de pequena empresa. A página da Motn fala em "100 tokens por 1 dólar". Token é a unidade que as empresas de IA cobram, como o minuto na conta de telefone antiga.</p></div>
+    <p class="texto">O resto do sinal é antigo e já foi contado em outras edições: a Pollo AI fazendo campanha com a OpenAI (outubro) e o guia da Exame para gerar vídeo grátis no celular (outubro).</p>
+    <div class="hoje"><div class="r">O que isso significa para você</div><p>Quando o vídeo sai em minutos, o dinheiro não está mais em produzir. Está em testar. Dez versões do mesmo anúncio, cada uma com um gancho, rodando com pouca verba, e a melhor ganhando o dinheiro. Você já faz tráfego pago. Isso é tráfego pago com fábrica própria de criativo.</p></div>
+  </section>
+
+  <!-- 06 -->
+  <section class="materia" id="mundo">
+    <div class="titulo"><span class="n">06</span><h2>🌍 Para onde o mundo vai</h2><span class="fio"></span></div>
+    <p class="abertura">Se uma pessoa com IA consegue copiar o pacote da Adobe, o que ainda vale dinheiro? O ensaio que circulou hoje responde: confiança e hábito.</p>
+    <p class="texto">Três sinais da semana apontam para o mesmo lugar. Copiar software ficou barato (Mat Duggan). Rodar a IA ficou mais barato (doubleAI). E o E-Commerce Brasil já tinha avisado, em novembro, que a IA facilitou criar produto, mas achar cliente ficou mais difícil.</p>
+    <p class="texto">Na sexta, o mesmo E-Commerce Brasil perguntou se o marketing será o motor do crescimento em 2027. Faz sentido: quando todo mundo consegue fabricar, quem sabe vender vira o gargalo. É a feira lotada de barracas iguais. Ganha quem tem freguês fiel.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>Gargalo é o ponto mais estreito da garrafa, onde tudo trava. Na economia da IA, o gargalo saiu da fábrica e foi para o balcão: achar cliente, ganhar a confiança e manter o cliente voltando.</p></div>
+    <p class="texto">Para quem está na primeira startup, o recado prático: não comece pelo produto. No YouTube, "como montar uma agência de automação com IA em 2026" passou de 80 mil visualizações, e "negócio de uma pessoa só com robôs de IA" também circula. Milhares vão montar a mesma barraca. A saída é escolher um nicho, vender o serviço na mão primeiro e só depois transformar em produto o que se repetiu.</p>
+    <p class="texto">Um espaço em aberto mais distante: na quarta, a Startups entrevistou quem vê nichos para "IA física" na América Latina, que é a IA dentro de máquinas e robôs de verdade. Não é o seu terreno hoje, mas vale acompanhar.</p>
+    <div class="hoje"><div class="r">O que isso significa para você</div><p>Sua base inteira (vendas, tráfego, busca, atendimento, acompanhamento) fica do lado de vender e de ganhar confiança. É o lado que a IA está deixando mais caro, não mais barato. Isso é uma vantagem. Mas só vira dinheiro se tiver nome, preço e nicho.</p></div>
+  </section>
+
+  <!-- 07 -->
+  <section class="materia" id="posicionamento">
+    <div class="titulo"><span class="n">07</span><h2>⭐ Onde você deve estar agora</h2><span class="fio"></span></div>
+    <p class="abertura">O cruzamento desta semana: as ferramentas dos seus clientes estão ganhando tomada para a IA, e quase ninguém está instalando nem vigiando. Você já sabe ligar ferramentas e já sabe vender. Três movimentos para ocupar esse espaço.</p>
+
+    <p class="texto"><b>Movimento 1 — Seja o instalador de tomadas de vendas.</b> Pegue as ferramentas que o cliente já paga, como CRM, WhatsApp e anúncios, e ligue na IA que ele já usa. O resultado se explica em uma frase: "pergunte ao ChatGPT quais clientes estão parados e ele responde com os seus números".</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>É a instalação do ar-condicionado. O aparelho a loja vende. A instalação bem feita é que faz funcionar, e ninguém quer furar a parede sozinho. Preço fechado de instalação, mais uma mensalidade pequena de manutenção.</p></div>
+    <div class="hoje"><div class="r">O primeiro passo, esta semana</div><p>Liste as cinco ferramentas que mais aparecem nos seus clientes. Veja quais já têm encaixe oficial para o ChatGPT ou o Claude. Ligue uma delas na sua própria conta e grave um vídeo de dois minutos fazendo três perguntas de dono. Esse vídeo é a sua proposta.</p></div>
+
+    <p class="texto"><b>Movimento 2 — Vigie as tomadas que já existem.</b> É a evolução do "fiscal dos robôs" da edição 116. Hoje o TeamViewer, mês passado o kit da Microsoft: toda empresa com robô tem chaves espalhadas e não sabe. Um inventário mensal das tomadas é serviço recorrente, com cara de seguro.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>É a troca de fechadura depois que o funcionário sai da empresa. Ninguém pensa nisso até o dia em que precisa. Você vende a ficha das quatro perguntas da seção 03, preenchida todo mês, e o aviso quando sai uma falha como a de hoje.</p></div>
+    <div class="hoje"><div class="r">O primeiro passo, esta semana</div><p>Preencha a ficha das quatro perguntas para as tomadas do seu próprio Radar (GitHub, WhatsApp, IA). Depois, mande uma mensagem a dois clientes perguntando se usam TeamViewer e se já atualizaram para a versão 15.84.7. Quem responder "não sei" é o seu primeiro cliente.</p></div>
+
+    <div class="olho"><p>"Construir qualquer um constrói. Eu ligo, eu vigio e eu provo que traz cliente."</p><div class="quem">A frase da sua apresentação</div></div>
+
+    <p class="texto"><b>Movimento 3 — Prove que a IA recomenda o seu cliente.</b> A sexta mostrou que o cliente confia mais na IA do que no anúncio. Você faz tráfego pago e SEO. O próximo passo natural é medir e melhorar o que a IA fala da empresa, e cobrar por essa régua.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>É a pesquisa de "quem você indicaria?" feita com o balconista mais consultado da cidade, que agora é a IA. Você pergunta, anota a resposta, arruma a loja e pergunta de novo no mês seguinte.</p></div>
+    <div class="hoje"><div class="r">O primeiro passo, esta semana</div><p>Escolha três clientes. Para cada um, faça dez perguntas de comprador no ChatGPT e no Gemini ("qual a melhor clínica de X em Fortaleza?"). Anote quem aparece. Confira também se o painel novo do Google que mede a busca com IA já está no Search Console deles. Monte uma página com o resultado e apresente como diagnóstico gratuito.</p></div>
+  </section>
+
+  <!-- 08 -->
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">08</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="abertura">Todos os links, com horário de Brasília. Títulos em inglês vêm com a tradução entre parênteses.</p>
+    <ol class="src">
+      <li>🟢 hoje, 8h35 (horário em que apareceu no Hacker News) — <b>"RCE Exploit in TeamViewer"</b> ("Falha que permite rodar programas à distância no TeamViewer"), boletim TV-2026-1017, lido na íntegra · <a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/">clique aqui</a></li>
+      <li>🟢 hoje, 5h43 (horário em que apareceu no Hacker News) — <b>"So all software is free as in money now?"</b> ("Então todo software agora é de graça?"), Mat Duggan, ensaio de 13 de novembro, lido na íntegra · <a href="https://matduggan.com/so-all-software-is-free-as-in-money-now/">clique aqui</a></li>
+      <li>🟢 hoje, 5h28 (horário em que apareceu no Hacker News) — <b>"Maxwell made DeepSeek-v4.1-Flash on B200s faster than comparable GB300s"</b> ("Maxwell deixou o DeepSeek mais rápido em placas B200 do que em GB300"), doubleAI, texto de 11 de novembro, lido na íntegra · <a href="https://www.doubleai.com/research/gb300-speed-on-b200-hardware">clique aqui</a></li>
+      <li>🟡 sábado, 5 de dezembro, 23h20 — <b>Motn 2.0</b>, Product Hunt, página lida · <a href="https://www.producthunt.com/products/motn-ai">clique aqui</a></li>
+      <li>🟡 quarta, 2 de dezembro, 14h19 — <b>Gemini 4 Live &amp; Live Translate</b>, Product Hunt, página lida · <a href="https://www.producthunt.com/products/gemini-6">clique aqui</a></li>
+      <li>🟡 quinta, 3 de dezembro, 10h01 — <b>"MCP da Base conecta ChatGPT e Claude à gestão de vendas"</b>, Valor Econômico (só o título) · <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQVExZjVhY1FPNE82MW9Sc3M0TFAzVl9jMzNodW1kZTdDaU9VSG5tSFFvY01XdWtBS2JPZzFIdkJWWV8xOUNHcnV0R1UxMDMxa1pBMHpDYS04WlhobE10ZlVTdk80bkZnZkR2cTVOSWxLRkpNaVUyZFFRQUZiSjQwRUZOeDQzOUFncFNja1cyVnlMZWdTSHJHbFlHeFBYdnZSbzdHS0Y1WnIzekx4VU5iamV0X1BBRGh3RjJSLVpmb2nSAc8BQVVfeXFMUE9lS25FMnJvVjM5OGp6c21PaGc1WjVtSjJDSzlQcnAxX082eFNmcjVDbXloc0R4R3RHbzB0RmJoZGxxUU1meGJybEZsV2dEQnJVeFJDNWdHeDluYjdWZk4zY0doTnVtdmdsSEhhZThNSmgzbjlQRkJhWWNfeThPSWZacDdsMlIwSEVjamx4ZjBnaHhfbXdXN2JfcVA2Q09HWW9YSWhUY2pJcVYtSEttemhqbHVZY1NaRFVQMEgyaHRtRTVDWXZsb29DeWxHQ0Nn?oc=5">clique aqui</a></li>
+      <li>🟡 sexta, 4 de dezembro, 16h46 — <b>"Quick Soft lança MCP para mercado levar IA ao crédito estruturado"</b>, Mobile Time (só o título) · <a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE5oUnV5WGpxQ05Kcm95RVBQOGduMUZRMDh0aEdfOGZTVzlHVFNpS3JLRnpxZC0wb2dqbnZyXzYzQWVGR3hyZng1LTNsVDZqVnlCdWNZRGdFOVBvaTFhWDdqa015bFJzVXJ5S19ndktmX0dOUGhaclRF?oc=5">clique aqui</a></li>
+      <li>🟡 domingo, 6 de dezembro, 7h21 — <b>"Quick Soft lança conector de IA para recebíveis"</b>, Let's Money (só o título) · <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPdl80S0h4eElDUzZXTlJjRVgySkxJUDctc192TzJKZ2kwc01qU1o4eHBpblJ3SjdFSExtU2ZXQ0RhX1BDLVJ2bklraFp2VXZ0X2pTcmdOQU85dHZHRy1BcFVnaGk4ZFFPa0kteXdobUZrUGpNTnVCUGlRLU9obHVPLQ?oc=5">clique aqui</a></li>
+      <li>🟡 sexta, 4 de dezembro, 14h34 — <b>"OmniAI reúne WhatsApp, CRM, telefonia e agentes de IA num só sistema"</b>, O Globo (só o título) · <a href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxNM0Fkek9Jbms2VGh0ZEdPd0I5MXUxUGtqREpWYXZzWURKUlBGM1ZqZGhJVXB3RzF4UjJwTmZyenVYejZjcENzNzNLZkxaS1BNdG01TDViSlJEaDFWR25sRmEzT2RsbEctaVFmenU4ZjhNb19NTklNazlOSFpWUWtTWnktZVlacm1PY0dQd0NIZnlyWlNyU1JjVEZXYzR5QnY1RmR1QjlGN1htRmRjc0NOWTkwS181cGNmTy1KLWJGcnBXcldacVRNbFV2eWtWWWxadkdLdkJFN1hRZ9IB6AFBVV95cUxNaHk4WGptbHV3eWh5X3ZIZENtMzhaQ3VQTmpLZUVDSnplQ2ptSEFUVzhUb1BFeHNFVTQzVEhIMXhESTBhRnFPeW9qOGhfZHBlMkhQV2k5Q0g1MlZCV1A2ZFFOcU9LY0pWSDE1XzdoZ1ZrSGRIbVVOMW5YZlJJWEVjNEhHT3lzRFBWektKakc3UmNkSF9SbVNDSnoya2JjaVVOR2RKUzc0cktmMnlIWW0tSWJqM1RTd1N2NDNNdVpRV2lsVG91MlhqdmIxdmZmQlY2ZnF2Tm9mZHlseThtcFgtNFJ1aFlRN1Rz?oc=5">clique aqui</a></li>
+      <li>🟡 quinta, 3 de dezembro, 23h06 — <b>"Figma MCP Server: o que muda no handoff design-código"</b>, iMasters (só o título) · <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxPc25SOTAyUXhWYXdmZU1LbXQ2VF9nbENISDFHOW5YVXRteVN1NG0xWTlYRDdLdFV4alBwX21NYzY0NFBDREJ3cTJyZDBNT3BwSDhscFpUZDlsYjIxS0RRY05CUms2R0JMS3lUNkdOV0lsUEo2Qkt1VDJmZDhHMkRPdTZaNFk1LXRwcGhrQUYyck1TeVpETEFEa3VRZl9Kbks1Sk5nWGpDV3hvVTFobGEzUHFuY3Y?oc=5">clique aqui</a></li>
+      <li>🟡 quinta, 3 de dezembro, 9h29 — <b>"Automação supera IA entre as prioridades das empresas para 2027"</b>, ES Hoje (só o título) · <a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE5YM1JxN2l3LXFJQlZaX093WXEtNU9rWDkxOHM3ZnRBZzFXYldUWHM2djQ4THFVN1FkeEZxMVBMRkNtbzBXako4Ykx1QkV4TFJMMmZITjdoRF9PWEhaa2tHd3RoTlBIejlQRWp2Z1d2REVUZVY1T1E1Uw?oc=5">clique aqui</a></li>
+      <li>🟡 quarta, 2 de dezembro, 11h50 — <b>"Dois terços das empresas brasileiras já têm agentes de IA em produção, mas poucas sabem quem os controla"</b>, Startups (só o título) · <a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxOZjc2X0p4N0U2Z3NEZWZfTXY3QTlfcE5NZnh0eG16NG9rdWU0Qnh4eHcxTUNRTjJfTzhiWE9yTjMtWUt0NTZiVzhvSTdwSGd5QTh3WGFZOUYyWkM0Rm9kZjJmWE1nRUh4TndadVF3eXk4VlFQTnBjak4xVTh6bE55TXRBRXlZM0JWNS1pMmlBb1o4LWhlTGNEOGZGTEI5US1GeHpkUjNtdXRiaW1KYmZrblRZZl91ZDVxRlZsT3hmYk1EeDJpQ0p6Mg?oc=5">clique aqui</a></li>
+      <li>🟡 19 de novembro — <b>"Hackers comprometem pacote oficial do Microsoft Agent Framework no PyPI"</b>, IT Forum (só o título) · <a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE5TYUxOeFNlVEpIUENNazFXU2s3RUNSYWxDakVkNjcxWmlmZjBtMjVxTVZwZHptNnZ2YU8xeldwMXZEOTVSdnAxYzBUSjZPU2N6SDBEbWpFTzFrSWNpNF9yVnA4Qm5xMXRISHF5TnZXWdIBdEFVX3lxTE1BSXRtTXpqT0NfTWRfbzg3bng5OEkwRjcyLWhNWUtxcmZwWXZUMldaZl9qdG5US3VXakpBcWpIODM4Z2R3bVh5UVdDQUhxaHMyZmY1SWxlM0hoYVRsNGJ5QXpydFJPSWdRMWE5WU9kUTlXenRf?oc=5">clique aqui</a></li>
+      <li>🟡 sexta, 4 de dezembro, 6h06 — <b>"Consumidor confia mais em IA do que em anúncios, diz estudo"</b>, Meio e Mensagem (só o título) · <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxPdEZPb1U5TkwtdTBCQnlXcWhBNHREdHJEOEhTTUVaNjhPYXRPT3lWY1pkTy15NXRObnNxUlgyOXdacVRXUXBJMWgwVU4zb0Z5Nmo0Qnhtc3VLT1ZETHlJUVJWZTVaM2N2T19aRnpBM3pwdEtHa2owcTVTWlBxamwtTERScEs4Q1FOOEJPQWVYVHdiZmVrYTNSdWE3bzVWcndzNlg4?oc=5">clique aqui</a></li>
+      <li>🟡 quinta, 3 de dezembro, 15h26 — <b>post sobre recursos novos do Search Console para a busca com IA</b>, Instagram (só o título) · <a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE91UDZhaU80THctNmw3MFJzekhiWU5vOUg2bElyNEdYLUphcFBHeVVRQnV6Snp6cWxGdEtpOE5LdHBqanA3VjV6Xy1nMlItY25TZnc?oc=5">clique aqui</a></li>
+      <li>🟡 quarta, 2 de dezembro, 16h06 — <b>"A IA acabou com o clique fácil, e sua empresa pode ser a próxima"</b>, G7 ABC (só o título) · <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxOemdBYkp4Vk1fMVQwbFhSZDM4VW80UWxPeVFGWHprTzNneUs3dWdlUHJCWTdnSFd4dXd6TVMxcHJJVDJhSkstTnBaTjlNNmZuY3ZLSXpzZ0x4MDNCRFE1dmFfQ1FGRUo4NkZtbk5kVk5rak9EMlJtUzZ4SWtySGVMclgyc1B2akZlQmJxSVplR3NWYVYwWnZTWURpWQ?oc=5">clique aqui</a></li>
+      <li>🟡 sexta, 4 de dezembro, 18h59 — <b>"Opinly – Plataforma de SEO com IA, pesquisa de concorrentes e publicação automatizada de conteúdo"</b>, quasa.io (só o título) · <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxNT0lYMVYwX2hudEpqenlGWjMzN3RQVlVVVDhTZWRpWFE2YTJfTmlDU3ExY0sycmN1N25oY0xHak1qbThMWTlkSEMzLUxkQTRFZlJrUTkyWDV4a1dNanpyUVdTSjNObVg1dmVQVHg2ZWd6cDZIVHk4QmZZbjNGVXU0RXE2c0ZKSmNOdU1DaV93WmxqZDc3bFplVmZDcjhBV2RZNlNIZHp3WjNSRlRzd3k2REg0SlBfM3NYWkowRA?oc=5">clique aqui</a></li>
+      <li>🟡 3 de novembro — <b>"Vivo vai substituir URA de atendimento por IA conversacional"</b>, TELETIME News (só o título) · <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTFBDbzJFcks1SzIzYTN5QnExT05BQ0taajVXOEhrQ0REQTNJX2FDVHB4UUpvTm42Nndqb1h6TVRJQWkyQ052SlBEdjctN1JUMndSX0U3NUtVWHpQM1UwMjg2MjRPUjRCdzdqS01DYXdXU1NhUnE0NEJhSGRjTmF4Ujg?oc=5">clique aqui</a></li>
+      <li>🟡 sexta, 4 de dezembro, 11h00 — <b>"O marketing vai ser o motor do crescimento dos negócios em 2027?"</b>, E-Commerce Brasil (só o título) · <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNdlpoc196U2xscjF2QVZIeG5CZkdzb3JocVNfTF9HZ2hBeVJDdnFlbTRUWnRjQk9fMHJ1eDdGU0VZbXAzdGl2aC1qSFY2M3NobDJLX05BUjNtbWxsRmlhMUZpbmNvSU91VWFHS2hJUmd0NlNkVXFzV0RXSWJKS28ya1NrVjdwWmZYbU1KMzlrUmpkVEpqYjJ0bVRibk94T2E2THRDLVVfYmlpZw?oc=5">clique aqui</a></li>
+      <li>🟡 19 de novembro — <b>"A IA facilitou criar produtos digitais, mas encontrar clientes ficou mais difícil"</b>, E-Commerce Brasil (só o título) · <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxNY0d2c1FUX3hfV1B3NGdaZjVQeUZFZVItTU5WUWpsTi01RzYxNndOQVROZk1zRzc5UlMybm02MWNoMWxIaWt5amd4QVBGdkRaOUlJRDBXMzJIempqT1pmRkM5ODM4UEZQa1pMLUZSR2tuVkpaVjJCeUY4anNHWDZnSG1aRlNaNW5iQjg2UHVtUlhTWkNyNVlQSmoyWUpjNzVwV05VemdMcWtFTjNRdXRhOFN0RWxjWU9NNzJ5OGtjbVA?oc=5">clique aqui</a></li>
+      <li>🟡 quarta, 2 de dezembro, 14h27 — <b>"Há oportunidades de nicho para IA física na América Latina"</b>, Startups (só o título) · <a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxPSUJIRjNRdUdubDlMbXUwSGlkaXpteE1fa2lBYlNOam1PQlVXNUhkRlBCMklQZ0FaWmtGVWpITHZqbmYzX3VRVU53Z0s5UlVzWnQ4djZXMXpRYlFlWXJPRUROTUJtWWZhWU9oakhCckRNd2plRXR5UjhZdzVqd2JPbEpNTTl4aEdWakw1MEh5dElGcmxNSWc?oc=5">clique aqui</a></li>
+      <li>🟡 8 de outubro — <b>"Pollo AI transforma ideias criativas em campanhas com a OpenAI"</b>, OpenAI (só o título) · <a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE5aNElHNlZka0RURHNsazZnR01lTDA3OWxIc3VNNEx0NEY2d2xOWDUtak15YmtEd1ptaDFwQk16dkd0Ui1NUENWNEVBalZmSXJQa2c?oc=5">clique aqui</a></li>
+      <li>🟡 10 de outubro — <b>"Como criar vídeos com IA no celular de graça"</b>, Exame (só o título) · <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPcV9ENExmM0gzUmtDcWltNThYMFMwdnItdkN0Q0dmbjV1N3lWeUg1RGR1T2EzdEhxOHlrUl9kZlNBYW11dXBhSlY3dVNWMkp2b1duUm1DTExtaHBJOU1lLVdyVEFnaE1DajF1eGVTMmRZM1JRNkxPRU83LVhVOFQ4NWE3Zk5qTndkOTJ5VlpFbkExX1VhQ2l6R0x3X3ZKYl80enhYaHFkYzlqTE15?oc=5">clique aqui</a></li>
+      <li>YouTube — <b>"Kommo CRM | Follow-up com IA"</b>, RBMIDIA, 19 mil visualizações · <a href="https://www.youtube.com/watch?v=2jbWT5-oAoU">clique aqui</a></li>
+      <li>YouTube — <b>"FULL COURSE: AI CRM + WhatsApp + Follow-up (like you've never seen before)"</b> ("Curso completo: CRM com IA + WhatsApp + acompanhamento de cliente"), Rafael Melgaço, 15 mil visualizações · <a href="https://www.youtube.com/watch?v=EMeSRFa-dcA">clique aqui</a></li>
+      <li>YouTube — <b>"DESENHEI um follow-up com IA para IMOBILIÁRIAS"</b>, Rafael Milagre · <a href="https://www.youtube.com/watch?v=2y-9KI1mddo">clique aqui</a></li>
+      <li>YouTube — <b>"How to Start an AI Automation Agency in 2026 (Step by Step)"</b> ("Como montar uma agência de automação com IA em 2026"), Mikey No Code, 80 mil visualizações · <a href="https://www.youtube.com/watch?v=i4z0kCcByY8">clique aqui</a></li>
+      <li>YouTube — <b>"How to Build a 1-Person Business with AI Agents?"</b> ("Como montar um negócio de uma pessoa só com robôs de IA"), Mayank Aggarwal · <a href="https://www.youtube.com/watch?v=9MBqVJkDTNk">clique aqui</a></li>
+    </ol>
+    <div class="traduz"><span class="r">O que não deu para confirmar — leia antes de usar</span><p><b>Base, Quick Soft, OmniAI, Opinly, Figma, Startups, ES Hoje e Meio e Mensagem:</b> o Radar leu só os títulos. O que cada encaixe faz de fato, preço e alcance não foram conferidos. <b>Painel do Google:</b> a fonte é um post no Instagram, não um anúncio oficial; confira no Search Console antes de citar a cliente. <b>Gemini 4 Live:</b> o 0,39 segundo e as notas de teste são do próprio Google, citadas na página do Product Hunt. <b>Motn e doubleAI:</b> os números são afirmações das próprias empresas, sem teste independente. <b>TeamViewer:</b> a empresa diz não haver sinal de ataque; os detalhes técnicos ainda não foram publicados. <b>Ensaio de Mat Duggan:</b> é opinião, não pesquisa. <b>"Dois terços":</b> o Radar não leu como a pesquisa foi feita. Na vitrine do Product Hunt também apareceram Morrow, Alesia, SubQ Savant, Featurebase, OpenBase e Prestream; ficaram de fora por não tocarem no seu terreno ou por falta de descrição. A FirstRun, que avalia a primeira experiência do usuário num produto usando o plano do Claude do próprio usuário, fica para o Pulso.</p></div>
+  </section>
+
+  <div class="assinatura">Radar André Oliveira · Nº 122 · segunda-feira, 7 de dezembro de 2026<br>Próxima edição: Pulso de terça-feira, 8 de dezembro</div>
+</div>
+
+</body>
+</html>
