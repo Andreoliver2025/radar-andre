@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Radar André Oliveira Nº 125 — A vaga de quem cuida dos robôs ganhou anúncio</title>
+<style>
+  /* ============================================================
+     RADAR ANDRÉ OLIVEIRA — SISTEMA EDITORIAL "REVISTA"  v2
+     Princípios:
+     1. UMA escala tipográfica (não seis tamanhos avulsos)
+     2. Medida de leitura ~62 caracteres — a coluna estreita é o que faz parecer revista
+     3. Respiro em degraus: seção respira 4x mais que bloco
+     4. Serifa no texto longo, sans nos rótulos — o contraste é a linguagem de revista
+     5. Todo jargão tem tradução ao lado (.traduz), nunca solto
+     6. WCAG AA em todos os pares de cor, claro e escuro
+     ============================================================ */
+  :root{
+    /* — cor — */
+    --paper:oklch(0.977 0.008 85); --surface:oklch(0.993 0.006 85); --panel:oklch(0.958 0.013 80);
+    --ink:oklch(0.235 0.012 68); --ink-soft:oklch(0.435 0.015 68); --ink-faint:oklch(0.545 0.014 70);
+    --gold:oklch(0.68 0.086 67); --gold-deep:oklch(0.515 0.09 60); --gold-tint:oklch(0.947 0.03 82);
+    --line:oklch(0.875 0.015 78); --line-soft:oklch(0.925 0.01 78);
+    --card-dark:oklch(0.235 0.02 62); --amber:oklch(0.62 0.13 62);
+    --shadow:0 8px 30px oklch(0.55 0.05 65 / 0.10);
+
+    /* — tipografia — */
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --lh-tight:1.22; --lh-mid:1.45; --lh-read:1.72;
+
+    /* — espaço (degraus, não valores avulsos) — */
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+
+    /* — medida de leitura — */
+    --medida:62ch;
+  }
+  @media (prefers-color-scheme:dark){ :root{
+    --paper:oklch(0.185 0.014 65); --surface:oklch(0.235 0.016 65); --panel:oklch(0.262 0.017 64);
+    --ink:oklch(0.945 0.012 82); --ink-soft:oklch(0.80 0.015 80); --ink-faint:oklch(0.685 0.015 78);
+    --gold:oklch(0.79 0.088 72); --gold-deep:oklch(0.845 0.085 76); --gold-tint:oklch(0.295 0.032 66);
+    --line:oklch(0.345 0.02 66); --line-soft:oklch(0.285 0.016 66);
+    --card-dark:oklch(0.145 0.016 60); --amber:oklch(0.82 0.11 75);
+    --shadow:0 8px 30px oklch(0 0 0 / 0.45);
+  }}
+  :root[data-theme="light"]{ --paper:oklch(0.977 0.008 85); --surface:oklch(0.993 0.006 85); --panel:oklch(0.958 0.013 80); --ink:oklch(0.235 0.012 68); --ink-soft:oklch(0.435 0.015 68); --ink-faint:oklch(0.545 0.014 70); --gold:oklch(0.68 0.086 67); --gold-deep:oklch(0.515 0.09 60); --gold-tint:oklch(0.947 0.03 82); --line:oklch(0.875 0.015 78); --line-soft:oklch(0.925 0.01 78); --card-dark:oklch(0.235 0.02 62); --amber:oklch(0.62 0.13 62); }
+  :root[data-theme="dark"]{ --paper:oklch(0.185 0.014 65); --surface:oklch(0.235 0.016 65); --panel:oklch(0.262 0.017 64); --ink:oklch(0.945 0.012 82); --ink-soft:oklch(0.80 0.015 80); --ink-faint:oklch(0.685 0.015 78); --gold:oklch(0.79 0.088 72); --gold-deep:oklch(0.845 0.085 76); --gold-tint:oklch(0.295 0.032 66); --line:oklch(0.345 0.02 66); --line-soft:oklch(0.285 0.016 66); --card-dark:oklch(0.145 0.016 60); --amber:oklch(0.82 0.11 75); }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+        font-family:var(--sans); font-size:var(--t-base); line-height:var(--lh-read); }
+  ::selection{ background:var(--gold-tint); color:var(--ink); }
+  a{ color:var(--gold-deep); text-underline-offset:3px; }
+  a:focus-visible,[tabindex]:focus-visible{ outline:2px solid var(--gold-deep); outline-offset:3px; border-radius:3px; }
+
+  /* ── container ── */
+  .revista{ max-width:780px; margin:0 auto; padding:var(--sp-4) var(--sp-3) var(--sp-6); }
+  /* medida de leitura: a coluna de texto é estreita mesmo quando a página é larga */
+  .medida{ max-width:var(--medida); }
+
+  /* ══════════ CAPA ══════════ */
+  .capa{ padding:var(--sp-3) 0 var(--sp-4); }
+  .capa .selo{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); }
+  .capa h1{ font-family:var(--serif); font-weight:700; font-size:var(--t-xl);
+    line-height:var(--lh-tight); letter-spacing:-.015em; margin:var(--sp-2) 0 0; max-width:20ch; }
+  .capa .chamada{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid);
+    color:var(--ink-soft); margin:var(--sp-3) 0 0; max-width:46ch; }
+  .capa .dateline{ font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.12em;
+    text-transform:uppercase; color:var(--ink-faint); margin-top:var(--sp-4); }
+  .capa .fio{ height:4px; border-top:3px solid var(--gold); border-bottom:1px solid var(--gold);
+    margin-top:var(--sp-2); }
+
+  /* ══════════ SUMÁRIO ══════════ */
+  .sumario{ margin-top:var(--sp-5); }
+  .sumario .rot{ font-size:var(--t-xs); font-weight:700; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--ink-faint); }
+  .sumario ol{ list-style:none; counter-reset:sm; padding:0; margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line); }
+  .sumario li{ counter-increment:sm; border-bottom:1px solid var(--line-soft);
+    display:grid; grid-template-columns:2.6rem 1fr; gap:var(--sp-2); padding:var(--sp-2) 0; }
+  .sumario li::before{ content:counter(sm,decimal-leading-zero); font-family:var(--serif);
+    font-weight:700; font-size:15px; color:var(--gold); line-height:1.6; }
+  .sumario a{ font-family:var(--sans); font-weight:600; font-size:15px; line-height:1.4;
+    text-decoration:none; color:var(--ink); display:block; }
+  .sumario a:hover{ color:var(--gold-deep); }
+  .sumario .d{ font-size:var(--t-sm); color:var(--ink-faint); line-height:1.5; margin-top:2px; }
+
+  /* ══════════ MATÉRIA (seção) ══════════ */
+  .materia{ margin-top:var(--sp-6); scroll-margin-top:var(--sp-3); }
+  .materia > .titulo{ display:flex; align-items:baseline; gap:var(--sp-2); margin-bottom:var(--sp-4); }
+  .materia > .titulo .n{ font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold); }
+  .materia > .titulo h2{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.18em; text-transform:uppercase; margin:0; color:var(--ink); }
+  .materia > .titulo .fio{ flex:1; height:1px; background:var(--line); align-self:center; }
+
+  /* ── texto corrido ── */
+  .abertura{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid);
+    max-width:var(--medida); margin:0 0 var(--sp-3); }
+  .abertura b{ color:var(--gold-deep); font-weight:700; }
+  .texto{ font-family:var(--serif); font-size:var(--t-base); line-height:var(--lh-read);
+    max-width:var(--medida); margin:0 0 var(--sp-3); color:var(--ink); }
+  .texto:last-child{ margin-bottom:0; }
+  .texto b{ font-weight:700; }
+  /* capitular discreta: abre a matéria principal como revista */
+  .capitular::first-letter{ font-family:var(--serif); font-weight:700; float:left;
+    font-size:3.1em; line-height:.84; padding:6px 10px 0 0; color:var(--gold-deep); }
+
+  /* ── TRADUZ: o dispositivo central da linguagem não-técnica ──
+     Nunca deixe um termo técnico sozinho. Traduza ao lado, sem apagar a fonte. */
+  .traduz{ max-width:var(--medida); margin:var(--sp-3) 0; padding:var(--sp-2) var(--sp-3);
+    background:var(--gold-tint); border-radius:10px; border-left:3px solid var(--gold); }
+  .traduz .r{ display:block; font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); margin-bottom:var(--sp-1); }
+  .traduz p{ font-family:var(--sans); font-size:15px; line-height:1.6; margin:0; color:var(--ink); }
+
+  /* ── OLHO: frase solta que dá pausa e permite ler só os destaques ── */
+  .olho{ margin:var(--sp-5) 0; padding:var(--sp-3) 0; border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line); max-width:var(--medida); }
+  .olho p{ font-family:var(--serif); font-style:italic; font-size:var(--t-lg);
+    line-height:var(--lh-mid); margin:0; color:var(--ink); }
+  .olho .quem{ font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-faint); margin-top:var(--sp-2); display:block; }
+
+  /* ── NÚMEROS ── */
+  .numeros{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2); margin:var(--sp-4) 0; }
+  .numero{ background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:var(--sp-3); }
+  .numero .big{ font-family:var(--serif); font-size:26px; font-weight:700; color:var(--gold-deep);
+    line-height:1; letter-spacing:-.02em; }
+  .numero .lbl{ font-family:var(--sans); font-size:var(--t-sm); line-height:1.5;
+    color:var(--ink-soft); margin-top:var(--sp-1); }
+  .numero .lbl b{ color:var(--ink); }
+
+  /* ── NOTA (painel de apoio) ── */
+  .nota{ background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:var(--sp-3) var(--sp-3) calc(var(--sp-3) - 4px); margin:var(--sp-4) 0; }
+  .nota .r{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--gold-deep); }
+  .nota .texto{ margin-top:var(--sp-2); }
+  .lista{ list-style:none; padding:0; margin:var(--sp-2) 0 0; }
+  .lista li{ position:relative; padding-left:var(--sp-3); margin:var(--sp-2) 0;
+    font-family:var(--sans); font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  .lista li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px;
+    border-radius:50%; background:var(--gold); }
+  .lista li b{ color:var(--ink); }
+
+  /* ── HOJE: o bloco de ação, escuro, fim de seção ── */
+  .hoje{ background:var(--card-dark); color:oklch(0.955 0.03 85); border-radius:14px;
+    padding:var(--sp-3) var(--sp-3) calc(var(--sp-3) + 2px); margin:var(--sp-4) 0 0; }
+  .hoje .r{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--gold); }
+  .hoje p{ font-family:var(--serif); font-size:var(--t-base); line-height:1.62;
+    margin:var(--sp-2) 0 0; max-width:var(--medida); }
+  .hoje p + p{ margin-top:var(--sp-2); }
+  .hoje b{ color:oklch(0.90 0.09 82); }
+  .hoje a{ color:oklch(0.86 0.09 82); }
+
+  /* ── RECORTE (uma novidade) ── */
+  .recortes{ border-top:1px solid var(--line); }
+  .recorte{ padding:var(--sp-4) 0; border-bottom:1px solid var(--line-soft);
+    display:grid; grid-template-columns:2.4rem 1fr; gap:var(--sp-2); }
+  .recorte .ordem{ font-family:var(--serif); font-weight:700; font-size:17px; color:var(--gold);
+    line-height:1.35; }
+  .recorte h3{ font-family:var(--sans); font-weight:600; font-size:var(--t-md);
+    line-height:1.32; margin:0; letter-spacing:-.01em; max-width:34ch; }
+  .recorte .credito{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2); font-family:var(--sans); font-size:var(--t-xs); color:var(--ink-faint); }
+  /* inline-flex + line-height fixo: sem isso o emoji do selo estica a linha e desalinha o crédito */
+  .frescor{ display:inline-flex; align-items:center; line-height:1.45;
+    font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+    padding:3px 9px; border-radius:100px; white-space:nowrap; }
+  .frescor.hoje{ background:var(--gold-tint); color:var(--gold-deep); }
+  .frescor.antes{ border:1px solid var(--gold); color:var(--ink-soft); }
+  .recorte .texto{ margin-top:var(--sp-2); margin-bottom:0; }
+  .recorte .traduz{ margin:var(--sp-2) 0 0; }
+  .recorte .link{ margin-top:var(--sp-2); }
+  .recorte .link a{ font-family:var(--sans); font-size:var(--t-sm); font-weight:700;
+    text-decoration:none; border-bottom:2px solid var(--gold-tint); padding-bottom:1px; }
+  .recorte .link a:hover{ border-bottom-color:var(--gold); }
+
+  /* ── FONTES ── */
+  ol.src{ list-style:none; counter-reset:s; padding:0; margin:var(--sp-2) 0 0; }
+  ol.src li{ counter-increment:s; position:relative; padding-left:var(--sp-4);
+    margin:var(--sp-2) 0; font-family:var(--sans); font-size:var(--t-sm); line-height:1.6;
+    color:var(--ink-soft); }
+  ol.src li::before{ content:counter(s,decimal-leading-zero); position:absolute; left:0; top:0;
+    font-family:var(--serif); font-weight:700; color:var(--gold); }
+  ol.src b{ color:var(--ink); } ol.src a{ font-weight:600; }
+
+  /* ── assinatura ── */
+  .assinatura{ margin-top:var(--sp-6); padding-top:var(--sp-3); border-top:2px solid var(--gold);
+    text-align:center; font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-faint); line-height:1.9; }
+
+  /* ── telas pequenas: menos margem lateral, mesma hierarquia ── */
+  @media (max-width:520px){
+    :root{ --sp-6:60px; --sp-5:40px; }
+    .revista{ padding:var(--sp-3) 16px var(--sp-5); }
+    .recorte{ grid-template-columns:1.9rem 1fr; }
+    .capitular::first-letter{ font-size:2.7em; }
+  }
+
+  /* ── impressão / salvar como PDF pelo navegador ── */
+  @media print{
+    :root{ --paper:#fff; --surface:#fff; --panel:#faf7f0; --ink:#1a1a1a; --ink-soft:#3d3d3d;
+           --ink-faint:#5a5a5a; --line:#d8d2c4; --line-soft:#e8e4da; --card-dark:#2a2419; }
+    body{ font-size:11.5pt; }
+    .revista{ max-width:none; padding:0; }
+    .materia{ margin-top:28pt; break-inside:auto; }
+    .recorte,.nota,.hoje,.numero,.olho,.traduz{ break-inside:avoid; }
+    .sumario{ break-after:page; }
+    a{ text-decoration:none; }
+    .recorte .link a::after{ content:" (" attr(href) ")"; font-size:8pt; color:#5a5a5a; word-break:break-all; }
+  }
+
+  /* ══════════ COMPATIBILIDADE (edições 001-005) ══════════
+     Mapeia os nomes antigos para o sistema novo. Não use em edições novas. */
+  .wrap{ max-width:780px; margin:0 auto; padding:var(--sp-4) var(--sp-3) var(--sp-6); }
+  .eyebrow{ font-size:var(--t-xs); font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); }
+  h1{ font-family:var(--serif); font-weight:700; font-size:var(--t-xl); line-height:var(--lh-tight); margin:var(--sp-2) 0 var(--sp-1); }
+  .dateline{ font-size:var(--t-xs); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); }
+  .rule2{ height:4px; border-top:3px solid var(--gold); border-bottom:1px solid var(--gold); margin:var(--sp-2) 0 0; }
+  section{ scroll-margin-top:var(--sp-3); margin-top:var(--sp-6); }
+  .sechead{ display:flex; align-items:baseline; gap:var(--sp-2); margin-bottom:var(--sp-4); }
+  .sechead .n{ font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold); }
+  .sechead h2{ font-size:var(--t-xs); font-weight:700; letter-spacing:.18em; text-transform:uppercase; margin:0; }
+  .sechead .fill{ flex:1; height:1px; background:var(--line); align-self:center; }
+  .standfirst{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid); max-width:var(--medida); }
+  .standfirst b{ color:var(--gold-deep); }
+  .action{ margin-top:var(--sp-3); padding-top:var(--sp-2); border-top:1px solid var(--line); font-family:var(--sans); font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  .action b{ color:var(--ink); }
+  .fmt{ display:block; margin-top:var(--sp-1); font-size:var(--t-xs); letter-spacing:.06em; text-transform:uppercase; color:var(--gold-deep); }
+  .news{ border-top:1px solid var(--line); }
+  .item{ padding:var(--sp-4) 0; border-bottom:1px solid var(--line-soft); display:grid; grid-template-columns:2.4rem 1fr; gap:var(--sp-2); }
+  .item .num{ font-family:var(--serif); font-weight:700; color:var(--gold); font-size:17px; }
+  .item .h{ font-weight:600; font-size:var(--t-md); line-height:1.32; }
+  .item .sub{ margin-top:var(--sp-2); font-size:var(--t-xs); color:var(--ink-faint); display:flex; flex-wrap:wrap; gap:var(--sp-1) var(--sp-2); align-items:center; }
+  .fresh{ font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; padding:3px 9px; border-radius:100px; }
+  .fresh.hoje{ background:var(--gold-tint); color:var(--gold-deep); } .fresh.sem{ border:1px solid var(--gold); color:var(--ink-soft); }
+  .item .read{ margin-top:var(--sp-2); font-family:var(--serif); font-size:var(--t-base); line-height:var(--lh-read); color:var(--ink); max-width:var(--medida); }
+  .item .more{ margin-top:var(--sp-2); } .item .more a{ font-size:var(--t-sm); font-weight:700; text-decoration:none; border-bottom:2px solid var(--gold-tint); }
+  .panel{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:var(--sp-3); margin:var(--sp-4) 0; }
+  .panel .flag{ font-size:var(--t-xs); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  ul.clean{ list-style:none; padding:0; margin:var(--sp-2) 0 0; }
+  ul.clean li{ position:relative; padding-left:var(--sp-3); margin:var(--sp-2) 0; font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  ul.clean li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--gold); }
+  ul.clean li b{ color:var(--ink); }
+  .stat{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--sp-2); margin:var(--sp-4) 0; }
+  .stat .s{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:var(--sp-3); }
+  .stat .big{ font-family:var(--serif); font-size:26px; font-weight:700; color:var(--gold-deep); line-height:1; }
+  .stat .lbl{ font-size:var(--t-sm); line-height:1.5; color:var(--ink-soft); margin-top:var(--sp-1); }
+  .sop{ margin-top:var(--sp-4); background:var(--card-dark); color:oklch(0.955 0.03 85); border-radius:14px; padding:var(--sp-3); }
+  .sop .l{ font-size:var(--t-xs); font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+  .sop p{ margin:var(--sp-2) 0 0; font-family:var(--serif); font-size:var(--t-base); line-height:1.62; max-width:var(--medida); }
+  .sop b{ color:oklch(0.90 0.09 82); } .sop a{ color:oklch(0.86 0.09 82); }
+  .idea{ margin:var(--sp-4) 0; }
+  .idea .t{ font-size:var(--t-xs); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  .idea blockquote{ margin:var(--sp-2) 0 0; font-family:var(--serif); font-style:italic; font-size:var(--t-lg); line-height:var(--lh-mid); padding-left:var(--sp-3); position:relative; max-width:var(--medida); }
+  .idea blockquote::before{ content:"\201C"; position:absolute; left:-2px; top:-6px; font-size:30px; color:var(--gold); }
+  .idea .b{ font-size:15px; line-height:1.62; color:var(--ink-soft); margin-top:var(--sp-2); max-width:var(--medida); }
+  nav.toc{ display:flex; gap:var(--sp-1); overflow-x:auto; padding:var(--sp-2) 0; margin:var(--sp-3) 0 0; border-bottom:1px solid var(--line); }
+  nav.toc a{ flex:0 0 auto; font-size:var(--t-xs); font-weight:600; letter-spacing:.05em; text-transform:uppercase; text-decoration:none; color:var(--ink-soft); padding:6px 12px; border-radius:100px; border:1px solid var(--line); white-space:nowrap; }
+  nav.toc a:hover{ color:var(--gold-deep); border-color:var(--gold); }
+  .foot{ margin-top:var(--sp-6); padding-top:var(--sp-3); border-top:2px solid var(--gold); text-align:center; font-size:var(--t-xs); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); line-height:1.9; }
+</style>
+
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🧠 Radar André Oliveira · Pulso diário</div>
+    <h1>A vaga de quem cuida dos robôs ganhou anúncio na Exame</h1>
+    <p class="chamada">Hoje às 5h17, a Exame publicou que as empresas estão procurando especialistas em automação de processos com IA. Ontem o Radar perguntou quem vigia o robô. Hoje o mercado respondeu com uma vaga — que a pequena empresa não tem como pagar sozinha.</p>
+    <div class="dateline">Edição Nº 125 · quarta-feira, 9 de dezembro de 2026</div>
+    <div class="fio"></div>
+  </header>
+
+  <div class="sumario">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><div><a href="#hoje">O que aconteceu hoje</a><div class="d">O robô virou cargo: as empresas querem alguém para montar e cuidar da automação.</div></div></li>
+      <li><div><a href="#novidades">As novidades do dia</a><div class="d">Exame, a automação na frente da IA para 2027, Cloudflare, Google, Carmack e a briga dos cadeados digitais.</div></div></li>
+      <li><div><a href="#automacao">Seu território: automação</a><div class="d">O Reddit escreve regra para robô e a Cisco abre tomada no próprio manual.</div></div></li>
+      <li><div><a href="#oportunidade">A oportunidade do dia</a><div class="d">O especialista em automação por assinatura — o "contador" dos robôs da pequena empresa.</div></div></li>
+      <li><div><a href="#fontes">De onde veio cada informação</a><div class="d">Todos os links, com horário de Brasília, e o que não deu para confirmar.</div></div></li>
+    </ol>
+  </div>
+
+  <!-- 01 -->
+  <section class="materia" id="hoje">
+    <div class="titulo"><span class="n">01</span><h2>O que aconteceu hoje</h2><span class="fio"></span></div>
+    <p class="abertura">Na segunda, as ferramentas ganharam tomada para a IA. Na terça, o robô ganhou cartão e alguém perguntou quem vigia ele. Nesta quarta, apareceu o nome do cargo.</p>
+    <p class="texto capitular">Às 5h17 de hoje, a Exame publicou: "Empresas buscam especialistas em automação de processos com IA; veja como se preparar". Só o título chegou até o Radar, mas ele basta para ler o movimento. Quando a Exame ensina a se preparar para uma vaga, a vaga já existe.</p>
+    <p class="texto">Uma semana antes, o ES Hoje tinha publicado que a automação passou à frente da IA na lista de prioridades das empresas para 2027. Juntando os dois títulos: as empresas cansaram de testar IA. Agora querem processo rodando sozinho, e alguém responsável por ele.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>"Automação de processos" é tirar das mãos das pessoas as tarefas que se repetem: mandar a mensagem de retorno, cadastrar o cliente, cobrar o boleto. A IA entra quando a tarefa pede uma decisão pequena, como ler a resposta do cliente e escolher o próximo passo. É a esteira da fábrica com um conferente no meio.</p></div>
+    <p class="texto">Do outro lado do balcão, aprender a montar robô nunca foi tão fácil. No YouTube, os cursos gratuitos somam centenas de milhares de visualizações cada.</p>
+    <div class="numeros">
+      <div class="numero"><div class="big">930 mil</div><div class="lbl">visualizações do curso gratuito <b>"Construindo robôs de IA que funcionam de verdade"</b>, de Greg Isenberg</div></div>
+      <div class="numero"><div class="big">818 mil</div><div class="lbl">visualizações do <b>curso gratuito de n8n</b> para iniciantes — uma das telas de arrastar caixinhas para montar automação</div></div>
+      <div class="numero"><div class="big">19 mil</div><div class="lbl">visualizações de um tutorial em português de <b>follow-up com IA</b> no Kommo, em 7 minutos</div></div>
+      <div class="numero"><div class="big">2027</div><div class="lbl">é o ano em que a <b>automação passa à frente da IA</b> nas prioridades das empresas, segundo o título do ES Hoje</div></div>
+    </div>
+    <div class="olho"><p>"A empresa grande vai contratar o especialista. A pequena vai alugar. Eu quero ser o aluguel."</p></div>
+    <div class="nota">
+      <div class="r">O arco das últimas edições</div>
+      <ul class="lista">
+        <li><b>122 (segunda):</b> as ferramentas da empresa ganharam tomada para a IA. Falta o eletricista.</li>
+        <li><b>123 e 124 (terça):</b> o robô ganhou cartão para comprar. E surgiu a pergunta: quem vigia ele?</li>
+        <li><b>125 (hoje):</b> a resposta virou anúncio de vaga. O vigia tem nome: especialista em automação.</li>
+      </ul>
+    </div>
+    <div class="hoje"><div class="r">O que isso significa para você</div><p>Você já faz o trabalho que a Exame descreve: atendimento, follow-up e vendas rodando com robô. A diferença é que, até ontem, isso era "um serviço de IA". A partir de hoje, tem nome de cargo que o dono da empresa reconhece. <b>Use o nome do cargo na sua oferta.</b> O cliente entende "especialista em automação" mais rápido do que entende "robô".</p></div>
+  </section>
+
+  <!-- 02 -->
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades do dia</h2><span class="fio"></span></div>
+    <p class="abertura">Seis recortes. Dois falam de emprego e prioridade nas empresas. Quatro vêm do mural dos programadores e mostram onde a ferramenta está indo antes de chegar ao balcão.</p>
+
+    <div class="recortes">
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>Empresas procuram especialistas em automação de processos com IA</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 5h17</span><span>Exame, via Google Notícias</span></div>
+          <p class="texto">A Exame publicou um guia para quem quer ocupar essa vaga. O título diz que a procura já começou. É o mesmo tipo de matéria que a revista fazia sobre "analista de marketing digital" há dez anos, quando o cargo ainda era novidade.</p>
+          <p class="texto">O Radar recebeu só o título. Abra a matéria para ver quais tarefas ela lista — servem como cardápio para a sua oferta.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxObC1fdUdReDVFUTUwQ0xpVDJEV0E2VGNJVE10UUpnSzlxZldYRjJxT05Vc0U0LVBZaHFOQ0ZwVlF4Mm1fVUVWQ0l5dzQyT0VyeWRYbVhTc1JxS1ozT19udE9ROHQyREwzclFfVDlsLVNTbXNIb2FhTDNTdVc1ckVGdy1CckZzVFlzY1RWNEtDd19UcDhPRFNOZ05yOXJMSC1JZUxmSE5vY19BSHJFMkRLYzUwUklzUmljekFzWW02ZmRqeXE5YXc?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>Automação passa à frente da IA na lista de prioridades das empresas para 2027</h3>
+          <div class="credito"><span class="frescor antes">🟡 3 de dezembro · 9h29</span><span>ES Hoje, via Google Notícias</span></div>
+          <p class="texto">Parece briga, mas não é. As empresas não desistiram da IA. Elas querem a IA dentro de um processo que roda sozinho, e não solta numa janela de conversa.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>Comprar IA sem automação é comprar um motor e deixar no chão da garagem. A automação é o carro em volta dele. Em 2027, segundo o título, as empresas querem o carro inteiro andando.</p></div>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE5YM1JxN2l3LXFJQlZaX093WXEtNU9rWDkxOHM3ZnRBZzFXYldUWHM2djQ4THFVN1FkeEZxMVBMRkNtbzBXako4Ykx1QkV4TFJMMmZITjdoRF9PWEhaa2tHd3RoTlBIejlQRWp2Z1d2REVUZVY1T1E1Uw?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>Cloudflare lança a versão oficial da sua ferramenta de comandos digitados</h3>
+          <div class="credito"><span class="frescor antes">🟡 ontem · 17h39</span><span>Cloudflare, via Hacker News</span></div>
+          <p class="texto">A Cloudflare, empresa que protege e acelera boa parte dos sites da internet, declarou pronta para uso geral a versão 1.0 da sua ferramenta "cf". Com ela, quem programa controla os serviços da empresa digitando ordens, sem clicar em painel.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>"Linha de comando" é a tela preta onde se digita ordens para o computador. Parece coisa antiga, mas é justamente o tipo de ferramenta que os robôs programadores conseguem operar sozinhos. Painel com botão foi feito para gente; linha de comando serve para gente e para robô.</p></div>
+          <div class="link"><a href="https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>Google publica ferramenta para provar, com matemática, que um programa não tem certos erros</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 0h30</span><span>GitHub do Google, via Hacker News</span></div>
+          <p class="texto">Chama-se Anneal e foi publicada de graça, de código aberto — qualquer um pode baixar e rodar por conta. Ela faz "verificação formal" de programas escritos em Rust, uma linguagem usada em sistemas que não podem falhar.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>Testar um programa é como pisar na laje para ver se aguenta. Verificação formal é o cálculo do engenheiro, feito antes, que prova que a laje aguenta. Com robôs escrevendo cada vez mais código, ganha força quem consegue provar que o código está certo.</p></div>
+          <div class="link"><a href="https://github.com/google/anneal">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">05</div>
+        <div>
+          <h3>John Carmack quer entender por que tanta gente é contra a IA</h3>
+          <div class="credito"><span class="frescor antes">🟡 ontem · 15h25</span><span>X (antigo Twitter), via Hacker News</span></div>
+          <p class="texto">Carmack é um dos programadores mais respeitados do mundo, criador de jogos clássicos como Doom. Ele escreveu que está "curioso sobre as motivações anti-IA", e o post subiu ao mural dos programadores.</p>
+          <p class="texto">Por que importa para você: a resistência à IA não é só de quem não conhece. Às vezes vem de quem conhece muito. Na hora de vender automação, a objeção do cliente merece escuta, não só argumento.</p>
+          <div class="link"><a href="https://twitter.com/ID_AA_Carmack/status/2130364067005251907">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">06</div>
+        <div>
+          <h3>Pesquisador defende: proibir IA na pesquisa de cadeados digitais é um erro</h3>
+          <div class="credito"><span class="frescor antes">🟡 ontem · 16h57</span><span>Universidade de Michigan, via Hacker News</span></div>
+          <p class="texto">Um ensaio publicado no site da Universidade de Michigan, com título em francês e inglês, critica as regras que limitam o uso de IA em pesquisa de criptografia. Ainda não deu para ler o texto completo.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>Criptografia é a ciência dos cadeados digitais: o que protege a sua senha e o seu Pix. O ensaio fala em restringir o uso de LLM — o motor que faz o ChatGPT responder. A briga é sobre quem pode usar a ferramenta, e para quê. Ela vai chegar às empresas também.</p></div>
+          <div class="link"><a href="https://web.eecs.umich.edu/~paulgrub/essay.html">clique aqui para ler</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="materia" id="automacao">
+    <div class="titulo"><span class="n">03</span><h2>Seu território: automação</h2><span class="fio"></span></div>
+    <p class="abertura">Dois sinais de que o robô está deixando de ser visita e virando morador: uma rede social escrevendo regra para ele, e uma gigante de tecnologia abrindo tomada no próprio manual.</p>
+    <p class="texto"><b>Reddit quer robôs de IA na plataforma — com rédea curta.</b> Ontem às 3h57, a TradingView publicou que o Reddit quer robôs de IA participando da rede, e que o presidente da empresa, Steve Huffman, tem um plano para mantê-los sob controle. Só o título chegou ao Radar.</p>
+    <p class="texto">É a "ficha do robô" da edição de ontem, em escala gigante. Um condomínio que decide aceitar entregadores de aplicativo escreve antes as regras: por onde entram, até onde vão, quem responde. O Reddit está fazendo isso com robôs.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>Robô de IA, aqui, é um programa que executa uma tarefa do início ao fim sozinho — postar, responder, pesquisar. Se até uma rede social precisa de regra para recebê-lo, a loja do seu cliente também precisa.</p></div>
+    <p class="texto"><b>Cisco abre tomada para a IA consultar seus manuais.</b> Ontem às 19h25, o NeoTeo publicou um guia de configuração da busca via MCP na documentação da Cisco. Na prática: a IA do técnico pode ler direto o manual oficial, em vez de chutar a resposta.</p>
+    <p class="texto">Na segunda, o Radar mostrou ferramentas de trabalho ganhando essa tomada. Agora chegou aos manuais. Todo negócio com catálogo, tabela de preço ou manual próprio pode fazer o mesmo.</p>
+    <div class="nota">
+      <div class="r">Em uma linha: o que é MCP</div>
+      <ul class="lista">
+        <li>Um padrão de encaixe — como a tomada de três pinos — que faz a IA conversar com as suas ferramentas e documentos.</li>
+        <li>Quem tem a tomada é consultado pela IA. Quem não tem, fica de fora da resposta.</li>
+      </ul>
+    </div>
+    <div class="hoje"><div class="r">O que isso significa para você</div><p>Os dois sinais apontam para o mesmo serviço: <b>preparar a casa do cliente para receber robô</b>. Regra de uso de um lado, documento organizado e plugado do outro. É trabalho de especialista em automação — o cargo do dia — e não exige programar nada novo.</p></div>
+  </section>
+
+  <!-- 04 -->
+  <section class="materia" id="oportunidade">
+    <div class="titulo"><span class="n">04</span><h2>A oportunidade do dia</h2><span class="fio"></span></div>
+    <p class="abertura">O especialista em automação por assinatura: o "contador" dos robôs da pequena empresa.</p>
+    <p class="texto">A padaria não tem contador contratado. Ela paga um escritório de contabilidade que atende vinte padarias. Com automação vai acontecer o mesmo: a empresa grande contrata o especialista que a Exame anunciou, a pequena aluga.</p>
+    <p class="texto">Você já tem as peças. Robô de atendimento e de follow-up, a ficha do robô da edição 124, e a experiência em vendas para saber quando o robô está perdendo cliente. Falta embalar como mensalidade, e não como projeto que acaba na entrega.</p>
+    <div class="nota">
+      <div class="r">O que entra na mensalidade</div>
+      <ul class="lista">
+        <li><b>Montar:</b> um robô por mês, começando pelo follow-up, que é onde o dinheiro escapa.</li>
+        <li><b>Vigiar:</b> a ficha do robô atualizada — o que ele pode, o que não pode, quem responde.</li>
+        <li><b>Prestar contas:</b> uma página por mês com o que o robô fez e o que deu errado.</li>
+      </ul>
+    </div>
+    <p class="texto">O nome do cargo agora existe na imprensa de negócios. Isso encurta a explicação na venda: você não precisa convencer o dono de que a função faz sentido, só de que alugar é mais barato que contratar.</p>
+    <div class="hoje"><div class="r">O primeiro passo, hoje, em uma tarde</div><p><b>1.</b> Abra a matéria da Exame e anote as tarefas que ela atribui ao especialista. <b>2.</b> Escreva uma página: "Especialista em automação, sem contratar — o que eu faço todo mês", com os três itens acima. <b>3.</b> Mande para três clientes que já usam algum robô seu, com uma pergunta só: "isso resolveria algo para você em janeiro?". A resposta mostra se a oferta tem preço antes de você investir nela.</p></div>
+  </section>
+
+  <!-- 05 -->
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">05</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="abertura">Horários convertidos para Brasília. Títulos originais aqui; as manchetes acima são a tradução. No Hacker News, o horário é o de chegada ao mural.</p>
+    <ol class="src">
+      <li>🟢 hoje, 5h17 — <b>"Empresas buscam especialistas em automação de processos com IA; veja como se preparar"</b>, Exame (só o título) · <a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxObC1fdUdReDVFUTUwQ0xpVDJEV0E2VGNJVE10UUpnSzlxZldYRjJxT05Vc0U0LVBZaHFOQ0ZwVlF4Mm1fVUVWQ0l5dzQyT0VyeWRYbVhTc1JxS1ozT19udE9ROHQyREwzclFfVDlsLVNTbXNIb2FhTDNTdVc1ckVGdy1CckZzVFlzY1RWNEtDd19UcDhPRFNOZ05yOXJMSC1JZUxmSE5vY19BSHJFMkRLYzUwUklzUmljekFzWW02ZmRqeXE5YXc?oc=5">clique aqui</a></li>
+      <li>🟡 3 de dezembro, 9h29 — <b>"Automação supera IA entre as prioridades das empresas para 2027"</b>, ES Hoje (só o título) · <a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE5YM1JxN2l3LXFJQlZaX093WXEtNU9rWDkxOHM3ZnRBZzFXYldUWHM2djQ4THFVN1FkeEZxMVBMRkNtbzBXako4Ykx1QkV4TFJMMmZITjdoRF9PWEhaa2tHd3RoTlBIejlQRWp2Z1d2REVUZVY1T1E1Uw?oc=5">clique aqui</a></li>
+      <li>🟡 ontem, 17h39 — <b>"Cloudflare CLI (cf) 1.0 is now generally available"</b>, Cloudflare, via Hacker News · <a href="https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/">clique aqui</a></li>
+      <li>🟢 hoje, 0h30 — <b>"Anneal – Formal verification for Rust programs in Lean 4"</b>, Google no GitHub, via Hacker News · <a href="https://github.com/google/anneal">clique aqui</a></li>
+      <li>🟡 ontem, 15h25 — <b>"I am curious about the anti-AI motivations"</b>, John Carmack no X, via Hacker News · <a href="https://twitter.com/ID_AA_Carmack/status/2130364067005251907">clique aqui</a></li>
+      <li>🟡 ontem, 16h57 — <b>"Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad"</b>, site da Universidade de Michigan, via Hacker News · <a href="https://web.eecs.umich.edu/~paulgrub/essay.html">clique aqui</a></li>
+      <li>🟡 ontem, 3h57 — <b>"Reddit Wants AI Agents On Its Platform — Here's How CEO Huffman Plans To Keep Them In Check"</b>, TradingView (só o título) · <a href="https://news.google.com/rss/articles/CBMi4wFBVV95cUxOX3drT3ctVXlxUl8xTWhmLVAyVXdjVkJleFdybWFhVnpvRzVtQXIzbmlMdnNpTEp3YldvM2Y2S1hsdmtKaVhTNVg4TklQU3hsNDZHVVVRZjloUXRyRXJfXzV4LThRUGxBNUdBVHRkZWhGVFlDQVhXLVV0WjF2djRNTXZLaGQtbVVyWk5iTmR6RGxPb09Cd2swcENZNkg3ZE5vY0NwS3pUZUFuSExWcHA2M3U5d0s2X3FfX2tTdVBsajV3QlliXzJCeWdBV0pzbnptRHBwVUdpcmZSSC1uLXRCWExDNA?oc=5">clique aqui</a></li>
+      <li>🟡 ontem, 19h25 — <b>"Busca MCP na documentação Cisco: guia de configuração"</b>, NeoTeo (só o título) · <a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxQcGNIM0dLX0p1cEdjdFV4Vkh3cmNFdC05LWRCSm1Yb3Vhbk5qWUQ4dkkxblJPMWpIckFHbzhNbFp3NnBfcUZNVTE2Zkt1VEYwWFBlTldhTE9za1g3SC1RSEdQMEJtbk5lampjQ2NTU1BiTU9lSTRKcXAtQUhmN2M2bFQxTTF6R0R2Um95aklWZ2NPX2p5c3c?oc=5">clique aqui</a></li>
+      <li>YouTube — <b>"Building AI Agents that actually work (Full Course)"</b>, Greg Isenberg, 930 mil visualizações · <a href="https://www.youtube.com/watch?v=eA9Zf2-qYYM">clique aqui</a></li>
+      <li>YouTube — <b>"Free N8N Course for Beginners 2026 | Build AI Automations"</b>, NoCode StartUp, 818 mil visualizações · <a href="https://www.youtube.com/watch?v=-Ka4YKW7RwM">clique aqui</a></li>
+      <li>YouTube — <b>"Kommo CRM | Follow-up com IA - [SUA OPERAÇÃO NO AUTOMÁTICO] em 7 minutos"</b>, RBMIDIA, 19 mil visualizações · <a href="https://www.youtube.com/watch?v=2jbWT5-oAoU">clique aqui</a></li>
+    </ol>
+    <div class="traduz"><span class="r">O que não deu para confirmar — leia antes de usar</span><p>Exame, ES Hoje, TradingView e NeoTeo chegaram só pelo título: nenhuma tarefa, número ou fala além do título foi lida. O ensaio de Michigan e o post de Carmack também não foram abertos; o texto acima descreve só o que o título diz. As visualizações do YouTube são as do momento da coleta e mudam a cada hora. Na vitrine de produtos novos (Product Hunt), os lançamentos de ontem — Gramec, Invenio, AirAss e E-ROE Website Check-up — vieram só com o nome, sem descrição, por isso ficaram fora. As buscas em alta do Google no Brasil hoje não tinham nada de IA. Abra o link antes de citar qualquer coisa para cliente.</p></div>
+  </section>
+
+  <div class="assinatura">Radar · Nº 125 · quarta-feira, 9 de dezembro de 2026<br>Próxima edição: Pulso de quinta-feira, 10 de dezembro.</div>
+</div>
+</body>
+</html>
