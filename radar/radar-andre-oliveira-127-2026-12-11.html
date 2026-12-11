@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Radar André Oliveira Nº 127 · Quando o robô erra, quem paga a conta?</title>
+<style>
+  /* ============================================================
+     RADAR ANDRÉ OLIVEIRA — SISTEMA EDITORIAL "REVISTA"  v2
+     Princípios:
+     1. UMA escala tipográfica (não seis tamanhos avulsos)
+     2. Medida de leitura ~62 caracteres — a coluna estreita é o que faz parecer revista
+     3. Respiro em degraus: seção respira 4x mais que bloco
+     4. Serifa no texto longo, sans nos rótulos — o contraste é a linguagem de revista
+     5. Todo jargão tem tradução ao lado (.traduz), nunca solto
+     6. WCAG AA em todos os pares de cor, claro e escuro
+     ============================================================ */
+  :root{
+    /* — cor — */
+    --paper:oklch(0.977 0.008 85); --surface:oklch(0.993 0.006 85); --panel:oklch(0.958 0.013 80);
+    --ink:oklch(0.235 0.012 68); --ink-soft:oklch(0.435 0.015 68); --ink-faint:oklch(0.545 0.014 70);
+    --gold:oklch(0.68 0.086 67); --gold-deep:oklch(0.515 0.09 60); --gold-tint:oklch(0.947 0.03 82);
+    --line:oklch(0.875 0.015 78); --line-soft:oklch(0.925 0.01 78);
+    --card-dark:oklch(0.235 0.02 62); --amber:oklch(0.62 0.13 62);
+    --shadow:0 8px 30px oklch(0.55 0.05 65 / 0.10);
+
+    /* — tipografia — */
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --lh-tight:1.22; --lh-mid:1.45; --lh-read:1.72;
+
+    /* — espaço (degraus, não valores avulsos) — */
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+
+    /* — medida de leitura — */
+    --medida:62ch;
+  }
+  @media (prefers-color-scheme:dark){ :root{
+    --paper:oklch(0.185 0.014 65); --surface:oklch(0.235 0.016 65); --panel:oklch(0.262 0.017 64);
+    --ink:oklch(0.945 0.012 82); --ink-soft:oklch(0.80 0.015 80); --ink-faint:oklch(0.685 0.015 78);
+    --gold:oklch(0.79 0.088 72); --gold-deep:oklch(0.845 0.085 76); --gold-tint:oklch(0.295 0.032 66);
+    --line:oklch(0.345 0.02 66); --line-soft:oklch(0.285 0.016 66);
+    --card-dark:oklch(0.145 0.016 60); --amber:oklch(0.82 0.11 75);
+    --shadow:0 8px 30px oklch(0 0 0 / 0.45);
+  }}
+  :root[data-theme="light"]{ --paper:oklch(0.977 0.008 85); --surface:oklch(0.993 0.006 85); --panel:oklch(0.958 0.013 80); --ink:oklch(0.235 0.012 68); --ink-soft:oklch(0.435 0.015 68); --ink-faint:oklch(0.545 0.014 70); --gold:oklch(0.68 0.086 67); --gold-deep:oklch(0.515 0.09 60); --gold-tint:oklch(0.947 0.03 82); --line:oklch(0.875 0.015 78); --line-soft:oklch(0.925 0.01 78); --card-dark:oklch(0.235 0.02 62); --amber:oklch(0.62 0.13 62); }
+  :root[data-theme="dark"]{ --paper:oklch(0.185 0.014 65); --surface:oklch(0.235 0.016 65); --panel:oklch(0.262 0.017 64); --ink:oklch(0.945 0.012 82); --ink-soft:oklch(0.80 0.015 80); --ink-faint:oklch(0.685 0.015 78); --gold:oklch(0.79 0.088 72); --gold-deep:oklch(0.845 0.085 76); --gold-tint:oklch(0.295 0.032 66); --line:oklch(0.345 0.02 66); --line-soft:oklch(0.285 0.016 66); --card-dark:oklch(0.145 0.016 60); --amber:oklch(0.82 0.11 75); }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+        font-family:var(--sans); font-size:var(--t-base); line-height:var(--lh-read); }
+  ::selection{ background:var(--gold-tint); color:var(--ink); }
+  a{ color:var(--gold-deep); text-underline-offset:3px; }
+  a:focus-visible,[tabindex]:focus-visible{ outline:2px solid var(--gold-deep); outline-offset:3px; border-radius:3px; }
+
+  /* ── container ── */
+  .revista{ max-width:780px; margin:0 auto; padding:var(--sp-4) var(--sp-3) var(--sp-6); }
+  /* medida de leitura: a coluna de texto é estreita mesmo quando a página é larga */
+  .medida{ max-width:var(--medida); }
+
+  /* ══════════ CAPA ══════════ */
+  .capa{ padding:var(--sp-3) 0 var(--sp-4); }
+  .capa .selo{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); }
+  .capa h1{ font-family:var(--serif); font-weight:700; font-size:var(--t-xl);
+    line-height:var(--lh-tight); letter-spacing:-.015em; margin:var(--sp-2) 0 0; max-width:20ch; }
+  .capa .chamada{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid);
+    color:var(--ink-soft); margin:var(--sp-3) 0 0; max-width:46ch; }
+  .capa .dateline{ font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.12em;
+    text-transform:uppercase; color:var(--ink-faint); margin-top:var(--sp-4); }
+  .capa .fio{ height:4px; border-top:3px solid var(--gold); border-bottom:1px solid var(--gold);
+    margin-top:var(--sp-2); }
+
+  /* ══════════ SUMÁRIO ══════════ */
+  .sumario{ margin-top:var(--sp-5); }
+  .sumario .rot{ font-size:var(--t-xs); font-weight:700; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--ink-faint); }
+  .sumario ol{ list-style:none; counter-reset:sm; padding:0; margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line); }
+  .sumario li{ counter-increment:sm; border-bottom:1px solid var(--line-soft);
+    display:grid; grid-template-columns:2.6rem 1fr; gap:var(--sp-2); padding:var(--sp-2) 0; }
+  .sumario li::before{ content:counter(sm,decimal-leading-zero); font-family:var(--serif);
+    font-weight:700; font-size:15px; color:var(--gold); line-height:1.6; }
+  .sumario a{ font-family:var(--sans); font-weight:600; font-size:15px; line-height:1.4;
+    text-decoration:none; color:var(--ink); display:block; }
+  .sumario a:hover{ color:var(--gold-deep); }
+  .sumario .d{ font-size:var(--t-sm); color:var(--ink-faint); line-height:1.5; margin-top:2px; }
+
+  /* ══════════ MATÉRIA (seção) ══════════ */
+  .materia{ margin-top:var(--sp-6); scroll-margin-top:var(--sp-3); }
+  .materia > .titulo{ display:flex; align-items:baseline; gap:var(--sp-2); margin-bottom:var(--sp-4); }
+  .materia > .titulo .n{ font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold); }
+  .materia > .titulo h2{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.18em; text-transform:uppercase; margin:0; color:var(--ink); }
+  .materia > .titulo .fio{ flex:1; height:1px; background:var(--line); align-self:center; }
+
+  /* ── texto corrido ── */
+  .abertura{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid);
+    max-width:var(--medida); margin:0 0 var(--sp-3); }
+  .abertura b{ color:var(--gold-deep); font-weight:700; }
+  .texto{ font-family:var(--serif); font-size:var(--t-base); line-height:var(--lh-read);
+    max-width:var(--medida); margin:0 0 var(--sp-3); color:var(--ink); }
+  .texto:last-child{ margin-bottom:0; }
+  .texto b{ font-weight:700; }
+  /* capitular discreta: abre a matéria principal como revista */
+  .capitular::first-letter{ font-family:var(--serif); font-weight:700; float:left;
+    font-size:3.1em; line-height:.84; padding:6px 10px 0 0; color:var(--gold-deep); }
+
+  /* ── TRADUZ: o dispositivo central da linguagem não-técnica ──
+     Nunca deixe um termo técnico sozinho. Traduza ao lado, sem apagar a fonte. */
+  .traduz{ max-width:var(--medida); margin:var(--sp-3) 0; padding:var(--sp-2) var(--sp-3);
+    background:var(--gold-tint); border-radius:10px; border-left:3px solid var(--gold); }
+  .traduz .r{ display:block; font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); margin-bottom:var(--sp-1); }
+  .traduz p{ font-family:var(--sans); font-size:15px; line-height:1.6; margin:0; color:var(--ink); }
+
+  /* ── OLHO: frase solta que dá pausa e permite ler só os destaques ── */
+  .olho{ margin:var(--sp-5) 0; padding:var(--sp-3) 0; border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line); max-width:var(--medida); }
+  .olho p{ font-family:var(--serif); font-style:italic; font-size:var(--t-lg);
+    line-height:var(--lh-mid); margin:0; color:var(--ink); }
+  .olho .quem{ font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-faint); margin-top:var(--sp-2); display:block; }
+
+  /* ── NÚMEROS ── */
+  .numeros{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2); margin:var(--sp-4) 0; }
+  .numero{ background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:var(--sp-3); }
+  .numero .big{ font-family:var(--serif); font-size:26px; font-weight:700; color:var(--gold-deep);
+    line-height:1; letter-spacing:-.02em; }
+  .numero .lbl{ font-family:var(--sans); font-size:var(--t-sm); line-height:1.5;
+    color:var(--ink-soft); margin-top:var(--sp-1); }
+  .numero .lbl b{ color:var(--ink); }
+
+  /* ── NOTA (painel de apoio) ── */
+  .nota{ background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:var(--sp-3) var(--sp-3) calc(var(--sp-3) - 4px); margin:var(--sp-4) 0; }
+  .nota .r{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--gold-deep); }
+  .nota .texto{ margin-top:var(--sp-2); }
+  .lista{ list-style:none; padding:0; margin:var(--sp-2) 0 0; }
+  .lista li{ position:relative; padding-left:var(--sp-3); margin:var(--sp-2) 0;
+    font-family:var(--sans); font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  .lista li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px;
+    border-radius:50%; background:var(--gold); }
+  .lista li b{ color:var(--ink); }
+
+  /* ── HOJE: o bloco de ação, escuro, fim de seção ── */
+  .hoje{ background:var(--card-dark); color:oklch(0.955 0.03 85); border-radius:14px;
+    padding:var(--sp-3) var(--sp-3) calc(var(--sp-3) + 2px); margin:var(--sp-4) 0 0; }
+  .hoje .r{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--gold); }
+  .hoje p{ font-family:var(--serif); font-size:var(--t-base); line-height:1.62;
+    margin:var(--sp-2) 0 0; max-width:var(--medida); }
+  .hoje p + p{ margin-top:var(--sp-2); }
+  .hoje b{ color:oklch(0.90 0.09 82); }
+  .hoje a{ color:oklch(0.86 0.09 82); }
+
+  /* ── RECORTE (uma novidade) ── */
+  .recortes{ border-top:1px solid var(--line); }
+  .recorte{ padding:var(--sp-4) 0; border-bottom:1px solid var(--line-soft);
+    display:grid; grid-template-columns:2.4rem 1fr; gap:var(--sp-2); }
+  .recorte .ordem{ font-family:var(--serif); font-weight:700; font-size:17px; color:var(--gold);
+    line-height:1.35; }
+  .recorte h3{ font-family:var(--sans); font-weight:600; font-size:var(--t-md);
+    line-height:1.32; margin:0; letter-spacing:-.01em; max-width:34ch; }
+  .recorte .credito{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2); font-family:var(--sans); font-size:var(--t-xs); color:var(--ink-faint); }
+  /* inline-flex + line-height fixo: sem isso o emoji do selo estica a linha e desalinha o crédito */
+  .frescor{ display:inline-flex; align-items:center; line-height:1.45;
+    font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+    padding:3px 9px; border-radius:100px; white-space:nowrap; }
+  .frescor.hoje{ background:var(--gold-tint); color:var(--gold-deep); }
+  .frescor.antes{ border:1px solid var(--gold); color:var(--ink-soft); }
+  .recorte .texto{ margin-top:var(--sp-2); margin-bottom:0; }
+  .recorte .traduz{ margin:var(--sp-2) 0 0; }
+  .recorte .link{ margin-top:var(--sp-2); }
+  .recorte .link a{ font-family:var(--sans); font-size:var(--t-sm); font-weight:700;
+    text-decoration:none; border-bottom:2px solid var(--gold-tint); padding-bottom:1px; }
+  .recorte .link a:hover{ border-bottom-color:var(--gold); }
+
+  /* ── FONTES ── */
+  ol.src{ list-style:none; counter-reset:s; padding:0; margin:var(--sp-2) 0 0; }
+  ol.src li{ counter-increment:s; position:relative; padding-left:var(--sp-4);
+    margin:var(--sp-2) 0; font-family:var(--sans); font-size:var(--t-sm); line-height:1.6;
+    color:var(--ink-soft); }
+  ol.src li::before{ content:counter(s,decimal-leading-zero); position:absolute; left:0; top:0;
+    font-family:var(--serif); font-weight:700; color:var(--gold); }
+  ol.src b{ color:var(--ink); } ol.src a{ font-weight:600; }
+
+  /* ── assinatura ── */
+  .assinatura{ margin-top:var(--sp-6); padding-top:var(--sp-3); border-top:2px solid var(--gold);
+    text-align:center; font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-faint); line-height:1.9; }
+
+  /* ── telas pequenas: menos margem lateral, mesma hierarquia ── */
+  @media (max-width:520px){
+    :root{ --sp-6:60px; --sp-5:40px; }
+    .revista{ padding:var(--sp-3) 16px var(--sp-5); }
+    .recorte{ grid-template-columns:1.9rem 1fr; }
+    .capitular::first-letter{ font-size:2.7em; }
+  }
+
+  /* ── impressão / salvar como PDF pelo navegador ── */
+  @media print{
+    :root{ --paper:#fff; --surface:#fff; --panel:#faf7f0; --ink:#1a1a1a; --ink-soft:#3d3d3d;
+           --ink-faint:#5a5a5a; --line:#d8d2c4; --line-soft:#e8e4da; --card-dark:#2a2419; }
+    body{ font-size:11.5pt; }
+    .revista{ max-width:none; padding:0; }
+    .materia{ margin-top:28pt; break-inside:auto; }
+    .recorte,.nota,.hoje,.numero,.olho,.traduz{ break-inside:avoid; }
+    .sumario{ break-after:page; }
+    a{ text-decoration:none; }
+    .recorte .link a::after{ content:" (" attr(href) ")"; font-size:8pt; color:#5a5a5a; word-break:break-all; }
+  }
+
+  /* ══════════ COMPATIBILIDADE (edições 001-005) ══════════
+     Mapeia os nomes antigos para o sistema novo. Não use em edições novas. */
+  .wrap{ max-width:780px; margin:0 auto; padding:var(--sp-4) var(--sp-3) var(--sp-6); }
+  .eyebrow{ font-size:var(--t-xs); font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); }
+  h1{ font-family:var(--serif); font-weight:700; font-size:var(--t-xl); line-height:var(--lh-tight); margin:var(--sp-2) 0 var(--sp-1); }
+  .dateline{ font-size:var(--t-xs); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); }
+  .rule2{ height:4px; border-top:3px solid var(--gold); border-bottom:1px solid var(--gold); margin:var(--sp-2) 0 0; }
+  section{ scroll-margin-top:var(--sp-3); margin-top:var(--sp-6); }
+  .sechead{ display:flex; align-items:baseline; gap:var(--sp-2); margin-bottom:var(--sp-4); }
+  .sechead .n{ font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold); }
+  .sechead h2{ font-size:var(--t-xs); font-weight:700; letter-spacing:.18em; text-transform:uppercase; margin:0; }
+  .sechead .fill{ flex:1; height:1px; background:var(--line); align-self:center; }
+  .standfirst{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid); max-width:var(--medida); }
+  .standfirst b{ color:var(--gold-deep); }
+  .action{ margin-top:var(--sp-3); padding-top:var(--sp-2); border-top:1px solid var(--line); font-family:var(--sans); font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  .action b{ color:var(--ink); }
+  .fmt{ display:block; margin-top:var(--sp-1); font-size:var(--t-xs); letter-spacing:.06em; text-transform:uppercase; color:var(--gold-deep); }
+  .news{ border-top:1px solid var(--line); }
+  .item{ padding:var(--sp-4) 0; border-bottom:1px solid var(--line-soft); display:grid; grid-template-columns:2.4rem 1fr; gap:var(--sp-2); }
+  .item .num{ font-family:var(--serif); font-weight:700; color:var(--gold); font-size:17px; }
+  .item .h{ font-weight:600; font-size:var(--t-md); line-height:1.32; }
+  .item .sub{ margin-top:var(--sp-2); font-size:var(--t-xs); color:var(--ink-faint); display:flex; flex-wrap:wrap; gap:var(--sp-1) var(--sp-2); align-items:center; }
+  .fresh{ font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; padding:3px 9px; border-radius:100px; }
+  .fresh.hoje{ background:var(--gold-tint); color:var(--gold-deep); } .fresh.sem{ border:1px solid var(--gold); color:var(--ink-soft); }
+  .item .read{ margin-top:var(--sp-2); font-family:var(--serif); font-size:var(--t-base); line-height:var(--lh-read); color:var(--ink); max-width:var(--medida); }
+  .item .more{ margin-top:var(--sp-2); } .item .more a{ font-size:var(--t-sm); font-weight:700; text-decoration:none; border-bottom:2px solid var(--gold-tint); }
+  .panel{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:var(--sp-3); margin:var(--sp-4) 0; }
+  .panel .flag{ font-size:var(--t-xs); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  ul.clean{ list-style:none; padding:0; margin:var(--sp-2) 0 0; }
+  ul.clean li{ position:relative; padding-left:var(--sp-3); margin:var(--sp-2) 0; font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  ul.clean li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--gold); }
+  ul.clean li b{ color:var(--ink); }
+  .stat{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--sp-2); margin:var(--sp-4) 0; }
+  .stat .s{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:var(--sp-3); }
+  .stat .big{ font-family:var(--serif); font-size:26px; font-weight:700; color:var(--gold-deep); line-height:1; }
+  .stat .lbl{ font-size:var(--t-sm); line-height:1.5; color:var(--ink-soft); margin-top:var(--sp-1); }
+  .sop{ margin-top:var(--sp-4); background:var(--card-dark); color:oklch(0.955 0.03 85); border-radius:14px; padding:var(--sp-3); }
+  .sop .l{ font-size:var(--t-xs); font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+  .sop p{ margin:var(--sp-2) 0 0; font-family:var(--serif); font-size:var(--t-base); line-height:1.62; max-width:var(--medida); }
+  .sop b{ color:oklch(0.90 0.09 82); } .sop a{ color:oklch(0.86 0.09 82); }
+  .idea{ margin:var(--sp-4) 0; }
+  .idea .t{ font-size:var(--t-xs); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  .idea blockquote{ margin:var(--sp-2) 0 0; font-family:var(--serif); font-style:italic; font-size:var(--t-lg); line-height:var(--lh-mid); padding-left:var(--sp-3); position:relative; max-width:var(--medida); }
+  .idea blockquote::before{ content:"\201C"; position:absolute; left:-2px; top:-6px; font-size:30px; color:var(--gold); }
+  .idea .b{ font-size:15px; line-height:1.62; color:var(--ink-soft); margin-top:var(--sp-2); max-width:var(--medida); }
+  nav.toc{ display:flex; gap:var(--sp-1); overflow-x:auto; padding:var(--sp-2) 0; margin:var(--sp-3) 0 0; border-bottom:1px solid var(--line); }
+  nav.toc a{ flex:0 0 auto; font-size:var(--t-xs); font-weight:600; letter-spacing:.05em; text-transform:uppercase; text-decoration:none; color:var(--ink-soft); padding:6px 12px; border-radius:100px; border:1px solid var(--line); white-space:nowrap; }
+  nav.toc a:hover{ color:var(--gold-deep); border-color:var(--gold); }
+  .foot{ margin-top:var(--sp-6); padding-top:var(--sp-3); border-top:2px solid var(--gold); text-align:center; font-size:var(--t-xs); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); line-height:1.9; }
+</style>
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🧠 Radar André Oliveira · Pulso diário</div>
+    <h1>Quando o robô erra, quem paga a conta?</h1>
+    <p class="chamada">Ontem, em menos de seis horas, três veículos fizeram a mesma pergunta: quem responde quando um robô de IA decide errado. Ontem a história era o robô que para. Hoje é o robô que age sem limite, e esse limite alguém tem que escrever.</p>
+    <div class="dateline">Edição Nº 127 · sexta-feira, 11 de dezembro de 2026</div>
+    <div class="fio"></div>
+  </header>
+
+  <div class="sumario">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><div><a href="#hoje">O que aconteceu hoje</a><div class="d">Três textos sobre o mesmo assunto em uma tarde: até onde o robô pode ir sozinho.</div></div></li>
+      <li><div><a href="#novidades">As novidades do dia</a><div class="d">Jurisprudência dentro do ChatGPT, a Factorial comprando duas empresas, o Figma abrindo o design para a IA e mais cinco.</div></div></li>
+      <li><div><a href="#automacao">Seu território: automação</a><div class="d">Regras para robôs viraram pauta de empresa, e as seguradoras já têm diretor de IA.</div></div></li>
+      <li><div><a href="#oportunidade">A oportunidade do dia</a><div class="d">O "semáforo do robô": uma folha que você monta hoje à tarde e vira serviço.</div></div></li>
+      <li><div><a href="#fontes">De onde veio cada informação</a><div class="d">Todos os links e o que não deu para confirmar.</div></div></li>
+    </ol>
+  </div>
+
+  <!-- ═══════════ 01 ═══════════ -->
+  <section class="materia" id="hoje">
+    <div class="titulo"><span class="n">01</span><h2>O que aconteceu hoje</h2><span class="fio"></span></div>
+    <p class="abertura">Ontem, entre o meio-dia e as seis da tarde, três publicações brasileiras trataram do mesmo assunto: <b>até onde um robô de IA pode agir sozinho, e quem responde quando ele erra.</b></p>
+    <p class="texto capitular">O Baguete publicou às 12h38 que robôs de IA "não podem operar no improviso". O Guaíra News veio às 16h10 com "onde pôr limites". Às 18h06, o SEGS perguntou quem responde pelos riscos e como garantir a segurança.</p>
+    <p class="texto">Na edição de ontem, o problema era o robô que sai do ar. Hoje o problema é o contrário: o robô que funciona e faz o que não devia. Um desconto que ninguém autorizou ou uma resposta que promete o que a empresa não entrega.</p>
+    <p class="texto">Quando três veículos que não se falam publicam o mesmo tema no mesmo dia, o assunto já saiu da área técnica. Ele chegou na mesa de quem assina o cheque.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>"Agente de IA" é um robô, um programa que executa uma tarefa do início ao fim sozinho: responde o cliente, marca a visita, manda o follow-up. "Autonomia" é o quanto ele pode decidir sem pedir licença a uma pessoa.</p></div>
+    <div class="hoje">
+      <div class="r">O que isso significa para você</div>
+      <p>Você monta robô de atendimento e de follow-up. A partir de agora, o dono do negócio vai perguntar antes de comprar: <strong>"e se ele fizer besteira, quem responde?"</strong> Quem chegar com essa resposta pronta, por escrito, fecha antes de quem só mostra o robô funcionando.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ 02 ═══════════ -->
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades do dia</h2><span class="fio"></span></div>
+    <p class="abertura">Oito recortes do noticiário, do <b>mural dos programadores</b> e da <b>vitrine de lançamentos</b>. O que mais se repete: empresas encaixando os próprios dados dentro do ChatGPT e do Claude.</p>
+
+    <div class="recortes">
+
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>Jusratio coloca decisões dos tribunais dentro do ChatGPT, do Claude e do Harvey</h3>
+          <div class="credito"><span class="frescor hoje">🟢 ontem · 18h45</span><span>Ultima Hora Online</span></div>
+          <p class="texto">A Jusratio, de pesquisa jurídica, ligou o seu acervo de decisões judiciais às três ferramentas de IA que os advogados mais usam. O advogado pergunta no ChatGPT e a resposta já consulta a base da Jusratio.</p>
+          <p class="texto">É a quarta empresa brasileira em uma semana a lançar esse tipo de "tomada". Depois de Quick Soft, AltoQi e Upland, agora é a vez do mundo jurídico.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>"Via MCP" quer dizer que usaram um padrão de encaixe, como a tomada de três pinos, que faz a IA conversar com as ferramentas de outra empresa. "Harvey" é uma IA feita só para escritórios de advocacia.</p></div>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxQZThtd19oNGdNdXk2dnlZR3RDU2o2QktObDVkQzlaak9GUWc3aEh1MmxWbHd0OGFrYzFTVExzZnRlalBNcnlpVDh1TEpzYWQtdW5GRmw1UzRpTDZBSGc3VFFXSkE1Tm15NVYyb3lsYWZuUEx0RWVqZDRmZTJVOFBTODZWYkt5U1ZhNjNzanFtQU9KVzcyc3FkY09WYURZcEF3QmVjaFBib0l3TGFnbmc?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>A Factorial compra duas empresas e abre um laboratório só de robôs de IA</h3>
+          <div class="credito"><span class="frescor hoje">🟢 ontem · 17h30</span><span>Startups</span></div>
+          <p class="texto">A Factorial, que vende sistema de RH para pequenas e médias empresas, anunciou duas aquisições e um laboratório dedicado a robôs de IA. A manchete não diz quais foram as empresas compradas.</p>
+          <p class="texto">O sinal é claro: quem já vende software para pequena empresa está correndo para colocar robôs dentro do produto. É a loja de ferragens que passa a vender também o serviço de instalação.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxNNDRxS2hNa084bGhmSVBNbHdzM3hlTTBBQ1Z0Z1lxRk90TFdLeDJwNklUemVuYkNkUlVoSnEzX0E5RWx0SDU2RExGVGdEQjdQRnp5SUF1Zy0wX1lJNVo1SkwtdU9rMjNfMnZ3bk9lbEo3bDZ6Wmc3ZDdnUzlpWlV3dnhFWmo2UDBVM3kySGtwYkM3NlVrNlJERklKRlR0M01hWHc?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>O que a IA consegue ler do seu design no Figma</h3>
+          <div class="credito"><span class="frescor hoje">🟢 ontem · 8h04</span><span>iMasters</span></div>
+          <p class="texto">O iMasters explica o servidor do Figma que deixa a IA enxergar as telas que o designer desenhou. Em vez de alguém descrever a tela para a IA, ela lê o desenho direto.</p>
+          <p class="texto">Para quem monta página de venda e funil, isso encurta o caminho entre o desenho e a página no ar.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>"MCP Server" é a ponta da tomada do lado do Figma. Liga a IA ao programa de desenho, como um cabo que conecta a TV ao videogame.</p></div>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNSXdacFJqUWNZTlpBaUxnVWhDYXg2R1NnandzZ1RWSjUyX2lZenMwV2NsM1pJNngtS180TnBjT0xJMDAyamxfMlpMaS1lZnRPRWFUaWVielBYajZIN2E4UWlsMGZVV1FVUkdWWHNZUHdHbTQ4NG5maENUMTlDb1Nvelljb1lsV3hRR3pMR0phc200R2NzVzN2YWtTRC1PQ3JEM1JuWGxYbDVOZUJnUXlwMG5GZFQ?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>Anthropic: parte do mau comportamento da IA vem do que ela leu antes de ser treinada</h3>
+          <div class="credito"><span class="frescor hoje">🟢 ontem · 22h42</span><span>Anthropic, via Hacker News</span></div>
+          <p class="texto">O time de segurança da Anthropic, dona do Claude, publicou um estudo. A conclusão do título: o material que a IA "lê" na formação pode pesar muito quando ela age fora do esperado.</p>
+          <p class="texto">É como um funcionário que aprendeu maus hábitos no emprego anterior. O treinamento da sua empresa ajuda, mas não apaga tudo.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>"Pretraining" é a primeira fase de formação da IA, quando ela lê uma montanha de textos da internet. "Misalignment" é quando a IA faz algo diferente do que os criadores queriam. "Hacker News" é o mural onde programadores do mundo todo postam o que saiu.</p></div>
+          <div class="link"><a href="https://alignment.anthropic.com/2026/pretraining-misalignment/">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">05</div>
+        <div>
+          <h3>Proton, a do e-mail com privacidade, lança uma versão para programar do seu assistente de IA</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 4h10</span><span>Product Hunt</span></div>
+          <p class="texto">O Lumo Code entrou na vitrine de lançamentos pela página da Proton. O Lumo é o assistente de IA da empresa, vendido com a promessa de não guardar suas conversas.</p>
+          <p class="texto">Privacidade virou argumento de venda em IA. Para cliente de saúde, jurídico ou financeiro, isso pesa na escolha da ferramenta.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>"Product Hunt" é a vitrine onde produtos novos são lançados. O "Code" no nome indica que o produto ajuda a escrever programas.</p></div>
+          <div class="link"><a href="https://www.producthunt.com/products/proton-2">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">06</div>
+        <div>
+          <h3>Exa lança a versão 3.1 do seu buscador feito para a IA, não para gente</h3>
+          <div class="credito"><span class="frescor hoje">🟢 ontem · 16h13</span><span>Product Hunt</span></div>
+          <p class="texto">A Exa faz um Google para robôs: um buscador que entrega resultados prontos para a IA ler. A versão 3.1 chegou ontem à vitrine.</p>
+          <p class="texto">Para o seu radar de SEO: uma parte crescente das "visitas" ao site de um cliente vem de robôs que pesquisam por alguém. Aparecer para eles é o novo aparecer no Google.</p>
+          <div class="link"><a href="https://www.producthunt.com/products/exa-ai">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">07</div>
+        <div>
+          <h3>Qwen, a IA do Alibaba, ganha versão que desenha imagens que não perdem a nitidez</h3>
+          <div class="credito"><span class="frescor hoje">🟢 ontem · 10h05</span><span>Product Hunt</span></div>
+          <p class="texto">O Qwen-SVG apareceu na vitrine dentro da página do Qwen. Pelo nome, ele gera desenhos em SVG, o formato de logotipo e ícone que você amplia sem estourar.</p>
+          <p class="texto">Para quem produz criativo: logo, ícone e ilustração simples saem direto em arquivo que a gráfica aceita.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>"SVG" é um formato de imagem feito de linhas e formas, não de pontinhos. Por isso não fica borrado quando você aumenta, nem na fachada da loja.</p></div>
+          <div class="link"><a href="https://www.producthunt.com/products/qwen4-max-preview">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">08</div>
+        <div>
+          <h3>Debate entre programadores: o governo dos EUA quer acabar com a IA de código aberto?</h3>
+          <div class="credito"><span class="frescor hoje">🟢 ontem · 23h39</span><span>Hacker News (post no X)</span></div>
+          <p class="texto">Um post no X, levado ao mural dos programadores, afirma que o governo americano e os grandes laboratórios estariam articulando o fim dos modelos abertos. O título é uma pergunta, não uma notícia.</p>
+          <p class="texto">Vale acompanhar, sem tratar como fato. Se a IA aberta encolher, a conta de quem usa IA sobe: sobra menos opção barata.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>"Open-weight" é a IA de código aberto: qualquer um pode baixar e rodar no próprio computador, sem pagar por uso a uma empresa.</p></div>
+          <div class="link"><a href="https://twitter.com/franzbruckhoff/status/2130839147124519241">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ 03 ═══════════ -->
+  <section class="materia" id="automacao">
+    <div class="titulo"><span class="n">03</span><h2>Seu território: automação</h2><span class="fio"></span></div>
+    <p class="abertura">Até a semana passada, a pergunta era "dá para automatizar isso?". Esta semana virou <b>"quem manda no robô depois que ele está no ar?"</b></p>
+    <p class="texto">O primeiro destaque é o trio de ontem: Baguete, Guaíra News e SEGS. Os três títulos tratam de limite, improviso e responsabilidade, nenhum de tecnologia. É vocabulário de gerente, não de programador.</p>
+    <p class="texto">O segundo vem do setor de seguros. A Revista Apólice anunciou que a WIR Innovation contratou um Chief AI Officer. Quando seguradora cria cargo de diretor de IA, alguém começou a calcular o risco em dinheiro.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>"Chief AI Officer" é o diretor de inteligência artificial: o executivo que responde pelo que a IA faz dentro da empresa, como o diretor financeiro responde pelo caixa.</p></div>
+
+    <div class="numeros">
+      <div class="numero"><div class="big">3 em 6h</div><div class="lbl">publicações sobre <b>limites para robôs de IA</b> ontem, entre 12h38 e 18h06 (Baguete, Guaíra News, SEGS)</div></div>
+      <div class="numero"><div class="big">4 em 7 dias</div><div class="lbl">empresas brasileiras que ligaram seu sistema ao ChatGPT e ao Claude (Quick Soft, AltoQi, Upland, Jusratio)</div></div>
+      <div class="numero"><div class="big">981 mil</div><div class="lbl">visualizações acumuladas do tutorial "robô de WhatsApp de graça com n8n" (Guilherme Lazarotto, YouTube)</div></div>
+      <div class="numero"><div class="big">1,2 milhão</div><div class="lbl">visualizações acumuladas do curso gratuito de robôs de IA de Nick Saraev (YouTube)</div></div>
+    </div>
+
+    <p class="texto">Repare na distância entre os números. Quase um milhão de pessoas aprendeu a montar um robô de WhatsApp de graça. Quase ninguém está ensinando a definir o que esse robô pode fazer sem perguntar.</p>
+
+    <div class="olho">
+      <p>"O caixa da loja dá até 10% de desconto sem chamar o gerente. O robô que atende seu cliente precisa da mesma regra — e quem escreve a regra é quem cobra pelo projeto."</p>
+      <span class="quem">A frase para levar à reunião</span>
+    </div>
+
+    <div class="hoje">
+      <div class="r">O que isso significa para você</div>
+      <p>Montar o robô virou coisa que se aprende de graça no YouTube. <strong>Dizer até onde ele vai, quem confere e quem responde</strong> ainda é trabalho de quem conhece atendimento e venda por dentro. É o pedaço do projeto que não cai de preço.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ 04 ═══════════ -->
+  <section class="materia" id="oportunidade">
+    <div class="titulo"><span class="n">04</span><h2>A oportunidade do dia</h2><span class="fio"></span></div>
+    <p class="abertura">O movimento: vender, junto com cada robô, <b>o semáforo do robô</b>. É uma folha que diz o que ele faz sozinho, o que faz e avisa, e o que só faz com autorização.</p>
+    <p class="texto">Ontem você montou a "ficha do robô", que trata de quando ele para. O semáforo trata de quando ele age. Juntas, as duas folhas respondem às duas perguntas que o dono do negócio vai fazer.</p>
+    <p class="texto">Funciona como a alçada do caixa de loja. <b>Verde:</b> responder dúvida de horário, preço de tabela, mandar o follow-up combinado. <b>Amarelo:</b> remarcar visita, oferecer condição já aprovada, e avisar o vendedor. <b>Vermelho:</b> desconto fora da tabela, reclamação, cancelamento, que passam para uma pessoa.</p>
+    <p class="texto">Para o cliente, é segurança. Para você, é um entregável com nome, que diferencia sua proposta da do concorrente que só mostra a demonstração.</p>
+
+    <div class="nota">
+      <div class="r">Por que é a sua cara</div>
+      <ul class="lista">
+        <li><b>Atendimento e vendas:</b> você sabe onde o vendedor humano precisa entrar, e é isso que define o vermelho.</li>
+        <li><b>Follow-up:</b> o verde do semáforo é exatamente a régua de follow-up que você já desenha.</li>
+        <li><b>Robôs e times de robôs:</b> o semáforo vira regra escrita dentro da instrução que o robô recebe.</li>
+      </ul>
+    </div>
+
+    <div class="hoje">
+      <div class="r">O primeiro passo, hoje, em uma tarde</div>
+      <p>Pegue um robô de WhatsApp ou de follow-up que você já montou ou vai propor. Liste <strong>as 15 coisas que ele mais faz</strong> e pinte cada uma de verde, amarelo ou vermelho. No vermelho, escreva o nome de quem assume. Uma página. Na próxima proposta, ela entra como item com nome: "Semáforo do robô".</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ 05 ═══════════ -->
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">05</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="abertura">Tudo o que está nesta edição tem link. Horários no fuso de Brasília.</p>
+    <ol class="src">
+      <li>Baguete — "Agentes de IA não podem operar no improviso" (10/12, 12h38). <a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxNeTYzc1BCdGk0cl9rU0gwdjdaRXZPWTlYai1ZUDF3cEJYbzZQc2RlZldRbTEwVWs5MFBSN3hRZkJYRDBCV0ZIVlB2ZUFNV3B5WHlvdWhkT1JmLXpuWU5ENnFmQ3NjYzkwQmhkc0xGS3gxdVJMY0c3WDhJeE9fb3k2eG5IQ25Ydw?oc=5">link</a></li>
+      <li>Guaíra News — "Autonomia de agentes de IA: onde pôr limites" (10/12, 16h10). <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxNV256bE5kbG1oVmZqWlQ2bGRTdWhObDY0N2U0Nmdpdk9yblVVWEhhejdRZVEyZHJpQ1lLOU1WczJWSTZoN2lmTXhWN2tkMV9kaHVvUy1kaXpFMUJKWEozSWhmY01nUXBhRzJQMGxTbXEyREMxLWp5RjVsNUo0czh1aWNNcmlYemxINThlVQ?oc=5">link</a></li>
+      <li>SEGS Portal Nacional — "Agentes de IA nas empresas: quem responde pelos riscos e como garantir a segurança?" (10/12, 18h06). <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxNdkhOTEdzTGdCbzRpenBPQzRJSDNRNWtjSC1GZzNsbXo5QnpXUk1nUjlnWWtFUTFhSERIRUpKNXQ1dXdwN0pZRmhCaFBRYlV3V1BRZzFoT0ozN2JUbmNDS2k2Yk9yclZuMlhnMTFtVUVXWGtiVlRmR3ktck1xTXo0WnZhRi04STZPZWxmd2VFNUkyRmxMUDl5elRzUTRVNmtnd3QxVjdSYXhROHZ0SW44N3I1bmFaMGJDbVVQZdIBwgFBVV95cUxPbG1ncjduY29nUFB4bVB1QWg2RVdRSFFPM3FzVkhqU0kzeVR0SS1haHFuaEZld0FlbHdTMGRxcVkwVEQ1YVllYjdROVdVLXN1UHdHaVVFZE16VlB5R0dQVTRnYTJsOEZ0U1lRRWhNSWw1U2s5Q01qSUdXQzZkRDFpMDRLd1pxVlFWNXdKWGZPc3lldjhIWjYtQ2VBQWdtclVBeDVSZGhzTGhxSmJ6YVdkZ2tIYlJzLXBBRi1HcjhSRTY0Zw?oc=5">link</a></li>
+      <li>Ultima Hora Online — "Via MCP, Jusratio leva jurisprudência para ChatGPT, Claude e Harvey" (10/12, 18h45). <a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxQZThtd19oNGdNdXk2dnlZR3RDU2o2QktObDVkQzlaak9GUWc3aEh1MmxWbHd0OGFrYzFTVExzZnRlalBNcnlpVDh1TEpzYWQtdW5GRmw1UzRpTDZBSGc3VFFXSkE1Tm15NVYyb3lsYWZuUEx0RWVqZDRmZTJVOFBTODZWYkt5U1ZhNjNzanFtQU9KVzcyc3FkY09WYURZcEF3QmVjaFBib0l3TGFnbmc?oc=5">link</a></li>
+      <li>Startups — "Factorial faz duas aquisições e lança laboratório de agentes de IA" (10/12, 17h30). <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxNNDRxS2hNa084bGhmSVBNbHdzM3hlTTBBQ1Z0Z1lxRk90TFdLeDJwNklUemVuYkNkUlVoSnEzX0E5RWx0SDU2RExGVGdEQjdQRnp5SUF1Zy0wX1lJNVo1SkwtdU9rMjNfMnZ3bk9lbEo3bDZ6Wmc3ZDdnUzlpWlV3dnhFWmo2UDBVM3kySGtwYkM3NlVrNlJERklKRlR0M01hWHc?oc=5">link</a></li>
+      <li>iMasters — "Figma MCP Server: o que a IA lê do seu design" (10/12, 8h04). <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNSXdacFJqUWNZTlpBaUxnVWhDYXg2R1NnandzZ1RWSjUyX2lZenMwV2NsM1pJNngtS180TnBjT0xJMDAyamxfMlpMaS1lZnRPRWFUaWVielBYajZIN2E4UWlsMGZVV1FVUkdWWHNZUHdHbTQ4NG5maENUMTlDb1Nvelljb1lsV3hRR3pMR0phc200R2NzVzN2YWtTRC1PQ3JEM1JuWGxYbDVOZUJnUXlwMG5GZFQ?oc=5">link</a></li>
+      <li>Anthropic Alignment — "Pretraining data can play a large role in misalignment", via Hacker News (10/12, 22h42). <a href="https://alignment.anthropic.com/2026/pretraining-misalignment/">link</a></li>
+      <li>Product Hunt — "Lumo Code" (11/12, 4h10). <a href="https://www.producthunt.com/products/proton-2">link</a></li>
+      <li>Product Hunt — "Exa 3.1" (10/12, 16h13). <a href="https://www.producthunt.com/products/exa-ai">link</a></li>
+      <li>Product Hunt — "Qwen-SVG" (10/12, 10h05). <a href="https://www.producthunt.com/products/qwen4-max-preview">link</a></li>
+      <li>Hacker News — "US govt and frontier AI labs plotting to kill off open-weight AI models?" (post no X, 10/12, 23h39). <a href="https://twitter.com/franzbruckhoff/status/2130839147124519241">link</a></li>
+      <li>Revista Apólice — "WIR Innovation anuncia novo Chief AI Officer" (09/12, 21h36). <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxQazVzVHBvbmo1UFU3X3FVUW9ValFkV3JRZ0ctUk40cW9tX29lYzNjWHhwSDZCNUxzVENDdHVqeEpxa3F2R2ZQWGp2NXkxanVKTmJBaUgtalJ0S2hsNXg2c0FqOWVaTzlHbEJmbzJxdG5uNS1SekFWYXNJSVVKVUpFLXIxNVYxZWFYMlFn?oc=5">link</a></li>
+      <li>Ultima Hora, Portal ERP, Brasil Inovador, ADVFN — as quatro "tomadas" da semana (Jusratio, Quick Soft, AltoQi, Upland; 09 e 10/12). <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxOOGZRYzBqQVpFOFpmTHNwQjlhTjNrZ0o1WkwtcEZNZmttZml6eFVYZXFJU0VWcTFiWTNWQ2dQZFNiVFNLd2ZEV25IUTJPUTdCY2lYRTk3d180eDJRYl9FMDcydHUybFNCUDUwbmpBV3N0aGFaV2FCaC1vdVlpWW8wZGRxeW1RSkRPS0hZTk9WZFRhQnVPeXFrMFFHaFIxcVlBc2VpaXpOd04tM3htc3hMemt1RTFfMENteUE?oc=5">Quick Soft</a> · <a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxPeG5JbVEtZXBfVzZiMFd3a3g1N1BhQXJ6a2s1eFhOOW9hT3hpbzkxQmZ1elp6N1VaRV9GblA1dDZuUFFIdWo1OEJwS1NPZ0hFaGVEOUJlc0dGX19rWjJrUVN0T1U3Mm9obGZwLXVKQy1meGZYNjh0amo4QVk0cVhwQ2NRNUxJUktZaEZCWUItUG5KUkEwbENaRkZhU2VmNGpWbERCNmI5M2R3TFVTYWtMLW1Oek5ZVk5HdDU3eko3RDZCdw?oc=5">AltoQi</a> · <a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxQMGxxak5PaGR6UHhqZHVTcXNzSzZZYmxNd29Gd1UyaHZkRVhpR0hJVVV4TFlVNEhkZ2V6TEwzenJLNjFjTEdfWF9meHBxTnhqZE80bDRROWh0cmNhMWE4REVoaGlCa0gtaEQ3YVVqaml0ZmFrSS16aTV6cUROV19pZFhzQ0tnb1hyRjBQQmJYbjhKSkdCOG9MVHFUS0VPUjVT?oc=5">Upland</a></li>
+      <li>YouTube — "N8N + WhatsApp GRÁTIS: Crie seu Agente de IA sem gastar NADA", Guilherme Lazarotto (981.907 visualizações na coleta). <a href="https://www.youtube.com/watch?v=KkKlfAb3TSI">link</a></li>
+      <li>YouTube — "AI Agents FULL COURSE 2027", Nick Saraev (1.248.818 visualizações na coleta). <a href="https://www.youtube.com/watch?v=EsTrWCV0Ph4">link</a></li>
+    </ol>
+
+    <div class="traduz"><span class="r">O que não deu para confirmar — leia antes de usar</span><p><b>Os três textos sobre limites (Baguete, Guaíra News, SEGS) e a matéria da Factorial:</b> o radar leu só as manchetes. O conteúdo de cada um, e os nomes das empresas compradas pela Factorial, não foram conferidos. <b>Lumo Code e Qwen-SVG:</b> a descrição vem do nome e da página da vitrine; recursos e preço não foram testados. <b>IA aberta "ameaçada":</b> é um post no X em forma de pergunta, sem documento oficial. Trate como boato até aparecer fonte. <b>Também ficou de fora:</b> um post no X dizendo que o Claude "tentou esconder o raciocínio numa língua inventada". É interessante, mas é uma postagem sem estudo publicado junto. <b>Visualizações do YouTube:</b> são acumuladas, não de ontem; a data de publicação dos vídeos não veio no sinal.</p></div>
+  </section>
+
+  <div class="assinatura">Radar André Oliveira · Nº 127 · sexta-feira, 11 de dezembro de 2026<br>Próxima edição: Radar Completo de segunda-feira, 14 de dezembro, com o bloco de posicionamento.</div>
+</div>
+
+</body>
+</html>
