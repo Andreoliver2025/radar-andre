@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Radar André Oliveira Nº 128 · O WhatsApp barra o robô que faz de tudo. O robô que atende a loja continua bem-vindo</title>
+<style>
+  /* ============================================================
+     RADAR ANDRÉ OLIVEIRA — SISTEMA EDITORIAL "REVISTA"  v2
+     Princípios:
+     1. UMA escala tipográfica (não seis tamanhos avulsos)
+     2. Medida de leitura ~62 caracteres — a coluna estreita é o que faz parecer revista
+     3. Respiro em degraus: seção respira 4x mais que bloco
+     4. Serifa no texto longo, sans nos rótulos — o contraste é a linguagem de revista
+     5. Todo jargão tem tradução ao lado (.traduz), nunca solto
+     6. WCAG AA em todos os pares de cor, claro e escuro
+     ============================================================ */
+  :root{
+    /* — cor — */
+    --paper:oklch(0.977 0.008 85); --surface:oklch(0.993 0.006 85); --panel:oklch(0.958 0.013 80);
+    --ink:oklch(0.235 0.012 68); --ink-soft:oklch(0.435 0.015 68); --ink-faint:oklch(0.545 0.014 70);
+    --gold:oklch(0.68 0.086 67); --gold-deep:oklch(0.515 0.09 60); --gold-tint:oklch(0.947 0.03 82);
+    --line:oklch(0.875 0.015 78); --line-soft:oklch(0.925 0.01 78);
+    --card-dark:oklch(0.235 0.02 62); --amber:oklch(0.62 0.13 62);
+    --shadow:0 8px 30px oklch(0.55 0.05 65 / 0.10);
+
+    /* — tipografia — */
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --lh-tight:1.22; --lh-mid:1.45; --lh-read:1.72;
+
+    /* — espaço (degraus, não valores avulsos) — */
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+
+    /* — medida de leitura — */
+    --medida:62ch;
+  }
+  @media (prefers-color-scheme:dark){ :root{
+    --paper:oklch(0.185 0.014 65); --surface:oklch(0.235 0.016 65); --panel:oklch(0.262 0.017 64);
+    --ink:oklch(0.945 0.012 82); --ink-soft:oklch(0.80 0.015 80); --ink-faint:oklch(0.685 0.015 78);
+    --gold:oklch(0.79 0.088 72); --gold-deep:oklch(0.845 0.085 76); --gold-tint:oklch(0.295 0.032 66);
+    --line:oklch(0.345 0.02 66); --line-soft:oklch(0.285 0.016 66);
+    --card-dark:oklch(0.145 0.016 60); --amber:oklch(0.82 0.11 75);
+    --shadow:0 8px 30px oklch(0 0 0 / 0.45);
+  }}
+  :root[data-theme="light"]{ --paper:oklch(0.977 0.008 85); --surface:oklch(0.993 0.006 85); --panel:oklch(0.958 0.013 80); --ink:oklch(0.235 0.012 68); --ink-soft:oklch(0.435 0.015 68); --ink-faint:oklch(0.545 0.014 70); --gold:oklch(0.68 0.086 67); --gold-deep:oklch(0.515 0.09 60); --gold-tint:oklch(0.947 0.03 82); --line:oklch(0.875 0.015 78); --line-soft:oklch(0.925 0.01 78); --card-dark:oklch(0.235 0.02 62); --amber:oklch(0.62 0.13 62); }
+  :root[data-theme="dark"]{ --paper:oklch(0.185 0.014 65); --surface:oklch(0.235 0.016 65); --panel:oklch(0.262 0.017 64); --ink:oklch(0.945 0.012 82); --ink-soft:oklch(0.80 0.015 80); --ink-faint:oklch(0.685 0.015 78); --gold:oklch(0.79 0.088 72); --gold-deep:oklch(0.845 0.085 76); --gold-tint:oklch(0.295 0.032 66); --line:oklch(0.345 0.02 66); --line-soft:oklch(0.285 0.016 66); --card-dark:oklch(0.145 0.016 60); --amber:oklch(0.82 0.11 75); }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+        font-family:var(--sans); font-size:var(--t-base); line-height:var(--lh-read); }
+  ::selection{ background:var(--gold-tint); color:var(--ink); }
+  a{ color:var(--gold-deep); text-underline-offset:3px; }
+  a:focus-visible,[tabindex]:focus-visible{ outline:2px solid var(--gold-deep); outline-offset:3px; border-radius:3px; }
+
+  /* ── container ── */
+  .revista{ max-width:780px; margin:0 auto; padding:var(--sp-4) var(--sp-3) var(--sp-6); }
+  /* medida de leitura: a coluna de texto é estreita mesmo quando a página é larga */
+  .medida{ max-width:var(--medida); }
+
+  /* ══════════ CAPA ══════════ */
+  .capa{ padding:var(--sp-3) 0 var(--sp-4); }
+  .capa .selo{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); }
+  .capa h1{ font-family:var(--serif); font-weight:700; font-size:var(--t-xl);
+    line-height:var(--lh-tight); letter-spacing:-.015em; margin:var(--sp-2) 0 0; max-width:20ch; }
+  .capa .chamada{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid);
+    color:var(--ink-soft); margin:var(--sp-3) 0 0; max-width:46ch; }
+  .capa .dateline{ font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.12em;
+    text-transform:uppercase; color:var(--ink-faint); margin-top:var(--sp-4); }
+  .capa .fio{ height:4px; border-top:3px solid var(--gold); border-bottom:1px solid var(--gold);
+    margin-top:var(--sp-2); }
+
+  /* ══════════ SUMÁRIO ══════════ */
+  .sumario{ margin-top:var(--sp-5); }
+  .sumario .rot{ font-size:var(--t-xs); font-weight:700; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--ink-faint); }
+  .sumario ol{ list-style:none; counter-reset:sm; padding:0; margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line); }
+  .sumario li{ counter-increment:sm; border-bottom:1px solid var(--line-soft);
+    display:grid; grid-template-columns:2.6rem 1fr; gap:var(--sp-2); padding:var(--sp-2) 0; }
+  .sumario li::before{ content:counter(sm,decimal-leading-zero); font-family:var(--serif);
+    font-weight:700; font-size:15px; color:var(--gold); line-height:1.6; }
+  .sumario a{ font-family:var(--sans); font-weight:600; font-size:15px; line-height:1.4;
+    text-decoration:none; color:var(--ink); display:block; }
+  .sumario a:hover{ color:var(--gold-deep); }
+  .sumario .d{ font-size:var(--t-sm); color:var(--ink-faint); line-height:1.5; margin-top:2px; }
+
+  /* ══════════ MATÉRIA (seção) ══════════ */
+  .materia{ margin-top:var(--sp-6); scroll-margin-top:var(--sp-3); }
+  .materia > .titulo{ display:flex; align-items:baseline; gap:var(--sp-2); margin-bottom:var(--sp-4); }
+  .materia > .titulo .n{ font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold); }
+  .materia > .titulo h2{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.18em; text-transform:uppercase; margin:0; color:var(--ink); }
+  .materia > .titulo .fio{ flex:1; height:1px; background:var(--line); align-self:center; }
+
+  /* ── texto corrido ── */
+  .abertura{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid);
+    max-width:var(--medida); margin:0 0 var(--sp-3); }
+  .abertura b{ color:var(--gold-deep); font-weight:700; }
+  .texto{ font-family:var(--serif); font-size:var(--t-base); line-height:var(--lh-read);
+    max-width:var(--medida); margin:0 0 var(--sp-3); color:var(--ink); }
+  .texto:last-child{ margin-bottom:0; }
+  .texto b{ font-weight:700; }
+  /* capitular discreta: abre a matéria principal como revista */
+  .capitular::first-letter{ font-family:var(--serif); font-weight:700; float:left;
+    font-size:3.1em; line-height:.84; padding:6px 10px 0 0; color:var(--gold-deep); }
+
+  /* ── TRADUZ: o dispositivo central da linguagem não-técnica ──
+     Nunca deixe um termo técnico sozinho. Traduza ao lado, sem apagar a fonte. */
+  .traduz{ max-width:var(--medida); margin:var(--sp-3) 0; padding:var(--sp-2) var(--sp-3);
+    background:var(--gold-tint); border-radius:10px; border-left:3px solid var(--gold); }
+  .traduz .r{ display:block; font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); margin-bottom:var(--sp-1); }
+  .traduz p{ font-family:var(--sans); font-size:15px; line-height:1.6; margin:0; color:var(--ink); }
+
+  /* ── OLHO: frase solta que dá pausa e permite ler só os destaques ── */
+  .olho{ margin:var(--sp-5) 0; padding:var(--sp-3) 0; border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line); max-width:var(--medida); }
+  .olho p{ font-family:var(--serif); font-style:italic; font-size:var(--t-lg);
+    line-height:var(--lh-mid); margin:0; color:var(--ink); }
+  .olho .quem{ font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-faint); margin-top:var(--sp-2); display:block; }
+
+  /* ── NÚMEROS ── */
+  .numeros{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2); margin:var(--sp-4) 0; }
+  .numero{ background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:var(--sp-3); }
+  .numero .big{ font-family:var(--serif); font-size:26px; font-weight:700; color:var(--gold-deep);
+    line-height:1; letter-spacing:-.02em; }
+  .numero .lbl{ font-family:var(--sans); font-size:var(--t-sm); line-height:1.5;
+    color:var(--ink-soft); margin-top:var(--sp-1); }
+  .numero .lbl b{ color:var(--ink); }
+
+  /* ── NOTA (painel de apoio) ── */
+  .nota{ background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:var(--sp-3) var(--sp-3) calc(var(--sp-3) - 4px); margin:var(--sp-4) 0; }
+  .nota .r{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--gold-deep); }
+  .nota .texto{ margin-top:var(--sp-2); }
+  .lista{ list-style:none; padding:0; margin:var(--sp-2) 0 0; }
+  .lista li{ position:relative; padding-left:var(--sp-3); margin:var(--sp-2) 0;
+    font-family:var(--sans); font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  .lista li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px;
+    border-radius:50%; background:var(--gold); }
+  .lista li b{ color:var(--ink); }
+
+  /* ── HOJE: o bloco de ação, escuro, fim de seção ── */
+  .hoje{ background:var(--card-dark); color:oklch(0.955 0.03 85); border-radius:14px;
+    padding:var(--sp-3) var(--sp-3) calc(var(--sp-3) + 2px); margin:var(--sp-4) 0 0; }
+  .hoje .r{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--gold); }
+  .hoje p{ font-family:var(--serif); font-size:var(--t-base); line-height:1.62;
+    margin:var(--sp-2) 0 0; max-width:var(--medida); }
+  .hoje p + p{ margin-top:var(--sp-2); }
+  .hoje b{ color:oklch(0.90 0.09 82); }
+  .hoje a{ color:oklch(0.86 0.09 82); }
+
+  /* ── RECORTE (uma novidade) ── */
+  .recortes{ border-top:1px solid var(--line); }
+  .recorte{ padding:var(--sp-4) 0; border-bottom:1px solid var(--line-soft);
+    display:grid; grid-template-columns:2.4rem 1fr; gap:var(--sp-2); }
+  .recorte .ordem{ font-family:var(--serif); font-weight:700; font-size:17px; color:var(--gold);
+    line-height:1.35; }
+  .recorte h3{ font-family:var(--sans); font-weight:600; font-size:var(--t-md);
+    line-height:1.32; margin:0; letter-spacing:-.01em; max-width:34ch; }
+  .recorte .credito{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2); font-family:var(--sans); font-size:var(--t-xs); color:var(--ink-faint); }
+  /* inline-flex + line-height fixo: sem isso o emoji do selo estica a linha e desalinha o crédito */
+  .frescor{ display:inline-flex; align-items:center; line-height:1.45;
+    font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+    padding:3px 9px; border-radius:100px; white-space:nowrap; }
+  .frescor.hoje{ background:var(--gold-tint); color:var(--gold-deep); }
+  .frescor.antes{ border:1px solid var(--gold); color:var(--ink-soft); }
+  .recorte .texto{ margin-top:var(--sp-2); margin-bottom:0; }
+  .recorte .traduz{ margin:var(--sp-2) 0 0; }
+  .recorte .link{ margin-top:var(--sp-2); }
+  .recorte .link a{ font-family:var(--sans); font-size:var(--t-sm); font-weight:700;
+    text-decoration:none; border-bottom:2px solid var(--gold-tint); padding-bottom:1px; }
+  .recorte .link a:hover{ border-bottom-color:var(--gold); }
+
+  /* ── FONTES ── */
+  ol.src{ list-style:none; counter-reset:s; padding:0; margin:var(--sp-2) 0 0; }
+  ol.src li{ counter-increment:s; position:relative; padding-left:var(--sp-4);
+    margin:var(--sp-2) 0; font-family:var(--sans); font-size:var(--t-sm); line-height:1.6;
+    color:var(--ink-soft); }
+  ol.src li::before{ content:counter(s,decimal-leading-zero); position:absolute; left:0; top:0;
+    font-family:var(--serif); font-weight:700; color:var(--gold); }
+  ol.src b{ color:var(--ink); } ol.src a{ font-weight:600; }
+
+  /* ── assinatura ── */
+  .assinatura{ margin-top:var(--sp-6); padding-top:var(--sp-3); border-top:2px solid var(--gold);
+    text-align:center; font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-faint); line-height:1.9; }
+
+  /* ── telas pequenas: menos margem lateral, mesma hierarquia ── */
+  @media (max-width:520px){
+    :root{ --sp-6:60px; --sp-5:40px; }
+    .revista{ padding:var(--sp-3) 16px var(--sp-5); }
+    .recorte{ grid-template-columns:1.9rem 1fr; }
+    .capitular::first-letter{ font-size:2.7em; }
+  }
+
+  /* ── impressão / salvar como PDF pelo navegador ── */
+  @media print{
+    :root{ --paper:#fff; --surface:#fff; --panel:#faf7f0; --ink:#1a1a1a; --ink-soft:#3d3d3d;
+           --ink-faint:#5a5a5a; --line:#d8d2c4; --line-soft:#e8e4da; --card-dark:#2a2419; }
+    body{ font-size:11.5pt; }
+    .revista{ max-width:none; padding:0; }
+    .materia{ margin-top:28pt; break-inside:auto; }
+    .recorte,.nota,.hoje,.numero,.olho,.traduz{ break-inside:avoid; }
+    .sumario{ break-after:page; }
+    a{ text-decoration:none; }
+    .recorte .link a::after{ content:" (" attr(href) ")"; font-size:8pt; color:#5a5a5a; word-break:break-all; }
+  }
+
+  /* ══════════ COMPATIBILIDADE (edições 001-005) ══════════
+     Mapeia os nomes antigos para o sistema novo. Não use em edições novas. */
+  .wrap{ max-width:780px; margin:0 auto; padding:var(--sp-4) var(--sp-3) var(--sp-6); }
+  .eyebrow{ font-size:var(--t-xs); font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); }
+  h1{ font-family:var(--serif); font-weight:700; font-size:var(--t-xl); line-height:var(--lh-tight); margin:var(--sp-2) 0 var(--sp-1); }
+  .dateline{ font-size:var(--t-xs); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); }
+  .rule2{ height:4px; border-top:3px solid var(--gold); border-bottom:1px solid var(--gold); margin:var(--sp-2) 0 0; }
+  section{ scroll-margin-top:var(--sp-3); margin-top:var(--sp-6); }
+  .sechead{ display:flex; align-items:baseline; gap:var(--sp-2); margin-bottom:var(--sp-4); }
+  .sechead .n{ font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold); }
+  .sechead h2{ font-size:var(--t-xs); font-weight:700; letter-spacing:.18em; text-transform:uppercase; margin:0; }
+  .sechead .fill{ flex:1; height:1px; background:var(--line); align-self:center; }
+  .standfirst{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid); max-width:var(--medida); }
+  .standfirst b{ color:var(--gold-deep); }
+  .action{ margin-top:var(--sp-3); padding-top:var(--sp-2); border-top:1px solid var(--line); font-family:var(--sans); font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  .action b{ color:var(--ink); }
+  .fmt{ display:block; margin-top:var(--sp-1); font-size:var(--t-xs); letter-spacing:.06em; text-transform:uppercase; color:var(--gold-deep); }
+  .news{ border-top:1px solid var(--line); }
+  .item{ padding:var(--sp-4) 0; border-bottom:1px solid var(--line-soft); display:grid; grid-template-columns:2.4rem 1fr; gap:var(--sp-2); }
+  .item .num{ font-family:var(--serif); font-weight:700; color:var(--gold); font-size:17px; }
+  .item .h{ font-weight:600; font-size:var(--t-md); line-height:1.32; }
+  .item .sub{ margin-top:var(--sp-2); font-size:var(--t-xs); color:var(--ink-faint); display:flex; flex-wrap:wrap; gap:var(--sp-1) var(--sp-2); align-items:center; }
+  .fresh{ font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; padding:3px 9px; border-radius:100px; }
+  .fresh.hoje{ background:var(--gold-tint); color:var(--gold-deep); } .fresh.sem{ border:1px solid var(--gold); color:var(--ink-soft); }
+  .item .read{ margin-top:var(--sp-2); font-family:var(--serif); font-size:var(--t-base); line-height:var(--lh-read); color:var(--ink); max-width:var(--medida); }
+  .item .more{ margin-top:var(--sp-2); } .item .more a{ font-size:var(--t-sm); font-weight:700; text-decoration:none; border-bottom:2px solid var(--gold-tint); }
+  .panel{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:var(--sp-3); margin:var(--sp-4) 0; }
+  .panel .flag{ font-size:var(--t-xs); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  ul.clean{ list-style:none; padding:0; margin:var(--sp-2) 0 0; }
+  ul.clean li{ position:relative; padding-left:var(--sp-3); margin:var(--sp-2) 0; font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  ul.clean li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--gold); }
+  ul.clean li b{ color:var(--ink); }
+  .stat{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--sp-2); margin:var(--sp-4) 0; }
+  .stat .s{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:var(--sp-3); }
+  .stat .big{ font-family:var(--serif); font-size:26px; font-weight:700; color:var(--gold-deep); line-height:1; }
+  .stat .lbl{ font-size:var(--t-sm); line-height:1.5; color:var(--ink-soft); margin-top:var(--sp-1); }
+  .sop{ margin-top:var(--sp-4); background:var(--card-dark); color:oklch(0.955 0.03 85); border-radius:14px; padding:var(--sp-3); }
+  .sop .l{ font-size:var(--t-xs); font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+  .sop p{ margin:var(--sp-2) 0 0; font-family:var(--serif); font-size:var(--t-base); line-height:1.62; max-width:var(--medida); }
+  .sop b{ color:oklch(0.90 0.09 82); } .sop a{ color:oklch(0.86 0.09 82); }
+  .idea{ margin:var(--sp-4) 0; }
+  .idea .t{ font-size:var(--t-xs); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  .idea blockquote{ margin:var(--sp-2) 0 0; font-family:var(--serif); font-style:italic; font-size:var(--t-lg); line-height:var(--lh-mid); padding-left:var(--sp-3); position:relative; max-width:var(--medida); }
+  .idea blockquote::before{ content:"\201C"; position:absolute; left:-2px; top:-6px; font-size:30px; color:var(--gold); }
+  .idea .b{ font-size:15px; line-height:1.62; color:var(--ink-soft); margin-top:var(--sp-2); max-width:var(--medida); }
+  nav.toc{ display:flex; gap:var(--sp-1); overflow-x:auto; padding:var(--sp-2) 0; margin:var(--sp-3) 0 0; border-bottom:1px solid var(--line); }
+  nav.toc a{ flex:0 0 auto; font-size:var(--t-xs); font-weight:600; letter-spacing:.05em; text-transform:uppercase; text-decoration:none; color:var(--ink-soft); padding:6px 12px; border-radius:100px; border:1px solid var(--line); white-space:nowrap; }
+  nav.toc a:hover{ color:var(--gold-deep); border-color:var(--gold); }
+  .foot{ margin-top:var(--sp-6); padding-top:var(--sp-3); border-top:2px solid var(--gold); text-align:center; font-size:var(--t-xs); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); line-height:1.9; }
+</style>
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🧠 Radar André Oliveira · Edição completa</div>
+    <h1>O WhatsApp barra o robô que faz de tudo. O robô que atende a loja continua bem-vindo</h1>
+    <p class="chamada">Hoje é a data marcada para o assistente de IA Instinct sair do WhatsApp em quase todo o mundo. O Brasil ficou de fora, depois que o Cade entrou no caso. Para quem monta robô de atendimento, a regra é boa notícia: função clara virou vantagem.</p>
+    <div class="dateline">Edição Nº 128 · segunda-feira, 14 de dezembro de 2026</div>
+    <div class="fio"></div>
+  </header>
+
+  <div class="sumario">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><div><a href="#movimento">O movimento da semana</a><div class="d">Hoje é o dia marcado para o assistente Instinct sair do WhatsApp em quase todo o mundo. O Brasil ficou de fora, por enquanto.</div></div></li>
+      <li><div><a href="#novidades">As novidades da semana</a><div class="d">Nove recortes: vídeo de um minuto, robô que opera programas de edição, time de vendas dentro do Claude e um golpe por e-mail.</div></div></li>
+      <li><div><a href="#territorio">Seu território: robôs, automação e encaixes</a><div class="d">O encaixe chegou à engenharia, o RH ganhou laboratório de robôs e alguém precisa cobrir as férias.</div></div></li>
+      <li><div><a href="#negocio">IA aplicada a negócio</a><div class="d">Quanto custa cada resposta no WhatsApp, e por que metade dos executivos não sabe se a IA dá retorno.</div></div></li>
+      <li><div><a href="#imagem">IA de imagem e vídeo</a><div class="d">O vídeo passou de segundos para um minuto. Agora o gargalo é o roteiro.</div></div></li>
+      <li><div><a href="#mundo">🌍 Para onde o mundo vai</a><div class="d">Uma estimativa diz que a IA já escreveu mais do que a humanidade. O que sobra de valor para quem está começando.</div></div></li>
+      <li><div><a href="#posicionamento">⭐ Onde você deve estar agora</a><div class="d">Um foco e três movimentos: plantão de fim de ano, revisão do robô de WhatsApp e placar de resultado.</div></div></li>
+      <li><div><a href="#fontes">De onde veio cada informação</a><div class="d">Todos os links e o que não deu para confirmar.</div></div></li>
+    </ol>
+  </div>
+
+  <section class="materia" id="movimento">
+    <div class="titulo"><span class="n">01</span><h2>O movimento da semana</h2><span class="fio"></span></div>
+    <p class="abertura">Hoje, 14 de dezembro, é a data marcada para o Instinct sair do WhatsApp na maior parte do mundo. Ele é um <b>assistente de IA que faz de tudo</b>: agenda, compra, reserva, limpa o e-mail.</p>
+    <p class="texto capitular">Quem <a href="https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/">anunciou a saída</a> foi o próprio fundador, Noah Shinn. Segundo ele, o Instinct continua no WhatsApp na Europa, no Brasil e na Turquia. Para os outros países, a empresa lançou aplicativo próprio na semana passada.</p>
+    <p class="texto">A regra por trás disso é da Meta, dona do WhatsApp. Ela proíbe que um assistente de uso geral use a porta de entrada das empresas. O texto é de outubro de 2025 e já tinha tirado outros assistentes do ar em janeiro.</p>
+    <p class="texto">Agora a parte que interessa a você. A mesma regra <b>não atinge a empresa que usa IA para atender os próprios clientes</b>. A Meta <a href="https://techcrunch.com/2025/10/18/whatssapp-changes-its-terms-to-bar-general-purpose-chatbots-from-its-platform/">confirmou isso ao TechCrunch</a> quando anunciou a mudança. O robô da clínica que marca consulta pode. O que conversa sobre qualquer assunto, não.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>Pense num shopping. O lojista pode ter o vendedor que quiser dentro da loja dele. O que o shopping proibiu foi alguém abrir, no corredor, um balcão que resolve tudo. E o shopping tem o seu próprio balcão: a Meta AI.</p></div>
+    <p class="texto">O Brasil é exceção porque o Cade, que cuida da concorrência, entrou no caso. Em março, o conselho <a href="https://www.cnnbrasil.com.br/economia/negocios/cade-mantem-medida-preventiva-que-obriga-meta-a-permitir-chatbots-de-ia-no-whatsapp/">manteve por unanimidade</a> a suspensão da regra por aqui, até a decisão final. Depois, <a href="https://www.gov.br/cade/en/matters/news/cade-upholds-fine-against-meta-and-whatsapp">manteve a multa diária</a> de 250 mil reais, por entender que a ordem não foi cumprida.</p>
+    <p class="texto">Só que "até a decisão final" não é "para sempre". Quem constrói hoje um robô que faz de tudo no WhatsApp está em terreno alugado, com contrato que pode mudar.</p>
+    <div class="numeros">
+      <div class="numero"><div class="big">3 regiões</div><div class="lbl">onde o Instinct <b>continua no WhatsApp</b>, segundo o fundador: Europa, Brasil e Turquia</div></div>
+      <div class="numero"><div class="big">3,5 centavos</div><div class="lbl">por resposta enviada pela <b>ligação oficial do WhatsApp</b> no Brasil, depois de mil grátis por mês (Forbes, outubro)</div></div>
+      <div class="numero"><div class="big">52%</div><div class="lbl">dos executivos <b>não conseguem medir</b> o retorno do que já gastaram em IA (Amcham Brasil, 662 entrevistados)</div></div>
+      <div class="numero"><div class="big">81%</div><div class="lbl">dizem que <b>sete dias sem o fornecedor de IA</b> causariam parada grave ou crítica (IBM e Oxford Economics)</div></div>
+    </div>
+    <div class="olho"><p>"O robô que faz de tudo depende da boa vontade do WhatsApp. O robô que faz uma coisa bem feita tem lugar na regra."</p><span class="quem">A frase para levar à reunião</span></div>
+    <p class="texto">Na segunda passada, a história era a das tomadas: as ferramentas de vendas ganhando ligação direta com o ChatGPT. Depois vieram as perguntas de quem manda no robô, quem o conserta e quem responde por ele.</p>
+    <div class="nota"><span class="r">O arco da semana que passou</span><ul class="lista"><li><b>122 (segunda):</b> as ferramentas ganharam tomada para a IA. Falta o eletricista.</li><li><b>123 (terça):</b> o robô ganhou cartão e vai poder pagar a compra.</li><li><b>124 (terça à tarde):</b> quem vigia esse robô?</li><li><b>125 (quarta):</b> a empresa grande procura um especialista. A pequena precisa dele por assinatura.</li><li><b>126 (quinta):</b> o robô saiu do ar. Cadê o plano B?</li><li><b>127 (sexta):</b> o robô errou. Quem tinha dito até onde ele podia ir?</li><li><b>128 (hoje):</b> o dono do prédio também tem regras. O robô precisa de função clara.</li></ul></div>
+    <div class="hoje"><span class="r">O que isso significa para você</span><p>Você monta robô de atendimento, de venda e de acompanhamento de cliente. É o tipo que a regra aceita. <b>Transforme isso em argumento de venda:</b> "o meu robô tem uma função só, a de atender o seu cliente, e é isso que o WhatsApp aceita".</p><p>Se algum cliente pediu um robô que "responde qualquer coisa", a conversa desta semana é para reduzir, não para ampliar.</p></div>
+  </section>
+
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades da semana</h2><span class="fio"></span></div>
+    <p class="abertura">Nove recortes. Os três primeiros mexem com o seu trabalho já nesta semana. Os outros mostram para onde a criação, a venda e o e-mail estão indo.</p>
+    <div class="recortes">
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>Instinct lança aplicativo próprio antes de perder o WhatsApp</h3>
+          <div class="credito"><span class="frescor antes">🟡 sexta, 11 de dezembro · 4h41</span><span>TechCrunch</span></div>
+          <p class="texto">O assistente já tem aplicativo para Android. No iPhone, a liberação é aos poucos. Ele também atende por Signal e Telegram.</p>
+          <p class="texto">A lição serve para qualquer negócio: quem depende de um canal só descobre isso no dia do despejo. A lista de contatos do seu cliente precisa existir fora do WhatsApp.</p>
+          <div class="link"><a href="https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/">clique aqui para ler</a></div>
+        </div>
+      </article>
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>Um time de vendas com nove especialistas dentro do Claude Code</h3>
+          <div class="credito"><span class="frescor antes">🟡 quinta, 3 de dezembro · 6h41</span><span>Product Hunt</span></div>
+          <p class="texto">A Reply.io lançou o Jason AI. Ele transforma o programa de IA que você já usa em um time que cuida da venda. São nove papéis, segundo a empresa.</p>
+          <p class="texto">Dois detalhes importam. O pacote é gratuito e aberto. E cada envio pede aprovação de uma pessoa, passando sempre pela plataforma da Reply, que tem planos pagos.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>O Product Hunt é a vitrine onde produtos novos são lançados. O Claude Code é um programa em que a IA executa tarefas no seu computador. "Aberto" quer dizer que qualquer um pode baixar e rodar por conta. É o seu modelo de time de robôs, distribuído de graça para trazer cliente à ferramenta.</p></div>
+          <div class="link"><a href="https://www.producthunt.com/products/reply-io">clique aqui para ler</a></div>
+        </div>
+      </article>
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>Trocou de provedor de e-mail? Um golpista pode estar usando a chave antiga</h3>
+          <div class="credito"><span class="frescor hoje">🟢 ontem · 21h33</span><span>Darrel Herbst, via Hacker News</span></div>
+          <p class="texto">Um programador mudou o site de empresa de hospedagem e esqueceu de apagar a autorização antiga. Um golpista abriu conta no provedor velho e mandou e-mail em nome dele.</p>
+          <p class="texto">A mensagem passou na checagem de remetente. Para quem faz acompanhamento de cliente por e-mail, é uma revisão rápida que protege a marca.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>O Hacker News é o mural onde programadores do mundo todo postam o que saiu. A autorização se chama SPF: uma lista na portaria dizendo quem pode mandar carta em nome da empresa. Mudou de provedor, tire o antigo da lista.</p></div>
+          <div class="link"><a href="https://darrelherbst.com/post/be-sure-to-clean-up-your-spf-records-when-moving-hosts/">clique aqui para ler</a></div>
+        </div>
+      </article>
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>PixVerse V7 promete vídeo de um minuto, já com som</h3>
+          <div class="credito"><span class="frescor hoje">🟢 ontem · 10h59</span><span>Product Hunt</span></div>
+          <p class="texto">A equipe apresenta até 60 segundos de vídeo em alta definição, com áudio, gerados de uma vez. Diz também que devolve os créditos quando a geração falha.</p>
+          <p class="texto">Um minuto é tempo de anúncio completo: problema, oferta e chamada. São números da própria empresa, sem teste independente.</p>
+          <div class="link"><a href="https://www.producthunt.com/products/pixverse">clique aqui para ler</a></div>
+        </div>
+      </article>
+      <article class="recorte">
+        <div class="ordem">05</div>
+        <div>
+          <h3>Voyager: o robô que mexe no programa de edição por você</h3>
+          <div class="credito"><span class="frescor antes">🟡 sexta, 11 de dezembro · 14h21</span><span>Product Hunt</span></div>
+          <p class="texto">Em vez de gerar um vídeo fechado, o Voyager controla os programas que o profissional já usa, como Premiere, After Effects e DaVinci Resolve.</p>
+          <p class="texto">Ele funciona com a sua assinatura do Claude ou do ChatGPT. Segundo quem o apresentou na vitrine, não há custo extra pelo robô.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>É a diferença entre comprar um bolo pronto e ter um confeiteiro na sua cozinha. No segundo caso, você ainda pode mudar a cobertura.</p></div>
+          <div class="link"><a href="https://www.producthunt.com/products/voyager-8">clique aqui para ler</a></div>
+        </div>
+      </article>
+      <article class="recorte">
+        <div class="ordem">06</div>
+        <div>
+          <h3>Lumier monta o vídeo inteiro a partir de uma conversa</h3>
+          <div class="credito"><span class="frescor antes">🟡 quinta, 10 de dezembro · 22h44</span><span>Product Hunt</span></div>
+          <p class="texto">Você conta a ideia. Ele planeja as cenas, gera imagem, música, narração e efeitos, e edita. Os ajustes são feitos por texto ou por voz.</p>
+          <p class="texto">O público declarado inclui marcas e agências. Há opções gratuitas; o preço dos planos não aparece na página.</p>
+          <div class="link"><a href="https://www.producthunt.com/products/lumier">clique aqui para ler</a></div>
+        </div>
+      </article>
+      <article class="recorte">
+        <div class="ordem">07</div>
+        <div>
+          <h3>Um aplicativo só para tirar a venda fria da sua caixa de e-mail</h3>
+          <div class="credito"><span class="frescor antes">🟡 quinta, 10 de dezembro · 18h27</span><span>Product Hunt</span></div>
+          <p class="texto">O Alrighty remove propostas não pedidas, boletins e golpes. Os filtros são escritos em linguagem comum e funcionam com Gmail, Outlook e iCloud.</p>
+          <p class="texto">Repare no outro lado do balcão: a mensagem genérica agora tem porteiro. O acompanhamento que cita o que o cliente pediu tem mais chance de entrar.</p>
+          <div class="link"><a href="https://www.producthunt.com/products/alrighty">clique aqui para ler</a></div>
+        </div>
+      </article>
+      <article class="recorte">
+        <div class="ordem">08</div>
+        <div>
+          <h3>Oey! transforma reunião presencial em ata com tarefas</h3>
+          <div class="credito"><span class="frescor hoje">🟢 ontem · 0h45</span><span>Product Hunt</span></div>
+          <p class="texto">O aplicativo de iPhone grava a conversa, separa quem falou o quê e entrega resumo com próximos passos. O criador fala em mais de 30 idiomas.</p>
+          <p class="texto">Para você, é entrada para o segundo cérebro: a reunião com o cliente vira nota pesquisável, sem digitação. Avise sempre que está gravando.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>Segundo cérebro é o arquivo digital onde você guarda tudo o que aprende e decide, organizado para a IA conseguir consultar depois.</p></div>
+          <div class="link"><a href="https://www.producthunt.com/products/voicetaking">clique aqui para ler</a></div>
+        </div>
+      </article>
+      <article class="recorte">
+        <div class="ordem">09</div>
+        <div>
+          <h3>Sunzu testa o seu anúncio com clientes simulados</h3>
+          <div class="credito"><span class="frescor antes">🟡 terça, 1º de dezembro · 20h56</span><span>Product Hunt</span></div>
+          <p class="texto">A ferramenta cria usuários de mentira, feitos com IA, para testar página, conceito e anúncio antes de ir ao público. O plano individual custa 20 dólares por mês.</p>
+          <p class="texto">O próprio criador avisa que ela não prevê o sucesso de campanha. Use como ensaio geral, não como bilheteria.</p>
+          <div class="link"><a href="https://www.producthunt.com/products/sunzu">clique aqui para ler</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="materia" id="territorio">
+    <div class="titulo"><span class="n">03</span><h2>Seu território: robôs, automação e encaixes</h2><span class="fio"></span></div>
+    <p class="abertura">Na semana passada, as tomadas chegaram ao sistema de vendas e ao crédito. Agora o radar foi ler de perto o caso da engenharia.</p>
+    <p class="texto">A AltoQi, de Santa Catarina, ligou seus programas de projeto à IA. A empresa <a href="https://brasilinovador.com.br/altoqi-reduz-em-ate-90-analise-tecnica-em-engenharia-com-nova-integracao-de-ia-baseada-em-mcp/">estima cortar de 80% a 90%</a> do tempo que engenheiros experientes gastam na primeira conferência. O número é dela, sem medição de fora.</p>
+    <p class="texto">O detalhe mais interessante está na forma de entregar. Estão previstas mais de 90 "habilidades" prontas para a engenharia brasileira. A empresa não oferece só a ligação. Ela oferece o jeito certo de fazer, já escrito.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>O nome técnico da ligação é MCP: um padrão de encaixe, como a tomada de três pinos, que faz a IA conversar com as suas ferramentas. Já a "habilidade", ou skill, é a receita escrita que ensina a IA a fazer uma tarefa do jeito da casa. A tomada dá energia. A receita dá o prato.</p></div>
+    <p class="texto">Nos recursos humanos, a <a href="https://startups.com.br/negocios/factorial-faz-duas-aquisicoes-e-lanca-laboratorio-de-agentes-de-ia/">Factorial comprou a Agyn e a Kenjo</a> e criou um laboratório de robôs. A Kenjo tem cerca de 1,1 mil clientes. A tecnologia da Agyn vai cuidar da segurança dos robôs. Na sexta, o radar só tinha a manchete; agora os nomes estão confirmados.</p>
+    <p class="texto">Para quem cria página de venda, o <a href="https://imasters.com.br/design-ux/figma-dev-mode-mcp-server-conecta-ia-do-editor-direto-ao-arquivo-de-design">iMasters detalhou a ligação do Figma</a>, programa de desenho de telas, com a IA. Segundo o artigo, o plano de entrada dá até 20 consultas por mês. Dá para testar, não para trabalhar o mês inteiro.</p>
+    <p class="texto">E a notícia com prazo: ontem, o <a href="https://www.contabeis.com.br/noticias/81725/agentes-de-ia-assumem-rotinas-operacionais-durante-o-recesso/">Portal Contábeis publicou</a> que robôs estão assumindo tarefas no recesso de fim de ano. Triagem de chamados, conferência de notas e estoque ficam com eles. Estorno de valor alto deve passar por uma pessoa.</p>
+    <p class="texto">Quem fala na matéria é o presidente da QYON, uma empresa de IA. É parte interessada, mas a dor é fácil de reconhecer. É a loja que fecha no Natal e volta com a caixa de mensagens lotada.</p>
+    <div class="hoje"><span class="r">O que isso significa para você</span><p>Você já tem as peças: robôs, times de robôs e receitas escritas. O exemplo da AltoQi mostra um formato de oferta: <b>um pacote de receitas para um ramo específico</b>, não uma automação avulsa. As fichas que o radar montou na semana passada são as primeiras páginas desse pacote.</p></div>
+  </section>
+
+  <section class="materia" id="negocio">
+    <div class="titulo"><span class="n">04</span><h2>IA aplicada a negócio</h2><span class="fio"></span></div>
+    <p class="abertura">Duas contas que o dono precisa ver: quanto custa cada resposta no WhatsApp e quanto a IA trouxe de volta.</p>
+    <p class="texto"><b>A conta do WhatsApp.</b> Desde 1º de outubro, a Meta cobra das empresas cada resposta enviada pela ligação oficial. São <a href="https://forbes.com.br/forbes-tech/2026/10/entenda-o-que-muda-para-as-empresas-com-a-cobranca-no-whatsapp-business/">3,5 centavos por mensagem</a>, depois de mil gratuitas por número a cada mês.</p>
+    <p class="texto">Um exemplo: um robô que envia 5 mil respostas no mês paga por 4 mil. Dá 140 reais. Se ele quebra cada resposta em três balõezinhos, são 15 mil mensagens, e a conta vai para 490 reais. Mesmo atendimento, mais que o triplo do preço.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>Existem dois WhatsApps de empresa. O aplicativo gratuito, que o dono usa no celular, não paga por isso. A ligação oficial, chamada de API, é a tomada por onde um sistema conversa com o outro. É ela que tem tarifa. Parece a conta de telefone antiga: falar picado custa mais.</p></div>
+    <p class="texto">Há uma economia escondida aí. Quando o cliente chega clicando num anúncio que abre o WhatsApp, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">essas respostas não são cobradas</a> por um período. Quem cuida do anúncio e do robô ao mesmo tempo consegue usar isso a favor do cliente.</p>
+    <p class="texto"><b>A conta do retorno.</b> A Amcham ouviu 662 executivos. Automação virou prioridade para 65% das empresas, à frente da própria IA, com 63%. Só que <a href="https://eshoje.com.br/tecnologia/2026/12/automacao-supera-ia-empresa/">52% não conseguem medir</a> o retorno do que já investiram em IA.</p>
+    <p class="texto">É como pagar academia o ano todo sem nunca subir na balança. Quem levar a balança junto com o serviço sai na frente.</p>
+    <p class="texto"><b>Onde o cliente decide.</b> O radar leu por inteiro o estudo da Web Estratégica, que já tinha citado pela manchete. Nele, <a href="https://www.meioemensagem.com.br/marketing/consumidor-confia-mais-em-ia-do-que-em-anuncios-diz-estudo">33% preferem a recomendação da IA</a> e 3% preferem o anúncio pago. Ainda assim, o Google é usado por 77%. O anúncio traz a visita. O conselho está mudando de lugar.</p>
+    <div class="olho"><p>"Metade das empresas gastou com IA e não sabe se valeu. Eu entrego o robô com o placar do lado."</p><span class="quem">A segunda frase para a reunião</span></div>
+    <div class="hoje"><span class="r">O que isso significa para você</span><p>Atendimento, tráfego e acompanhamento de cliente costumam ser três fornecedores. Nas suas mãos, viram uma conta só: <b>quanto entrou de conversa, quanto custou responder e quanto virou venda</b>. Essa planilha de três linhas vale mais que a demonstração do robô.</p></div>
+  </section>
+
+  <section class="materia" id="imagem">
+    <div class="titulo"><span class="n">05</span><h2>IA de imagem e vídeo</h2><span class="fio"></span></div>
+    <p class="abertura">Nesta semana, três lançamentos apontaram para o mesmo lugar: sair do clipe de poucos segundos e chegar à peça inteira.</p>
+    <p class="texto">O <a href="https://www.producthunt.com/products/pixverse">PixVerse V7</a> promete um minuto com som, de uma vez. O <a href="https://www.producthunt.com/products/lumier">Lumier</a> planeja, gera e edita a partir de uma conversa. O <a href="https://www.producthunt.com/products/voyager-8">Voyager</a> opera os programas de edição que o profissional já tem.</p>
+    <p class="texto">São três caminhos diferentes. O primeiro entrega a filmagem. O segundo entrega o filme. O terceiro entrega um assistente de edição.</p>
+    <div class="nota"><span class="r">Qual testar em cada caso</span><ul class="lista"><li><b>Muitas ideias de anúncio para comparar:</b> o gerador direto, como o PixVerse.</li><li><b>Cliente sem equipe de vídeo:</b> o estúdio por conversa, como o Lumier, que promete a peça completa.</li><li><b>Cliente com marca rígida:</b> o robô dentro do editor, como o Voyager. O ajuste fino continua no programa de sempre.</li></ul></div>
+    <p class="texto">O efeito prático: com um minuto disponível, o problema deixa de ser a imagem e volta a ser a história. Uma câmera melhor nunca salvou um roteiro ruim.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>Gancho são os primeiros segundos do vídeo, os que fazem a pessoa parar de rolar a tela. É a vitrine da loja: se ela não segura o passo, ninguém vê o que tem dentro.</p></div>
+    <div class="hoje"><span class="r">O que isso significa para você</span><p>Você entende de oferta e de tráfego pago. Teste nesta ordem: <b>escreva cinco ganchos, gere cinco vídeos curtos, coloque pouca verba em cada um</b>. Só o vencedor ganha a versão de um minuto. A ferramenta é trocável; o método fica com você.</p></div>
+  </section>
+
+  <section class="materia" id="mundo">
+    <div class="titulo"><span class="n">06</span><h2>🌍 Para onde o mundo vai</h2><span class="fio"></span></div>
+    <p class="abertura">A IA deve fechar 2026 tendo escrito <b>1,7 vez</b> tudo o que a humanidade já escreveu em formato digital. A estimativa circulou ontem entre programadores.</p>
+    <p class="texto">O cálculo é da <a href="https://www.sid.ai/research/llm-output-vs-human-text">SID, uma empresa de busca</a>. Pelas contas dela, a IA produz o equivalente à internet pública inteira a cada 15 dias. É uma estimativa cheia de suposições, e a empresa vende produto nessa área. Leia como direção, não como medida.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>Parte desse texto ninguém lê: são robôs conversando com robôs. Mas pense numa feira que, de um mês para o outro, ganhou o dobro de barracas gritando oferta. Gritar mais alto não resolve. Vende quem o freguês já conhece pelo nome.</p></div>
+    <p class="texto">Isso conversa com outro dado da semana. Segundo a <a href="https://brasilinovador.com.br/econverse-preve-consolidacao-de-agentes-de-ia-no-e-commerce-ate-2027-para-pmes/">reportagem do Brasil Inovador</a>, 72% dos brasileiros aceitariam que a IA comprasse por eles. Em 2025, eram 39%. O estudo é da Global Payments.</p>
+    <p class="texto">A mesma reportagem mostra o atraso dos pequenos. Entre médias e grandes empresas, 35% usam IA de forma contínua. Entre as micro e pequenas, só 15%. O consumidor correu, e a loja do bairro ficou para trás.</p>
+    <p class="texto">Três espaços em aberto aparecem quando você junta as pontas.</p>
+    <div class="nota"><span class="r">Onde há lugar vago</span><ul class="lista"><li><b>A pequena empresa atrasada.</b> Ela precisa de alguém que instale, explique e cuide, por um preço que caiba.</li><li><b>O dado que só o cliente tem.</b> Com texto sobrando no mundo, vale o que não está na internet: histórico de conversas, objeções reais, preços praticados.</li><li><b>O canal próprio.</b> O caso do Instinct mostrou o risco de morar em terreno alugado. Lista de e-mail, cadastro e site voltam a ter valor.</li></ul></div>
+    <p class="texto">Para a primeira startup, a ordem importa. O E-Commerce Brasil já dizia em novembro que <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxNY0d2c1FUX3hfV1B3NGdaZjVQeUZFZVItTU5WUWpsTi01RzYxNndOQVROZk1zRzc5UlMybm02MWNoMWxIaWt5amd4QVBGdkRaOUlJRDBXMzJIempqT1pmRkM5ODM4UEZQa1pMLUZSR2tuVkpaVjJCeUY4anNHWDZnSG1aRlNaNW5iQjg2UHVtUlhTWkNyNVlQSmoyWUpjNzVwV05VemdMcWtFTjNRdXRhOFN0RWxjWU9NNzJ5OGtjbVA?oc=5">criar produto ficou fácil e achar cliente ficou difícil</a>. Comece por dez clientes do mesmo ramo com a mesma dor. O produto é o que você repetir dez vezes sem mudar.</p>
+    <p class="texto">Saber montar também deixou de ser segredo. O vídeo <a href="https://www.youtube.com/watch?v=YD8uRumP8cM">de Dan Martell sobre a empresa de uma pessoa só</a>, tocada com robôs, passou de 330 mil visualizações.</p>
+    <div class="hoje"><span class="r">O que isso significa para você</span><p>Não dispute quem produz mais. Dispute quem conhece melhor um ramo. <b>Escolha um nicho em que você já tem cliente e histórico</b>. Esse histórico ninguém copia baixando uma ferramenta.</p></div>
+  </section>
+
+  <section class="materia" id="posicionamento">
+    <div class="titulo"><span class="n">07</span><h2>⭐ Onde você deve estar agora</h2><span class="fio"></span></div>
+    <p class="abertura">Um foco, para não espalhar: <b>o atendimento que vende no WhatsApp da pequena empresa</b>. Dentro da regra, com a conta na mão e com alguém cuidando.</p>
+    <p class="texto">Por que esse, e não outro? Porque é onde quatro forças suas se encontram: atendimento, vendas, acompanhamento de cliente e robôs. E porque o dono tem três motivos para conversar agora: o recesso, a regra e a tarifa.</p>
+    <p class="texto">Na segunda passada, a recomendação era instalar e vigiar tomadas. Ela continua de pé, mas é larga demais para caber numa proposta. Esta é a versão estreita: um canal, um público, uma promessa.</p>
+    <p class="texto" style="margin-top:var(--sp-5)"><b>Movimento 1 — O plantão de fim de ano.</b> É o mais urgente, porque a janela fecha na semana que vem. Você oferece um robô simples para cobrir o recesso. Ele informa horário, anota o pedido, avisa quando a loja volta e chama alguém na emergência.</p>
+    <p class="texto">Escopo pequeno, preço fechado, data para começar e para acabar. Em janeiro, você volta com um relatório: quantas pessoas chamaram, o que pediram, quantas esperam resposta. Esse relatório abre a conversa da mensalidade.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>É o vigia contratado para o feriado. O dono testa o serviço por dez dias, sem compromisso longo. Se o vigia foi bom, a conversa de janeiro já começa pela metade.</p></div>
+    <div class="hoje"><span class="r">O primeiro passo, esta semana</span><p>Hoje, escolha cinco clientes ou ex-clientes que fecham entre o Natal e o Ano-Novo. Mande: <b>"Quem responde o seu WhatsApp do dia 24 ao dia 2?"</b></p><p>Para quem responder "ninguém", monte até sexta uma versão com quatro funções: horário, pedido, data de volta e emergência. Use o semáforo da edição 127 para definir o que o robô não pode fazer. Teste com o próprio dono antes do dia 23.</p></div>
+    <p class="texto" style="margin-top:var(--sp-5)"><b>Movimento 2 — A revisão do robô de WhatsApp.</b> Muita empresa que já tem robô não sabe se ele está na regra, quanto custa e o que acontece se cair. Você confere e entrega uma folha. É serviço de entrada, rápido de fazer e fácil de repetir.</p>
+    <div class="nota"><span class="r">O que a revisão confere</span><ul class="lista"><li><b>Função:</b> o robô faz uma tarefa clara da empresa ou conversa sobre qualquer assunto?</li><li><b>Conta:</b> quantas mensagens ele envia por atendimento? Dá para responder em uma o que hoje sai em três?</li><li><b>Pagamento:</b> há forma de pagamento cadastrada? Sem ela, segundo a Meta, as respostas param depois das mil gratuitas.</li><li><b>Plano B:</b> se a IA sair do ar, quem assume e por onde?</li><li><b>Contatos:</b> a lista de clientes existe fora do WhatsApp?</li></ul></div>
+    <p class="texto">É a revisão do carro antes da viagem. Ninguém compra "mecânica". Compra a tranquilidade de não parar na estrada.</p>
+    <div class="hoje"><span class="r">O primeiro passo, esta semana</span><p>Faça a revisão primeiro em um robô seu. Conte as mensagens enviadas em sete dias e projete o mês. Multiplique por 3,5 centavos o que passar de mil. Depois junte as respostas picadas e calcule a economia.</p><p><b>O antes e depois desse número é a sua peça de venda.</b> Publique como caso, sem citar o cliente.</p></div>
+    <p class="texto" style="margin-top:var(--sp-5)"><b>Movimento 3 — O placar junto com o robô.</b> Metade dos executivos não consegue medir o retorno. Então nenhum robô seu sai sem placar. Três linhas por mês: conversas recebidas, custo para responder e vendas ou agendamentos que vieram dali.</p>
+    <p class="texto">Aqui entra a sua vantagem de growth e de tráfego. Quem só monta robô raramente sabe de onde veio a conversa. Você pode mostrar qual anúncio trouxe cada uma, do primeiro clique até a venda.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>Growth é o trabalho de fazer o negócio crescer testando, medindo e repetindo o que funciona. O placar é o taxímetro do serviço: o cliente vê o número andando e entende pelo que está pagando.</p></div>
+    <div class="hoje"><span class="r">O primeiro passo, esta semana</span><p>Pegue um cliente atual e levante os números de novembro: conversas, tempo da primeira resposta e vendas fechadas pelo WhatsApp. Se ele não tiver, anote "não mede".</p><p><b>Esse é o ponto de partida.</b> Sem o número de antes, você não consegue provar o de depois.</p></div>
+    <div class="olho"><p>"Eu cuido do WhatsApp que vende: o robô tem função, a conta fecha e o resultado aparece todo mês."</p><span class="quem">A frase da sua apresentação</span></div>
+    <p class="texto"><b>A ordem certa:</b> o plantão abre a porta agora, a revisão é o segundo serviço, em janeiro, e o placar segura a mensalidade. Se só der tempo de um nesta semana, faça o plantão.</p>
+  </section>
+
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">08</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="texto">Todos os links, com horário de Brasília. Salvo indicação, o radar consultou a página, e não só a manchete.</p>
+    <ol class="src">
+      <li>🟡 sexta, 11 de dezembro, 4h41 — <b>"AI agent Instinct rolls out its own app ahead of WhatsApp removal"</b>, TechCrunch. Em português: "Robô de IA Instinct lança aplicativo próprio antes de sair do WhatsApp" · <a href="https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/">clique aqui</a></li>
+      <li>🟡 10 de dezembro — <b>"Instinct could lose WhatsApp on December 14, but you can still text it elsewhere"</b>, Digital Trends. Em português: "Instinct pode perder o WhatsApp em 14 de dezembro" · <a href="https://digitaltrends.com/social-media/instinct-could-lose-whatsapp-on-december-14-but-you-can-still-text-it-elsewhere">clique aqui</a></li>
+      <li>🟡 11 de dezembro — <b>"Instinct moves to Signal, Telegram and RCS as Meta restricts WhatsApp access"</b>, Analytics India Magazine. Em português: "Instinct migra para Signal, Telegram e RCS" · <a href="https://analyticsindiamag.com/ai-news/instinct-moves-to-signal-telegram-and-rcs-as-meta-restricts-whatsapp-access">clique aqui</a></li>
+      <li>🟡 18 de outubro de 2025 — <b>"WhatsApp changes its terms to bar general-purpose chatbots from its platform"</b>, TechCrunch. Em português: "WhatsApp muda os termos e barra assistentes de uso geral" · <a href="https://techcrunch.com/2025/10/18/whatssapp-changes-its-terms-to-bar-general-purpose-chatbots-from-its-platform/">clique aqui</a></li>
+      <li>🟡 versão de 23 de setembro — <b>"Termos da Meta para a Plataforma do WhatsApp Business"</b>, Meta, seção 4.7, sobre provedores de IA · <a href="https://www.facebook.com/legal/Meta-Terms-for-WhatsApp-Business-Platform">clique aqui</a></li>
+      <li>🟡 4 de março — <b>"Cade nega recurso da Meta e mantém chatbots de IA no WhatsApp"</b>, CNN Brasil · <a href="https://www.cnnbrasil.com.br/economia/negocios/cade-mantem-medida-preventiva-que-obriga-meta-a-permitir-chatbots-de-ia-no-whatsapp/">clique aqui</a></li>
+      <li>🟡 publicado em 29 de abril — <b>"CADE upholds fine against Meta and WhatsApp"</b>, Cade. Em português: "Cade mantém multa contra Meta e WhatsApp" · <a href="https://www.gov.br/cade/en/matters/news/cade-upholds-fine-against-meta-and-whatsapp">clique aqui</a></li>
+      <li>🟡 2 de outubro — <b>"Entenda o que muda para as empresas com a cobrança no WhatsApp Business"</b>, Forbes Brasil · <a href="https://forbes.com.br/forbes-tech/2026/10/entenda-o-que-muda-para-as-empresas-com-a-cobranca-no-whatsapp-business/">clique aqui</a></li>
+      <li>🟡 preços em vigor desde 1º de outubro — <b>"Página de preços da plataforma do WhatsApp para empresas"</b>, Meta, lida em parte · <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">clique aqui</a></li>
+      <li>🟢 ontem, 12h — <b>"Agentes de IA assumem rotinas operacionais durante o recesso"</b>, Portal Contábeis · <a href="https://www.contabeis.com.br/noticias/81725/agentes-de-ia-assumem-rotinas-operacionais-durante-o-recesso/">clique aqui</a></li>
+      <li>🟡 sábado, 12 de dezembro, 20h10 — <b>"Econverse prevê consolidação de agentes de IA no e-commerce até 2027 para PMEs"</b>, Brasil Inovador · <a href="https://brasilinovador.com.br/econverse-preve-consolidacao-de-agentes-de-ia-no-e-commerce-ate-2027-para-pmes/">clique aqui</a></li>
+      <li>🟡 quinta, 10 de dezembro, 9h — <b>"AltoQi reduz em até 90% análise técnica em engenharia"</b>, Brasil Inovador · <a href="https://brasilinovador.com.br/altoqi-reduz-em-ate-90-analise-tecnica-em-engenharia-com-nova-integracao-de-ia-baseada-em-mcp/">clique aqui</a></li>
+      <li>🟡 quinta, 10 de dezembro, 17h30 — <b>"Factorial faz duas aquisições e lança laboratório de agentes de IA"</b>, Startups · <a href="https://startups.com.br/negocios/factorial-faz-duas-aquisicoes-e-lanca-laboratorio-de-agentes-de-ia/">clique aqui</a></li>
+      <li>🟡 sábado, 12 de dezembro — <b>"Figma Dev Mode MCP Server: como funciona na prática"</b>, iMasters · <a href="https://imasters.com.br/design-ux/figma-dev-mode-mcp-server-conecta-ia-do-editor-direto-ao-arquivo-de-design">clique aqui</a></li>
+      <li>🟡 3 de dezembro — <b>"Automação supera IA entre as prioridades das empresas para 2027"</b>, ES Hoje, com dados da Amcham Brasil e da Humanizadas · <a href="https://eshoje.com.br/tecnologia/2026/12/automacao-supera-ia-empresa/">clique aqui</a></li>
+      <li>🟡 4 de dezembro, 6h06 — <b>"Consumidor confia mais em IA do que em anúncios, diz estudo"</b>, Meio e Mensagem, com dados da Web Estratégica · <a href="https://www.meioemensagem.com.br/marketing/consumidor-confia-mais-em-ia-do-que-em-anuncios-diz-estudo">clique aqui</a></li>
+      <li>🟡 9 de dezembro — <b>"A empresa substituiu seus funcionários por agentes. Agora a IA saiu do ar"</b>, iMasters, artigo de Cezar Taurion, que cita a pesquisa da IBM e da Oxford Economics · <a href="https://imasters.com.br/inteligencia-artificial/a-empresa-substituiu-seus-funcionarios-por-agentes-agora-a-ia-saiu-do-ar">clique aqui</a></li>
+      <li>🟢 ontem, 16h06 (no Hacker News) — <b>"AI is writing the equivalent of the public internet every 15 days"</b>, SID, estudo de 14 de novembro. Em português: "A IA escreve o equivalente à internet pública a cada 15 dias" · <a href="https://www.sid.ai/research/llm-output-vs-human-text">clique aqui</a></li>
+      <li>🟢 ontem, 21h33 (no Hacker News) — <b>"Be sure to clean up your SPF records when moving hosts"</b>, Darrel Herbst. Em português: "Limpe a lista de remetentes autorizados ao trocar de provedor" · <a href="https://darrelherbst.com/post/be-sure-to-clean-up-your-spf-records-when-moving-hosts/">clique aqui</a></li>
+      <li>🟡 19 de novembro — <b>"A IA facilitou criar produtos digitais, mas encontrar clientes ficou mais difícil"</b>, E-Commerce Brasil (só o título) · <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxNY0d2c1FUX3hfV1B3NGdaZjVQeUZFZVItTU5WUWpsTi01RzYxNndOQVROZk1zRzc5UlMybm02MWNoMWxIaWt5amd4QVBGdkRaOUlJRDBXMzJIempqT1pmRkM5ODM4UEZQa1pMLUZSR2tuVkpaVjJCeUY4anNHWDZnSG1aRlNaNW5iQjg2UHVtUlhTWkNyNVlQSmoyWUpjNzVwV05VemdMcWtFTjNRdXRhOFN0RWxjWU9NNzJ5OGtjbVA?oc=5">clique aqui</a></li>
+      <li>🟢 ontem, 10h59 — <b>"PixVerse V7"</b>, Product Hunt · <a href="https://www.producthunt.com/products/pixverse">clique aqui</a></li>
+      <li>🟢 ontem, 0h45 — <b>"Oey! by VoiceTaking"</b>, Product Hunt · <a href="https://www.producthunt.com/products/voicetaking">clique aqui</a></li>
+      <li>🟡 sexta, 11 de dezembro, 14h21 — <b>"Voyager"</b>, Product Hunt · <a href="https://www.producthunt.com/products/voyager-8">clique aqui</a></li>
+      <li>🟡 sexta, 11 de dezembro, 10h47 — <b>"Instinct app"</b>, Product Hunt · <a href="https://www.producthunt.com/products/instinct-3">clique aqui</a></li>
+      <li>🟡 quinta, 10 de dezembro, 22h44 — <b>"Lumier"</b>, Product Hunt · <a href="https://www.producthunt.com/products/lumier">clique aqui</a></li>
+      <li>🟡 quinta, 10 de dezembro, 18h27 — <b>"Alrighty"</b>, Product Hunt · <a href="https://www.producthunt.com/products/alrighty">clique aqui</a></li>
+      <li>🟡 quinta, 3 de dezembro, 6h41 — <b>"Jason AI GTM Harness"</b>, Product Hunt · <a href="https://www.producthunt.com/products/reply-io">clique aqui</a></li>
+      <li>🟡 terça, 1º de dezembro, 20h56 — <b>"Sunzu"</b>, Product Hunt · <a href="https://www.producthunt.com/products/sunzu">clique aqui</a></li>
+      <li>YouTube, 330 mil visualizações acumuladas — <b>"How to Build a 1-Person Business with AI Agents"</b>, Dan Martell (só título e contagem). Em português: "Como montar uma empresa de uma pessoa só com robôs de IA" · <a href="https://www.youtube.com/watch?v=YD8uRumP8cM">clique aqui</a></li>
+    </ol>
+    <div class="traduz"><span class="r">O que não deu para confirmar — leia antes de usar</span><p><b>Saída do Instinct:</b> as matérias são de 10 e 11 de dezembro e anunciam o que aconteceria hoje. O radar não confirmou que o corte já foi feito. A lista de países vem do fundador. <b>Situação no Brasil:</b> a decisão mais recente do Cade que o radar encontrou é do primeiro semestre. Pode haver novidade no processo. <b>"Robô de atendimento pode":</b> é o que a Meta disse ao TechCrunch em 2025. O contrato separa a IA como função principal da IA como função acessória, e quem decide é a própria Meta. Isto não é parecer jurídico; em caso duvidoso, consulte um advogado.</p></div>
+    <p class="texto"><b>Preço do WhatsApp:</b> os 3,5 centavos vêm da Forbes de outubro. A tabela oficial em reais não foi aberta. Há uma manchete do Bem Paraná dizendo que a Meta recuou na cobrança, mas a página não abriu. Confira a tabela antes de montar proposta. Os exemplos de 140 e 490 reais são conta do radar.</p>
+    <p class="texto"><b>Números de empresa:</b> AltoQi, PixVerse, Reply.io, Lumier e Voyager falam de si mesmas, sem teste independente. A pesquisa da IBM mede a percepção dos executivos, não paradas reais. O estudo da SID compara estimativas, e o resultado muda conforme a suposição.</p>
+    <p class="texto"><b>Vitrine do Product Hunt:</b> datas e horários são os da lista coletada e podem diferir do dia do lançamento. O PixVerse apareceu na primeira coleta de hoje e saiu da segunda; a página foi lida.</p>
+    <p class="texto"><b>Ficou de fora:</b> o texto do SEGS sobre cinco tendências para 2027, porque a página bloqueou a leitura. A <a href="https://www.cartacapital.com.br/do-micro-ao-macro/5-tarefas-que-sua-empresa-ja-pode-automatizar-com-ia/">CartaCapital apresentou cinco tarefas</a> para automatizar, mas o conteúdo está em vídeo, que o radar não assistiu.</p>
+  </section>
+
+  <div class="assinatura">Radar André Oliveira · Nº 128 · segunda-feira, 14 de dezembro de 2026<br>Próxima edição: Pulso de terça-feira, 15 de dezembro</div>
+</div>
+
+</body>
+</html>
