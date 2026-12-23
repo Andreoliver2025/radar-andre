@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>O Claude novo já não garante a ficha certa, diz site de tecnologia — Radar André Oliveira Nº 136</title>
+<style>
+  /* ============================================================
+     RADAR ANDRÉ OLIVEIRA — SISTEMA EDITORIAL "REVISTA"  v2
+     Princípios:
+     1. UMA escala tipográfica (não seis tamanhos avulsos)
+     2. Medida de leitura ~62 caracteres — a coluna estreita é o que faz parecer revista
+     3. Respiro em degraus: seção respira 4x mais que bloco
+     4. Serifa no texto longo, sans nos rótulos — o contraste é a linguagem de revista
+     5. Todo jargão tem tradução ao lado (.traduz), nunca solto
+     6. WCAG AA em todos os pares de cor, claro e escuro
+     ============================================================ */
+  :root{
+    /* — cor — */
+    --paper:oklch(0.977 0.008 85); --surface:oklch(0.993 0.006 85); --panel:oklch(0.958 0.013 80);
+    --ink:oklch(0.235 0.012 68); --ink-soft:oklch(0.435 0.015 68); --ink-faint:oklch(0.545 0.014 70);
+    --gold:oklch(0.68 0.086 67); --gold-deep:oklch(0.515 0.09 60); --gold-tint:oklch(0.947 0.03 82);
+    --line:oklch(0.875 0.015 78); --line-soft:oklch(0.925 0.01 78);
+    --card-dark:oklch(0.235 0.02 62); --amber:oklch(0.62 0.13 62);
+    --shadow:0 8px 30px oklch(0.55 0.05 65 / 0.10);
+
+    /* — tipografia — */
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --lh-tight:1.22; --lh-mid:1.45; --lh-read:1.72;
+
+    /* — espaço (degraus, não valores avulsos) — */
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+
+    /* — medida de leitura — */
+    --medida:62ch;
+  }
+  @media (prefers-color-scheme:dark){ :root{
+    --paper:oklch(0.185 0.014 65); --surface:oklch(0.235 0.016 65); --panel:oklch(0.262 0.017 64);
+    --ink:oklch(0.945 0.012 82); --ink-soft:oklch(0.80 0.015 80); --ink-faint:oklch(0.685 0.015 78);
+    --gold:oklch(0.79 0.088 72); --gold-deep:oklch(0.845 0.085 76); --gold-tint:oklch(0.295 0.032 66);
+    --line:oklch(0.345 0.02 66); --line-soft:oklch(0.285 0.016 66);
+    --card-dark:oklch(0.145 0.016 60); --amber:oklch(0.82 0.11 75);
+    --shadow:0 8px 30px oklch(0 0 0 / 0.45);
+  }}
+  :root[data-theme="light"]{ --paper:oklch(0.977 0.008 85); --surface:oklch(0.993 0.006 85); --panel:oklch(0.958 0.013 80); --ink:oklch(0.235 0.012 68); --ink-soft:oklch(0.435 0.015 68); --ink-faint:oklch(0.545 0.014 70); --gold:oklch(0.68 0.086 67); --gold-deep:oklch(0.515 0.09 60); --gold-tint:oklch(0.947 0.03 82); --line:oklch(0.875 0.015 78); --line-soft:oklch(0.925 0.01 78); --card-dark:oklch(0.235 0.02 62); --amber:oklch(0.62 0.13 62); }
+  :root[data-theme="dark"]{ --paper:oklch(0.185 0.014 65); --surface:oklch(0.235 0.016 65); --panel:oklch(0.262 0.017 64); --ink:oklch(0.945 0.012 82); --ink-soft:oklch(0.80 0.015 80); --ink-faint:oklch(0.685 0.015 78); --gold:oklch(0.79 0.088 72); --gold-deep:oklch(0.845 0.085 76); --gold-tint:oklch(0.295 0.032 66); --line:oklch(0.345 0.02 66); --line-soft:oklch(0.285 0.016 66); --card-dark:oklch(0.145 0.016 60); --amber:oklch(0.82 0.11 75); }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+        font-family:var(--sans); font-size:var(--t-base); line-height:var(--lh-read); }
+  ::selection{ background:var(--gold-tint); color:var(--ink); }
+  a{ color:var(--gold-deep); text-underline-offset:3px; }
+  a:focus-visible,[tabindex]:focus-visible{ outline:2px solid var(--gold-deep); outline-offset:3px; border-radius:3px; }
+
+  /* ── container ── */
+  .revista{ max-width:780px; margin:0 auto; padding:var(--sp-4) var(--sp-3) var(--sp-6); }
+  /* medida de leitura: a coluna de texto é estreita mesmo quando a página é larga */
+  .medida{ max-width:var(--medida); }
+
+  /* ══════════ CAPA ══════════ */
+  .capa{ padding:var(--sp-3) 0 var(--sp-4); }
+  .capa .selo{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); }
+  .capa h1{ font-family:var(--serif); font-weight:700; font-size:var(--t-xl);
+    line-height:var(--lh-tight); letter-spacing:-.015em; margin:var(--sp-2) 0 0; max-width:20ch; }
+  .capa .chamada{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid);
+    color:var(--ink-soft); margin:var(--sp-3) 0 0; max-width:46ch; }
+  .capa .dateline{ font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.12em;
+    text-transform:uppercase; color:var(--ink-faint); margin-top:var(--sp-4); }
+  .capa .fio{ height:4px; border-top:3px solid var(--gold); border-bottom:1px solid var(--gold);
+    margin-top:var(--sp-2); }
+
+  /* ══════════ SUMÁRIO ══════════ */
+  .sumario{ margin-top:var(--sp-5); }
+  .sumario .rot{ font-size:var(--t-xs); font-weight:700; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--ink-faint); }
+  .sumario ol{ list-style:none; counter-reset:sm; padding:0; margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line); }
+  .sumario li{ counter-increment:sm; border-bottom:1px solid var(--line-soft);
+    display:grid; grid-template-columns:2.6rem 1fr; gap:var(--sp-2); padding:var(--sp-2) 0; }
+  .sumario li::before{ content:counter(sm,decimal-leading-zero); font-family:var(--serif);
+    font-weight:700; font-size:15px; color:var(--gold); line-height:1.6; }
+  .sumario a{ font-family:var(--sans); font-weight:600; font-size:15px; line-height:1.4;
+    text-decoration:none; color:var(--ink); display:block; }
+  .sumario a:hover{ color:var(--gold-deep); }
+  .sumario .d{ font-size:var(--t-sm); color:var(--ink-faint); line-height:1.5; margin-top:2px; }
+
+  /* ══════════ MATÉRIA (seção) ══════════ */
+  .materia{ margin-top:var(--sp-6); scroll-margin-top:var(--sp-3); }
+  .materia > .titulo{ display:flex; align-items:baseline; gap:var(--sp-2); margin-bottom:var(--sp-4); }
+  .materia > .titulo .n{ font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold); }
+  .materia > .titulo h2{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.18em; text-transform:uppercase; margin:0; color:var(--ink); }
+  .materia > .titulo .fio{ flex:1; height:1px; background:var(--line); align-self:center; }
+
+  /* ── texto corrido ── */
+  .abertura{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid);
+    max-width:var(--medida); margin:0 0 var(--sp-3); }
+  .abertura b{ color:var(--gold-deep); font-weight:700; }
+  .texto{ font-family:var(--serif); font-size:var(--t-base); line-height:var(--lh-read);
+    max-width:var(--medida); margin:0 0 var(--sp-3); color:var(--ink); }
+  .texto:last-child{ margin-bottom:0; }
+  .texto b{ font-weight:700; }
+  /* capitular discreta: abre a matéria principal como revista */
+  .capitular::first-letter{ font-family:var(--serif); font-weight:700; float:left;
+    font-size:3.1em; line-height:.84; padding:6px 10px 0 0; color:var(--gold-deep); }
+
+  /* ── TRADUZ: o dispositivo central da linguagem não-técnica ──
+     Nunca deixe um termo técnico sozinho. Traduza ao lado, sem apagar a fonte. */
+  .traduz{ max-width:var(--medida); margin:var(--sp-3) 0; padding:var(--sp-2) var(--sp-3);
+    background:var(--gold-tint); border-radius:10px; border-left:3px solid var(--gold); }
+  .traduz .r{ display:block; font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); margin-bottom:var(--sp-1); }
+  .traduz p{ font-family:var(--sans); font-size:15px; line-height:1.6; margin:0; color:var(--ink); }
+
+  /* ── OLHO: frase solta que dá pausa e permite ler só os destaques ── */
+  .olho{ margin:var(--sp-5) 0; padding:var(--sp-3) 0; border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line); max-width:var(--medida); }
+  .olho p{ font-family:var(--serif); font-style:italic; font-size:var(--t-lg);
+    line-height:var(--lh-mid); margin:0; color:var(--ink); }
+  .olho .quem{ font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-faint); margin-top:var(--sp-2); display:block; }
+
+  /* ── NÚMEROS ── */
+  .numeros{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2); margin:var(--sp-4) 0; }
+  .numero{ background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:var(--sp-3); }
+  .numero .big{ font-family:var(--serif); font-size:26px; font-weight:700; color:var(--gold-deep);
+    line-height:1; letter-spacing:-.02em; }
+  .numero .lbl{ font-family:var(--sans); font-size:var(--t-sm); line-height:1.5;
+    color:var(--ink-soft); margin-top:var(--sp-1); }
+  .numero .lbl b{ color:var(--ink); }
+
+  /* ── NOTA (painel de apoio) ── */
+  .nota{ background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:var(--sp-3) var(--sp-3) calc(var(--sp-3) - 4px); margin:var(--sp-4) 0; }
+  .nota .r{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--gold-deep); }
+  .nota .texto{ margin-top:var(--sp-2); }
+  .lista{ list-style:none; padding:0; margin:var(--sp-2) 0 0; }
+  .lista li{ position:relative; padding-left:var(--sp-3); margin:var(--sp-2) 0;
+    font-family:var(--sans); font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  .lista li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px;
+    border-radius:50%; background:var(--gold); }
+  .lista li b{ color:var(--ink); }
+
+  /* ── HOJE: o bloco de ação, escuro, fim de seção ── */
+  .hoje{ background:var(--card-dark); color:oklch(0.955 0.03 85); border-radius:14px;
+    padding:var(--sp-3) var(--sp-3) calc(var(--sp-3) + 2px); margin:var(--sp-4) 0 0; }
+  .hoje .r{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--gold); }
+  .hoje p{ font-family:var(--serif); font-size:var(--t-base); line-height:1.62;
+    margin:var(--sp-2) 0 0; max-width:var(--medida); }
+  .hoje p + p{ margin-top:var(--sp-2); }
+  .hoje b{ color:oklch(0.90 0.09 82); }
+  .hoje a{ color:oklch(0.86 0.09 82); }
+
+  /* ── RECORTE (uma novidade) ── */
+  .recortes{ border-top:1px solid var(--line); }
+  .recorte{ padding:var(--sp-4) 0; border-bottom:1px solid var(--line-soft);
+    display:grid; grid-template-columns:2.4rem 1fr; gap:var(--sp-2); }
+  .recorte .ordem{ font-family:var(--serif); font-weight:700; font-size:17px; color:var(--gold);
+    line-height:1.35; }
+  .recorte h3{ font-family:var(--sans); font-weight:600; font-size:var(--t-md);
+    line-height:1.32; margin:0; letter-spacing:-.01em; max-width:34ch; }
+  .recorte .credito{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2); font-family:var(--sans); font-size:var(--t-xs); color:var(--ink-faint); }
+  /* inline-flex + line-height fixo: sem isso o emoji do selo estica a linha e desalinha o crédito */
+  .frescor{ display:inline-flex; align-items:center; line-height:1.45;
+    font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+    padding:3px 9px; border-radius:100px; white-space:nowrap; }
+  .frescor.hoje{ background:var(--gold-tint); color:var(--gold-deep); }
+  .frescor.antes{ border:1px solid var(--gold); color:var(--ink-soft); }
+  .recorte .texto{ margin-top:var(--sp-2); margin-bottom:0; }
+  .recorte .traduz{ margin:var(--sp-2) 0 0; }
+  .recorte .link{ margin-top:var(--sp-2); }
+  .recorte .link a{ font-family:var(--sans); font-size:var(--t-sm); font-weight:700;
+    text-decoration:none; border-bottom:2px solid var(--gold-tint); padding-bottom:1px; }
+  .recorte .link a:hover{ border-bottom-color:var(--gold); }
+
+  /* ── FONTES ── */
+  ol.src{ list-style:none; counter-reset:s; padding:0; margin:var(--sp-2) 0 0; }
+  ol.src li{ counter-increment:s; position:relative; padding-left:var(--sp-4);
+    margin:var(--sp-2) 0; font-family:var(--sans); font-size:var(--t-sm); line-height:1.6;
+    color:var(--ink-soft); }
+  ol.src li::before{ content:counter(s,decimal-leading-zero); position:absolute; left:0; top:0;
+    font-family:var(--serif); font-weight:700; color:var(--gold); }
+  ol.src b{ color:var(--ink); } ol.src a{ font-weight:600; }
+
+  /* ── assinatura ── */
+  .assinatura{ margin-top:var(--sp-6); padding-top:var(--sp-3); border-top:2px solid var(--gold);
+    text-align:center; font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-faint); line-height:1.9; }
+
+  /* ── telas pequenas: menos margem lateral, mesma hierarquia ── */
+  @media (max-width:520px){
+    :root{ --sp-6:60px; --sp-5:40px; }
+    .revista{ padding:var(--sp-3) 16px var(--sp-5); }
+    .recorte{ grid-template-columns:1.9rem 1fr; }
+    .capitular::first-letter{ font-size:2.7em; }
+  }
+
+  /* ── impressão / salvar como PDF pelo navegador ── */
+  @media print{
+    :root{ --paper:#fff; --surface:#fff; --panel:#faf7f0; --ink:#1a1a1a; --ink-soft:#3d3d3d;
+           --ink-faint:#5a5a5a; --line:#d8d2c4; --line-soft:#e8e4da; --card-dark:#2a2419; }
+    body{ font-size:11.5pt; }
+    .revista{ max-width:none; padding:0; }
+    .materia{ margin-top:28pt; break-inside:auto; }
+    .recorte,.nota,.hoje,.numero,.olho,.traduz{ break-inside:avoid; }
+    .sumario{ break-after:page; }
+    a{ text-decoration:none; }
+    .recorte .link a::after{ content:" (" attr(href) ")"; font-size:8pt; color:#5a5a5a; word-break:break-all; }
+  }
+
+  /* ══════════ COMPATIBILIDADE (edições 001-005) ══════════
+     Mapeia os nomes antigos para o sistema novo. Não use em edições novas. */
+  .wrap{ max-width:780px; margin:0 auto; padding:var(--sp-4) var(--sp-3) var(--sp-6); }
+  .eyebrow{ font-size:var(--t-xs); font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); }
+  h1{ font-family:var(--serif); font-weight:700; font-size:var(--t-xl); line-height:var(--lh-tight); margin:var(--sp-2) 0 var(--sp-1); }
+  .dateline{ font-size:var(--t-xs); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); }
+  .rule2{ height:4px; border-top:3px solid var(--gold); border-bottom:1px solid var(--gold); margin:var(--sp-2) 0 0; }
+  section{ scroll-margin-top:var(--sp-3); margin-top:var(--sp-6); }
+  .sechead{ display:flex; align-items:baseline; gap:var(--sp-2); margin-bottom:var(--sp-4); }
+  .sechead .n{ font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold); }
+  .sechead h2{ font-size:var(--t-xs); font-weight:700; letter-spacing:.18em; text-transform:uppercase; margin:0; }
+  .sechead .fill{ flex:1; height:1px; background:var(--line); align-self:center; }
+  .standfirst{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid); max-width:var(--medida); }
+  .standfirst b{ color:var(--gold-deep); }
+  .action{ margin-top:var(--sp-3); padding-top:var(--sp-2); border-top:1px solid var(--line); font-family:var(--sans); font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  .action b{ color:var(--ink); }
+  .fmt{ display:block; margin-top:var(--sp-1); font-size:var(--t-xs); letter-spacing:.06em; text-transform:uppercase; color:var(--gold-deep); }
+  .news{ border-top:1px solid var(--line); }
+  .item{ padding:var(--sp-4) 0; border-bottom:1px solid var(--line-soft); display:grid; grid-template-columns:2.4rem 1fr; gap:var(--sp-2); }
+  .item .num{ font-family:var(--serif); font-weight:700; color:var(--gold); font-size:17px; }
+  .item .h{ font-weight:600; font-size:var(--t-md); line-height:1.32; }
+  .item .sub{ margin-top:var(--sp-2); font-size:var(--t-xs); color:var(--ink-faint); display:flex; flex-wrap:wrap; gap:var(--sp-1) var(--sp-2); align-items:center; }
+  .fresh{ font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; padding:3px 9px; border-radius:100px; }
+  .fresh.hoje{ background:var(--gold-tint); color:var(--gold-deep); } .fresh.sem{ border:1px solid var(--gold); color:var(--ink-soft); }
+  .item .read{ margin-top:var(--sp-2); font-family:var(--serif); font-size:var(--t-base); line-height:var(--lh-read); color:var(--ink); max-width:var(--medida); }
+  .item .more{ margin-top:var(--sp-2); } .item .more a{ font-size:var(--t-sm); font-weight:700; text-decoration:none; border-bottom:2px solid var(--gold-tint); }
+  .panel{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:var(--sp-3); margin:var(--sp-4) 0; }
+  .panel .flag{ font-size:var(--t-xs); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  ul.clean{ list-style:none; padding:0; margin:var(--sp-2) 0 0; }
+  ul.clean li{ position:relative; padding-left:var(--sp-3); margin:var(--sp-2) 0; font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  ul.clean li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--gold); }
+  ul.clean li b{ color:var(--ink); }
+  .stat{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--sp-2); margin:var(--sp-4) 0; }
+  .stat .s{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:var(--sp-3); }
+  .stat .big{ font-family:var(--serif); font-size:26px; font-weight:700; color:var(--gold-deep); line-height:1; }
+  .stat .lbl{ font-size:var(--t-sm); line-height:1.5; color:var(--ink-soft); margin-top:var(--sp-1); }
+  .sop{ margin-top:var(--sp-4); background:var(--card-dark); color:oklch(0.955 0.03 85); border-radius:14px; padding:var(--sp-3); }
+  .sop .l{ font-size:var(--t-xs); font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+  .sop p{ margin:var(--sp-2) 0 0; font-family:var(--serif); font-size:var(--t-base); line-height:1.62; max-width:var(--medida); }
+  .sop b{ color:oklch(0.90 0.09 82); } .sop a{ color:oklch(0.86 0.09 82); }
+  .idea{ margin:var(--sp-4) 0; }
+  .idea .t{ font-size:var(--t-xs); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  .idea blockquote{ margin:var(--sp-2) 0 0; font-family:var(--serif); font-style:italic; font-size:var(--t-lg); line-height:var(--lh-mid); padding-left:var(--sp-3); position:relative; max-width:var(--medida); }
+  .idea blockquote::before{ content:"\201C"; position:absolute; left:-2px; top:-6px; font-size:30px; color:var(--gold); }
+  .idea .b{ font-size:15px; line-height:1.62; color:var(--ink-soft); margin-top:var(--sp-2); max-width:var(--medida); }
+  nav.toc{ display:flex; gap:var(--sp-1); overflow-x:auto; padding:var(--sp-2) 0; margin:var(--sp-3) 0 0; border-bottom:1px solid var(--line); }
+  nav.toc a{ flex:0 0 auto; font-size:var(--t-xs); font-weight:600; letter-spacing:.05em; text-transform:uppercase; text-decoration:none; color:var(--ink-soft); padding:6px 12px; border-radius:100px; border:1px solid var(--line); white-space:nowrap; }
+  nav.toc a:hover{ color:var(--gold-deep); border-color:var(--gold); }
+  .foot{ margin-top:var(--sp-6); padding-top:var(--sp-3); border-top:2px solid var(--gold); text-align:center; font-size:var(--t-xs); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); line-height:1.9; }
+</style>
+</head>
+<body>
+<div class="revista">
+
+  <header class="capa">
+    <div class="selo">🧠 Radar André Oliveira · Pulso diário</div>
+    <h1>O Claude novo já não garante a ficha certa, e cobra quando erra</h1>
+    <p class="chamada">Hoje cedo, o assunto era o anúncio ao lado da resposta. À tarde, a notícia caiu na sala de máquinas. Um site de tecnologia diz que o Claude 5.6 deixou de garantir a resposta em formato fixo. Quem monta robôs em fila precisa de um conferente.</p>
+    <div class="dateline">Edição Nº 136 · quarta-feira, 23 de dezembro de 2026</div>
+    <div class="fio"></div>
+  </header>
+
+  <div class="sumario">
+    <div class="rot">Nesta edição</div>
+    <ol>
+      <li><div><a href="#hoje">O que aconteceu hoje</a><div class="d">O título que mexe na passagem de serviço entre os seus robôs, e o que dá para afirmar sobre ele.</div></div></li>
+      <li><div><a href="#novidades">As novidades do dia</a><div class="d">Oito recortes: um motor de IA liberado para baixar, o Reddit nas respostas da IA e um banco que põe IA no crédito.</div></div></li>
+      <li><div><a href="#territorio">Seu território: automação</a><div class="d">Depois da ronda, do estepe e do crachá, hoje é a vez do conferente. E o estepe ganhou opção nova.</div></div></li>
+      <li><div><a href="#oportunidade">A oportunidade do dia</a><div class="d">O mapa das conversas: a continuação do raio-x de hoje cedo, com um primeiro passo de uma tarde.</div></div></li>
+      <li><div><a href="#fontes">De onde veio cada informação</a><div class="d">Os links, e o que não deu para confirmar.</div></div></li>
+    </ol>
+  </div>
+
+  <!-- ═══════════ 01 ═══════════ -->
+  <section class="materia" id="hoje">
+    <div class="titulo"><span class="n">01</span><h2>O que aconteceu hoje</h2><span class="fio"></span></div>
+    <p class="abertura">Esta é a segunda edição do dia. A da manhã falou de anúncio. A da tarde fala de encanamento: <b>o Claude novo teria deixado de garantir a resposta em formato fixo</b>.</p>
+    <p class="texto capitular">Hoje, às 10h19, chegou ao mural dos programadores um texto do Notebookcheck, um site de tecnologia. O título diz três coisas. A Anthropic anunciou o Claude 5.6. Acabou a garantia de resposta em JSON. E a conta vem mesmo quando a resposta falha.</p>
+    <p class="texto">Pense numa repartição com vários guichês. Cada atendente preenche uma ficha e passa para o guichê seguinte. Se um campo vem em branco ou rabiscado, a fila inteira trava naquele ponto.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>JSON é essa ficha: um formulário de campos fixos que um programa entrega a outro. "Garantia de JSON" é a promessa do fabricante de que a ficha sempre sai preenchida no formato combinado. O título diz que essa promessa acabou.</p></div>
+    <p class="texto">Um time de robôs funciona assim. O robô que lê o pedido entrega uma ficha ao robô que monta a resposta. Sem ficha certa, o segundo robô não sabe o que fazer com o que recebeu.</p>
+    <p class="texto">O cuidado de sempre: este radar leu o título, e não a reportagem. Não sabemos se a mudança vale para todos os clientes, nem o que a Anthropic diz sobre ela. A seção 05 detalha.</p>
+    <div class="olho"><p>"Robô que passa serviço para outro robô precisa de um conferente no meio. Garantia de fábrica é bônus. O plano é a conferência."</p><span class="quem">A frase para levar à reunião</span></div>
+    <div class="hoje"><span class="r">O que isso significa para você</span><p>Seus times de robôs vivem de passar fichas. Se o título estiver certo, uma troca de versão pode fazer uma fila que funcionava começar a engasgar. E <b>cada engasgo entra na conta</b>.</p><p>Antes de trocar a versão de qualquer robô em produção, rode a fila inteira num teste. A seção 03 mostra o conferente que protege você, com ou sem garantia do fabricante.</p></div>
+  </section>
+
+  <!-- ═══════════ 02 ═══════════ -->
+  <section class="materia" id="novidades">
+    <div class="titulo"><span class="n">02</span><h2>As novidades do dia</h2><span class="fio"></span></div>
+    <p class="abertura">Oito recortes, todos de hoje. O fio da tarde: a IA saiu da fase da promessa e entrou na fase da cobrança. Na fatura, no formato e no resultado.</p>
+
+    <div class="recortes">
+
+      <article class="recorte">
+        <div class="ordem">01</div>
+        <div>
+          <h3>Claude 5.6 chega sem a garantia de resposta em formato fixo, diz o Notebookcheck</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 10h19</span><span>Notebookcheck, via Hacker News</span></div>
+          <p class="texto">É o destaque da edição. Segundo o título, a Anthropic anunciou o Claude 5.6, tirou a garantia de resposta em JSON e cobra do cliente quando a resposta falha.</p>
+          <p class="texto">É a gráfica que parou de garantir a prova de impressão e cobra a folha que saiu borrada. O título não explica o motivo nem diz se existe alternativa. Abra o link antes de mexer em qualquer robô.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>O Hacker News é o mural onde programadores do mundo todo postam o que saiu. JSON é a ficha de campos fixos que um programa entrega a outro. Sem ela no formato certo, o programa seguinte não consegue ler.</p></div>
+          <div class="link"><a href="https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">02</div>
+        <div>
+          <h3>O GLM-5.4 foi liberado para qualquer um baixar e rodar por conta</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 11h42</span><span>Hugging Face, via Hacker News</span></div>
+          <p class="texto">Às 11h42, o mural dos programadores recebeu o aviso: os "pesos" do GLM-5.4 foram publicados. A página fica no Hugging Face, na conta chamada zai-org.</p>
+          <p class="texto">É a fábrica que entrega a receita junto com o bolo. Quem tem máquina para isso passa a assar em casa, sem pagar por fatia. O título não diz o tamanho do modelo nem as condições de uso.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>"Pesos" são o arquivo que contém o motor que faz esse tipo de IA responder. Com ele liberado, o motor fica de código aberto: qualquer um pode baixar e rodar por conta. O Hugging Face é o depósito onde esses arquivos ficam guardados.</p></div>
+          <div class="link"><a href="https://huggingface.co/zai-org/GLM-5.4">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">03</div>
+        <div>
+          <h3>Um programador mostra um motor de IA grande rodando em 23 GiB de memória</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 10h43</span><span>Hacker News</span></div>
+          <p class="texto">O projeto se chama Inferrax. O autor apresentou o trabalho no mural e diz, no título, que roda um modelo de 95 bilhões de parâmetros em 23 GiB de memória.</p>
+          <p class="texto">É colocar um motor de caminhão para funcionar numa garagem de casa. Se o número se confirmar, a IA própria cabe num computador de trabalho dos mais caros. Ninguém de fora conferiu ainda.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>"Parâmetros" são os ajustes internos do motor: quanto mais, mais capaz e mais pesado. "23 GiB" é o espaço de memória ocupado, na faixa de um computador de 32 GB. "Show HN" é o selo de quem mostra um projeto próprio.</p></div>
+          <div class="link"><a href="https://github.com/erfanzar/inferrex">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">04</div>
+        <div>
+          <h3>O Claude agora aparece ligado a peças em 3D, e um site foi ver o que sai dali</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 11h08</span><span>CompileCAD, via Hacker News</span></div>
+          <p class="texto">Na vitrine de lançamentos, entrou ontem de madrugada um item chamado "Claude 3D Builds". Hoje, às 11h08, um site chamado CompileCAD publicou um texto com o título "O que o Claude 3D Builds produz".</p>
+          <p class="texto">É a diferença entre o folheto da furadeira e o vizinho que testou na parede. Foi a terceira menção à Anthropic no mural em pouco mais de uma hora. A primeira, das 9h58, fala de um "despejo cripto" da empresa.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>O Product Hunt é a vitrine onde produtos novos são lançados. CAD é o desenho técnico feito no computador, como a planta de uma peça. O que o recurso faz de fato, nenhum dos dois títulos explica.</p></div>
+          <div class="link"><a href="https://compilecad.com/claude-3d-builds">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">05</div>
+        <div>
+          <h3>Por que o Reddit ainda aparece no Google e nas respostas da IA</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 12h22</span><span>iMasters</span></div>
+          <p class="texto">O iMasters publicou no começo da tarde um texto sobre o Reddit para empresas que vendem a outras empresas. O título afirma duas coisas: o Reddit ainda aparece bem no Google, e aparece nas respostas da IA.</p>
+          <p class="texto">É a conversa da praça. O turista pergunta ao guia onde comer, e o guia repete o que ouviu dos moradores. Esta notícia puxa a oportunidade da seção 04.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>O Reddit é um site de fóruns, onde pessoas comuns perguntam e respondem sobre qualquer assunto. "SEO B2B", no título, é o trabalho de aparecer no Google quando o seu cliente é outra empresa.</p></div>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNUzdxWkNfQmItNWFIOWdZUXZrSWt6aklDRGVpNUtvNlEybjFjVjl2ekdEczNrOWF3ekhUeFJWN1NWRmdvVGY0cWNOQjhOU3JiblA5WjlhVm5zYUVLaGJ4bWUzVkY3aXh2aTBNQmJMZWE3RnY5bmNWQkljX2I0MklHTmF3MHcyRFhJdXBEN2FaWTNsaVd6WDJEY1VGaW5SQ01KbzNrQVZscjE?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">06</div>
+        <div>
+          <h3>"Os robôs de IA assumiram a tarefa. E a pessoa?", pergunta a StartSe</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 9h03</span><span>StartSe</span></div>
+          <p class="texto">A StartSe publicou hoje cedo um texto com essa pergunta no título. No começo da tarde, às 13h27, o portal SEGS publicou outro: os desafios e as exigências que os robôs de IA trazem para quem lidera.</p>
+          <p class="texto">É a cozinha que ganhou um forno automático. O forno assa sozinho, e alguém ainda precisa decidir o cardápio e provar o prato. Dois textos no mesmo dia mostram onde a dúvida do cliente está morando.</p>
+          <div class="traduz"><span class="r">Em português claro</span><p>"Agente de IA", que aparece nos dois títulos, é um robô: um programa que executa uma tarefa do início ao fim sozinho. A pergunta dos textos é o que sobra para a pessoa que fazia aquela tarefa.</p></div>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxPZEFwbGszN2g2NDczYjc4ZWE3SjJlUHlOa2lSVmRNNkMxdldPTS1rM2p4UEZnMHhMaEpNRjVGVGp5QVBOQnppWDZaRGJfa3AtTzJrY0hFa0xMWDhkMkhaSkQtNjlWUW5peW1JREVUMkNFNmZFUmFpdkYxQ1l2S0wyYkVsZkVscl9SN0xvTG5WVFdHWnFYWUJpQ0ZVZw?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">07</div>
+        <div>
+          <h3>Em 2027, as empresas vão ter de transformar IA em produtividade</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 13h38</span><span>Vida Moderna</span></div>
+          <p class="texto">O portal Vida Moderna publicou o texto minutos antes do fechamento desta edição. O título é uma cobrança: no ano que vem, as empresas terão de mostrar resultado com a IA que compraram.</p>
+          <p class="texto">É a esteira da academia. Comprar foi a parte fácil, e janeiro é quando alguém pergunta quantos quilos saíram. Para quem entrega robô com medição, essa cobrança ajuda a vender.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxOM2F4ZGpQV3pfM2ZhWXJjZVdsR1ZhdVpEZTZuNnVLUkoxeW5LMEhBbWNyZ2ZXX2ZPNWdXSGREWEZDSExQOTdzS1RQWG9XSk9DNHNUSFl4TjdicWRsVTJXWnZiWjlfXzZPbFFER1ZxMGNwQnZYUmNCMzJGNXVuUE9SMzBDZ0FtQjBqRkgzS2o5c2pwVWppa2dhU3YwX3c?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+      <article class="recorte">
+        <div class="ordem">08</div>
+        <div>
+          <h3>Um banco dos Estados Unidos vai usar IA no crédito para empresas</h3>
+          <div class="credito"><span class="frescor hoje">🟢 hoje · 12h43</span><span>Let's Money</span></div>
+          <p class="texto">O portal Let's Money noticiou que o Community Bank, dos Estados Unidos, vai usar IA no crédito a empresas. O título não diz em qual etapa: na análise, no atendimento ou na papelada.</p>
+          <p class="texto">É o gerente de banco ganhando um assistente que lê a pasta do cliente antes da reunião. Crédito é assunto em que erro custa caro. Quando um banco entra, o resto do mercado presta atenção.</p>
+          <div class="link"><a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPWGlYOHl4WDd3U3pVeDRfbURzV19HNHI4Z3dhVFR3SFNpQ3ZLb0F4NUlJam9ROEFkNk84cms0YWFfZElEWkxOVWV3MXl2MzJQc0p5cVJqQ2V5ajBURlVMM0RfbERtb0VYOTRaLUVYNFEwTDVhc0NtYVBTdm40bklUdQ?oc=5">clique aqui para ler</a></div>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="texto" style="margin-top:var(--sp-4)">Quatro números da tarde, para quem só tem um minuto.</p>
+    <div class="numeros">
+      <div class="numero"><div class="big">3 títulos</div><div class="lbl">sobre a <b>Anthropic e o Claude</b> no mural dos programadores, entre 9h58 e 11h08</div></div>
+      <div class="numero"><div class="big">23 GiB</div><div class="lbl">de memória em que o autor do Inferrax diz rodar <b>um motor de IA grande</b></div></div>
+      <div class="numero"><div class="big">4 textos</div><div class="lbl">publicados hoje, em português, sobre <b>IA dentro das empresas</b></div></div>
+      <div class="numero"><div class="big">436 mil</div><div class="lbl">visualizações no tutorial em vídeo sobre <b>criar robôs de IA</b> do canal Negócios em Mente</div></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 03 ═══════════ -->
+  <section class="materia" id="territorio">
+    <div class="titulo"><span class="n">03</span><h2>Seu território: automação</h2><span class="fio"></span></div>
+    <p class="abertura">Segunda foi a ronda. Ontem, o estepe. Hoje cedo, o crachá. A tarde trouxe a quarta peça: <b>o conferente</b>, que confere a ficha antes de ela seguir viagem.</p>
+    <p class="texto"><b>A garantia que saiu da caixa</b> (Notebookcheck, hoje às 10h19). Até aqui, muita gente montava a fila de robôs confiando na promessa do fabricante: a ficha sai sempre no formato. O título de hoje diz que, no Claude 5.6, essa promessa acabou.</p>
+    <p class="texto">Na doca de um armazém, o conferente abre a caixa e compara com a nota antes de o caminhão descarregar. Ele não confia no fornecedor nem desconfia. Ele confere, sempre, e por isso o estoque fecha.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>O conferente de um time de robôs é uma regra fixa, e não outra IA. Ele olha a ficha e responde sim ou não: todos os campos vieram? A data é data? O valor é número? Custa zero, porque é uma régua, e não um palpite.</p></div>
+    <p class="texto"><b>O estepe ganhou opção nova</b> (Hugging Face, hoje às 11h42). O GLM-5.4 foi liberado para baixar. Uma hora antes, um programador mostrou um motor grande rodando em 23 GiB de memória. São dois sinais de que rodar IA por conta está ficando mais perto.</p>
+    <p class="texto">Ontem, este radar sugeriu um segundo fabricante já testado na tarefa principal. Um motor de código aberto entra nessa lista. Ele não muda de regra da noite para o dia, porque o arquivo fica com você.</p>
+    <div class="nota">
+      <span class="r">As três conferências da ficha</span>
+      <ul class="lista">
+        <li><b>Veio tudo?</b> Liste os campos que o robô seguinte precisa. Faltou um, a ficha volta.</li>
+        <li><b>Veio no formato?</b> Data com cara de data, valor com cara de número, telefone com todos os dígitos.</li>
+        <li><b>E se falhar?</b> Uma nova tentativa, no máximo. Na segunda falha, a ficha vai para uma pessoa, com aviso.</li>
+      </ul>
+    </div>
+    <p class="texto">O limite de tentativas importa por causa da fatura. Se cada falha é cobrada, um robô que tenta sem parar vira torneira aberta. Uma tentativa a mais, e depois gente.</p>
+    <div class="hoje"><span class="r">O que isso significa para você</span><p>Ponha <b>um conferente entre cada par de robôs</b> e anote quantas fichas ele devolve por semana. Esse número vira a linha mais honesta do seu relatório ao cliente.</p><p>Ronda, estepe, crachá e conferente. São quatro itens que o robô de prateleira não traz na caixa. Juntos, eles cabem em uma página de proposta.</p></div>
+  </section>
+
+  <!-- ═══════════ 04 ═══════════ -->
+  <section class="materia" id="oportunidade">
+    <div class="titulo"><span class="n">04</span><h2>A oportunidade do dia</h2><span class="fio"></span></div>
+    <p class="abertura">O movimento com potencial nasce do texto do iMasters: <b>o mapa das conversas</b>. Uma página que mostra ao cliente de onde a IA tira o que fala sobre o ramo dele.</p>
+    <p class="texto">Hoje cedo, este radar propôs o raio-x da busca com IA: a foto de como o negócio aparece na resposta. O mapa é o passo seguinte. Ele responde à pergunta que o cliente faz ao ver a foto: "e como eu entro aí?".</p>
+    <p class="texto">Pense no guia turístico da cidade. Ele recomenda o restaurante de que os moradores falam na praça. Quem quer entrar no roteiro precisa primeiro saber em qual praça a conversa acontece.</p>
+    <p class="texto">O título do iMasters aponta uma dessas praças: o Reddit, que segundo o texto ainda aparece no Google e nas respostas da IA. Para o seu cliente, a praça pode ser outra. Um site de reclamações, um fórum do setor, um canal de vídeos.</p>
+    <div class="traduz"><span class="r">Em português claro</span><p>O mapa das conversas é uma lista dos endereços que a IA cita quando responde sobre o ramo do cliente. Ao lado de cada endereço, uma marca: o negócio dele está lá ou não está. O trabalho de aparecer nas respostas da IA começa por essa lista.</p></div>
+    <p class="texto"><b>Como conversa com o que você já tem.</b> O raio-x abre a porta e o mapa mostra o caminho. O serviço pago vem depois: produzir o conteúdo e a presença nos endereços que faltam. É a sua experiência de busca aplicada a um lugar novo.</p>
+    <p class="texto"><b>O risco, dito com clareza.</b> Plantar elogio falso em fórum é trapaça, e costuma ser descoberto. A presença que funciona é resposta útil, assinada por quem entende. E a lista muda: os endereços citados hoje podem não ser os de março.</p>
+    <div class="hoje"><span class="r">O primeiro passo, hoje, em uma tarde</span><p>Pegue as <b>dez perguntas do raio-x</b> de hoje cedo. Em cada resposta de IA, anote os sites que aparecem como fonte. Conte quantas vezes cada um se repete.</p><p>Feche com os três endereços mais citados e uma coluna de sim ou não: o cliente está lá? Uma página, com data. É o segundo assunto da reunião de janeiro.</p></div>
+  </section>
+
+  <!-- ═══════════ 05 ═══════════ -->
+  <section class="materia" id="fontes">
+    <div class="titulo"><span class="n">05</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+    <p class="abertura">Cada afirmação desta edição tem o link ao lado, como a etiqueta de origem na embalagem. Horários no fuso de Brasília.</p>
+    <ol class="src">
+      <li>Notebookcheck, via Hacker News — "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails" (23/12, 10h19). <a href="https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html">link</a></li>
+      <li>Hugging Face, via Hacker News — "GLM-5.4 Weights Released" (23/12, 11h42). <a href="https://huggingface.co/zai-org/GLM-5.4">link</a></li>
+      <li>Hacker News — "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB" (23/12, 10h43). <a href="https://github.com/erfanzar/inferrex">link</a></li>
+      <li>CompileCAD, via Hacker News — "What Claude 3D Builds produces" (23/12, 11h08). <a href="https://compilecad.com/claude-3d-builds">link</a></li>
+      <li>Product Hunt — "Claude 3D Builds" (22/12, 3h55). <a href="https://www.producthunt.com/products/claude">link</a></li>
+      <li>Symbolic Software, via Hacker News — "Making sense of Anthropic's crypto dump" (23/12, 9h58). <a href="https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/">link</a></li>
+      <li>iMasters — "Reddit SEO B2B: por que ainda ranqueia e aparece na IA" (23/12, 12h22). <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNUzdxWkNfQmItNWFIOWdZUXZrSWt6aklDRGVpNUtvNlEybjFjVjl2ekdEczNrOWF3ekhUeFJWN1NWRmdvVGY0cWNOQjhOU3JiblA5WjlhVm5zYUVLaGJ4bWUzVkY3aXh2aTBNQmJMZWE3RnY5bmNWQkljX2I0MklHTmF3MHcyRFhJdXBEN2FaWTNsaVd6WDJEY1VGaW5SQ01KbzNrQVZscjE?oc=5">link</a></li>
+      <li>StartSe — "Agentes de IA assumiram a tarefa. E a pessoa?" (23/12, 9h03). <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxPZEFwbGszN2g2NDczYjc4ZWE3SjJlUHlOa2lSVmRNNkMxdldPTS1rM2p4UEZnMHhMaEpNRjVGVGp5QVBOQnppWDZaRGJfa3AtTzJrY0hFa0xMWDhkMkhaSkQtNjlWUW5peW1JREVUMkNFNmZFUmFpdkYxQ1l2S0wyYkVsZkVscl9SN0xvTG5WVFdHWnFYWUJpQ0ZVZw?oc=5">link</a></li>
+      <li>SEGS Portal Nacional — "Agentes de IA nas empresas: quais são os desafios e as exigências para as lideranças?" (23/12, 13h27). <a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxPVkpMT0NVUVJ2SmZqR0VtVXRXUjVsUHF0Z3l3U1E1M1JhODVwQ0czUEVCUko3MXgwODJraEZKNFVER0pOeHNhSGZ1bkIwQkQ1ejZOS2p0VjZfRDRjOEF1TzdCVTRYSjA0bkxyNUtfMlVROHl5SE5zQWVXTEhtenh1aVlGNHNmRjFrdkVPV3VGR09aRFp0c3J6bmhTQkdFSXhUVFZqODVISk9VUWxPajZCbEZkYkxDR0I2SVdQV0FEWdIBxAFBVV95cUxPZkJQOWMyV05GdjB2UDNYM1Y4bHBiNGxIUmhXQ2JuUnI1ZlhEUEdSR0MwdWsyaFgtS3d5clBTb2YtRXRWVjEyZWRJYmZyWWRqZTVvNTRwSmtPWXFYVHd2ZHF6eU5hNk1HZmYzMjdlR2pxaGdQSUJyVDBGcGNlalRoMGhsMHNPb0hyX3h0bHZVamljRFVRR29lWTZSNGxVSXJ4VUJ1bjhyWURibExFYkJOZlJaanQ1U3U2RDlVWWRYU2xmMXZQ?oc=5">link</a></li>
+      <li>Vida Moderna — "Empresas terão de transformar IA em produtividade em 2027" (23/12, 13h38). <a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxOM2F4ZGpQV3pfM2ZhWXJjZVdsR1ZhdVpEZTZuNnVLUkoxeW5LMEhBbWNyZ2ZXX2ZPNWdXSGREWEZDSExQOTdzS1RQWG9XSk9DNHNUSFl4TjdicWRsVTJXWnZiWjlfXzZPbFFER1ZxMGNwQnZYUmNCMzJGNXVuUE9SMzBDZ0FtQjBqRkgzS2o5c2pwVWppa2dhU3YwX3c?oc=5">link</a></li>
+      <li>Let's Money — "Community Bank, dos EUA, vai usar IA no crédito a empresas" (23/12, 12h43). <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPWGlYOHl4WDd3U3pVeDRfbURzV19HNHI4Z3dhVFR3SFNpQ3ZLb0F4NUlJam9ROEFkNk84cms0YWFfZElEWkxOVWV3MXl2MzJQc0p5cVJqQ2V5ajBURlVMM0RfbERtb0VYOTRaLUVYNFEwTDVhc0NtYVBTdm40bklUdQ?oc=5">link</a></li>
+      <li>YouTube, canal Negócios em Mente — "AI AGENTS: How to CREATE and USE them to AUTOMATE EVERYTHING in 2026 | Full FREE Tutorial" (436.202 visualizações no momento da coleta). <a href="https://www.youtube.com/watch?v=UiK9pl8tKao">link</a></li>
+      <li>Edições Nº 133, 134 e 135 deste radar (21, 22 e 23/12) — de onde vêm a ronda, o estepe com segundo fabricante, o crachá e o raio-x da busca com IA.</li>
+    </ol>
+    <div class="traduz"><span class="r">O que não deu para confirmar — leia antes de usar</span><p>Esta edição foi escrita a partir dos títulos e dos links do sinal desta tarde, sem abrir cada reportagem. Por isso: (1) <b>Claude 5.6:</b> só o título do Notebookcheck foi lido. Não sabemos se a mudança vale para todos os clientes, se há alternativa, como a cobrança funciona nem o que a Anthropic diz. Procure a nota oficial antes de mexer em robô em produção. A repartição, a gráfica e a frase da reunião são imagens deste radar. (2) <b>GLM-5.4:</b> só o título e o endereço da página. Não sabemos o tamanho do modelo, a licença de uso nem a máquina necessária. (3) <b>Inferrax:</b> os números são do próprio autor e ninguém de fora conferiu. O título escreve "Inferrax" e o endereço, "inferrex". A comparação com um computador de 32 GB é conta nossa. O título cita Metal, tecnologia da Apple, o que sugere uso em computadores da marca: é dedução. (4) <b>Claude 3D Builds:</b> só os nomes. Não sabemos o que o recurso faz, se é oficial da Anthropic nem o que o CompileCAD concluiu. O título original está em inglês, e a tradução é nossa. Que CAD é desenho técnico vem de conhecimento geral. (5) <b>"Despejo cripto":</b> é tradução literal de "crypto dump". Não sabemos se trata de criptografia, de moedas digitais ou de outra coisa. O texto não foi aberto. (6) <b>Reddit:</b> só o título do iMasters. Não sabemos quais dados sustentam a afirmação. A ideia de que a "praça" do seu cliente pode ser outro site é hipótese nossa. (7) <b>StartSe e SEGS:</b> só os títulos. A leitura de que mostram a dúvida do cliente é nossa. (8) <b>Vida Moderna:</b> só o título. Não sabemos quem faz a previsão nem com base em quê. (9) <b>Community Bank:</b> só o título. Há mais de um banco com esse nome nos Estados Unidos, e não sabemos qual é. (10) <b>Contagem dos quatro textos:</b> são StartSe, SEGS, Vida Moderna e Let's Money, todos com data de hoje no sinal. (11) <b>YouTube:</b> o sinal traz as visualizações, mas não a data do vídeo. O título veio em inglês na coleta. (12) <b>Assuntos em alta no Google:</b> nenhum dos dez de hoje trata de IA. (13) <b>Seções 03 e 04:</b> o conferente, o limite de tentativas e o mapa das conversas são sugestão deste radar. Nenhuma fonte os propõe, e não há dado de quanto clientes pagariam por eles.</p></div>
+  </section>
+
+  <div class="assinatura">Radar André Oliveira · Nº 136 · quarta-feira, 23 de dezembro de 2026<br>Próxima edição: Pulso diário de quinta-feira, 24 de dezembro.</div>
+</div>
+</body>
+</html>
