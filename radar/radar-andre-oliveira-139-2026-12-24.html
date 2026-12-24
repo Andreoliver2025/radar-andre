@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Radar André Oliveira Nº 139 — O robô ficou rápido, e o cliente continua na fila</title>
+<style>
+  /* ============================================================
+     RADAR ANDRÉ OLIVEIRA — SISTEMA EDITORIAL "REVISTA"  v2
+     Princípios:
+     1. UMA escala tipográfica (não seis tamanhos avulsos)
+     2. Medida de leitura ~62 caracteres — a coluna estreita é o que faz parecer revista
+     3. Respiro em degraus: seção respira 4x mais que bloco
+     4. Serifa no texto longo, sans nos rótulos — o contraste é a linguagem de revista
+     5. Todo jargão tem tradução ao lado (.traduz), nunca solto
+     6. WCAG AA em todos os pares de cor, claro e escuro
+     ============================================================ */
+  :root{
+    /* — cor — */
+    --paper:oklch(0.977 0.008 85); --surface:oklch(0.993 0.006 85); --panel:oklch(0.958 0.013 80);
+    --ink:oklch(0.235 0.012 68); --ink-soft:oklch(0.435 0.015 68); --ink-faint:oklch(0.545 0.014 70);
+    --gold:oklch(0.68 0.086 67); --gold-deep:oklch(0.515 0.09 60); --gold-tint:oklch(0.947 0.03 82);
+    --line:oklch(0.875 0.015 78); --line-soft:oklch(0.925 0.01 78);
+    --card-dark:oklch(0.235 0.02 62); --amber:oklch(0.62 0.13 62);
+    --shadow:0 8px 30px oklch(0.55 0.05 65 / 0.10);
+
+    /* — tipografia — */
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --lh-tight:1.22; --lh-mid:1.45; --lh-read:1.72;
+
+    /* — espaço (degraus, não valores avulsos) — */
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+
+    /* — medida de leitura — */
+    --medida:62ch;
+  }
+  @media (prefers-color-scheme:dark){ :root{
+    --paper:oklch(0.185 0.014 65); --surface:oklch(0.235 0.016 65); --panel:oklch(0.262 0.017 64);
+    --ink:oklch(0.945 0.012 82); --ink-soft:oklch(0.80 0.015 80); --ink-faint:oklch(0.685 0.015 78);
+    --gold:oklch(0.79 0.088 72); --gold-deep:oklch(0.845 0.085 76); --gold-tint:oklch(0.295 0.032 66);
+    --line:oklch(0.345 0.02 66); --line-soft:oklch(0.285 0.016 66);
+    --card-dark:oklch(0.145 0.016 60); --amber:oklch(0.82 0.11 75);
+    --shadow:0 8px 30px oklch(0 0 0 / 0.45);
+  }}
+  :root[data-theme="light"]{ --paper:oklch(0.977 0.008 85); --surface:oklch(0.993 0.006 85); --panel:oklch(0.958 0.013 80); --ink:oklch(0.235 0.012 68); --ink-soft:oklch(0.435 0.015 68); --ink-faint:oklch(0.545 0.014 70); --gold:oklch(0.68 0.086 67); --gold-deep:oklch(0.515 0.09 60); --gold-tint:oklch(0.947 0.03 82); --line:oklch(0.875 0.015 78); --line-soft:oklch(0.925 0.01 78); --card-dark:oklch(0.235 0.02 62); --amber:oklch(0.62 0.13 62); }
+  :root[data-theme="dark"]{ --paper:oklch(0.185 0.014 65); --surface:oklch(0.235 0.016 65); --panel:oklch(0.262 0.017 64); --ink:oklch(0.945 0.012 82); --ink-soft:oklch(0.80 0.015 80); --ink-faint:oklch(0.685 0.015 78); --gold:oklch(0.79 0.088 72); --gold-deep:oklch(0.845 0.085 76); --gold-tint:oklch(0.295 0.032 66); --line:oklch(0.345 0.02 66); --line-soft:oklch(0.285 0.016 66); --card-dark:oklch(0.145 0.016 60); --amber:oklch(0.82 0.11 75); }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+        font-family:var(--sans); font-size:var(--t-base); line-height:var(--lh-read); }
+  ::selection{ background:var(--gold-tint); color:var(--ink); }
+  a{ color:var(--gold-deep); text-underline-offset:3px; }
+  a:focus-visible,[tabindex]:focus-visible{ outline:2px solid var(--gold-deep); outline-offset:3px; border-radius:3px; }
+
+  /* ── container ── */
+  .revista{ max-width:780px; margin:0 auto; padding:var(--sp-4) var(--sp-3) var(--sp-6); }
+  /* medida de leitura: a coluna de texto é estreita mesmo quando a página é larga */
+  .medida{ max-width:var(--medida); }
+
+  /* ══════════ CAPA ══════════ */
+  .capa{ padding:var(--sp-3) 0 var(--sp-4); }
+  .capa .selo{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); }
+  .capa h1{ font-family:var(--serif); font-weight:700; font-size:var(--t-xl);
+    line-height:var(--lh-tight); letter-spacing:-.015em; margin:var(--sp-2) 0 0; max-width:20ch; }
+  .capa .chamada{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid);
+    color:var(--ink-soft); margin:var(--sp-3) 0 0; max-width:46ch; }
+  .capa .dateline{ font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.12em;
+    text-transform:uppercase; color:var(--ink-faint); margin-top:var(--sp-4); }
+  .capa .fio{ height:4px; border-top:3px solid var(--gold); border-bottom:1px solid var(--gold);
+    margin-top:var(--sp-2); }
+
+  /* ══════════ SUMÁRIO ══════════ */
+  .sumario{ margin-top:var(--sp-5); }
+  .sumario .rot{ font-size:var(--t-xs); font-weight:700; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--ink-faint); }
+  .sumario ol{ list-style:none; counter-reset:sm; padding:0; margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line); }
+  .sumario li{ counter-increment:sm; border-bottom:1px solid var(--line-soft);
+    display:grid; grid-template-columns:2.6rem 1fr; gap:var(--sp-2); padding:var(--sp-2) 0; }
+  .sumario li::before{ content:counter(sm,decimal-leading-zero); font-family:var(--serif);
+    font-weight:700; font-size:15px; color:var(--gold); line-height:1.6; }
+  .sumario a{ font-family:var(--sans); font-weight:600; font-size:15px; line-height:1.4;
+    text-decoration:none; color:var(--ink); display:block; }
+  .sumario a:hover{ color:var(--gold-deep); }
+  .sumario .d{ font-size:var(--t-sm); color:var(--ink-faint); line-height:1.5; margin-top:2px; }
+
+  /* ══════════ MATÉRIA (seção) ══════════ */
+  .materia{ margin-top:var(--sp-6); scroll-margin-top:var(--sp-3); }
+  .materia > .titulo{ display:flex; align-items:baseline; gap:var(--sp-2); margin-bottom:var(--sp-4); }
+  .materia > .titulo .n{ font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold); }
+  .materia > .titulo h2{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.18em; text-transform:uppercase; margin:0; color:var(--ink); }
+  .materia > .titulo .fio{ flex:1; height:1px; background:var(--line); align-self:center; }
+
+  /* ── texto corrido ── */
+  .abertura{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid);
+    max-width:var(--medida); margin:0 0 var(--sp-3); }
+  .abertura b{ color:var(--gold-deep); font-weight:700; }
+  .texto{ font-family:var(--serif); font-size:var(--t-base); line-height:var(--lh-read);
+    max-width:var(--medida); margin:0 0 var(--sp-3); color:var(--ink); }
+  .texto:last-child{ margin-bottom:0; }
+  .texto b{ font-weight:700; }
+  /* capitular discreta: abre a matéria principal como revista */
+  .capitular::first-letter{ font-family:var(--serif); font-weight:700; float:left;
+    font-size:3.1em; line-height:.84; padding:6px 10px 0 0; color:var(--gold-deep); }
+
+  /* ── TRADUZ: o dispositivo central da linguagem não-técnica ──
+     Nunca deixe um termo técnico sozinho. Traduza ao lado, sem apagar a fonte. */
+  .traduz{ max-width:var(--medida); margin:var(--sp-3) 0; padding:var(--sp-2) var(--sp-3);
+    background:var(--gold-tint); border-radius:10px; border-left:3px solid var(--gold); }
+  .traduz .r{ display:block; font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); margin-bottom:var(--sp-1); }
+  .traduz p{ font-family:var(--sans); font-size:15px; line-height:1.6; margin:0; color:var(--ink); }
+
+  /* ── OLHO: frase solta que dá pausa e permite ler só os destaques ── */
+  .olho{ margin:var(--sp-5) 0; padding:var(--sp-3) 0; border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line); max-width:var(--medida); }
+  .olho p{ font-family:var(--serif); font-style:italic; font-size:var(--t-lg);
+    line-height:var(--lh-mid); margin:0; color:var(--ink); }
+  .olho .quem{ font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-faint); margin-top:var(--sp-2); display:block; }
+
+  /* ── NÚMEROS ── */
+  .numeros{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2); margin:var(--sp-4) 0; }
+  .numero{ background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:var(--sp-3); }
+  .numero .big{ font-family:var(--serif); font-size:26px; font-weight:700; color:var(--gold-deep);
+    line-height:1; letter-spacing:-.02em; }
+  .numero .lbl{ font-family:var(--sans); font-size:var(--t-sm); line-height:1.5;
+    color:var(--ink-soft); margin-top:var(--sp-1); }
+  .numero .lbl b{ color:var(--ink); }
+
+  /* ── NOTA (painel de apoio) ── */
+  .nota{ background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:var(--sp-3) var(--sp-3) calc(var(--sp-3) - 4px); margin:var(--sp-4) 0; }
+  .nota .r{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--gold-deep); }
+  .nota .texto{ margin-top:var(--sp-2); }
+  .lista{ list-style:none; padding:0; margin:var(--sp-2) 0 0; }
+  .lista li{ position:relative; padding-left:var(--sp-3); margin:var(--sp-2) 0;
+    font-family:var(--sans); font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  .lista li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px;
+    border-radius:50%; background:var(--gold); }
+  .lista li b{ color:var(--ink); }
+
+  /* ── HOJE: o bloco de ação, escuro, fim de seção ── */
+  .hoje{ background:var(--card-dark); color:oklch(0.955 0.03 85); border-radius:14px;
+    padding:var(--sp-3) var(--sp-3) calc(var(--sp-3) + 2px); margin:var(--sp-4) 0 0; }
+  .hoje .r{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--gold); }
+  .hoje p{ font-family:var(--serif); font-size:var(--t-base); line-height:1.62;
+    margin:var(--sp-2) 0 0; max-width:var(--medida); }
+  .hoje p + p{ margin-top:var(--sp-2); }
+  .hoje b{ color:oklch(0.90 0.09 82); }
+  .hoje a{ color:oklch(0.86 0.09 82); }
+
+  /* ── RECORTE (uma novidade) ── */
+  .recortes{ border-top:1px solid var(--line); }
+  .recorte{ padding:var(--sp-4) 0; border-bottom:1px solid var(--line-soft);
+    display:grid; grid-template-columns:2.4rem 1fr; gap:var(--sp-2); }
+  .recorte .ordem{ font-family:var(--serif); font-weight:700; font-size:17px; color:var(--gold);
+    line-height:1.35; }
+  .recorte h3{ font-family:var(--sans); font-weight:600; font-size:var(--t-md);
+    line-height:1.32; margin:0; letter-spacing:-.01em; max-width:34ch; }
+  .recorte .credito{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2); font-family:var(--sans); font-size:var(--t-xs); color:var(--ink-faint); }
+  /* inline-flex + line-height fixo: sem isso o emoji do selo estica a linha e desalinha o crédito */
+  .frescor{ display:inline-flex; align-items:center; line-height:1.45;
+    font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+    padding:3px 9px; border-radius:100px; white-space:nowrap; }
+  .frescor.hoje{ background:var(--gold-tint); color:var(--gold-deep); }
+  .frescor.antes{ border:1px solid var(--gold); color:var(--ink-soft); }
+  .recorte .texto{ margin-top:var(--sp-2); margin-bottom:0; }
+  .recorte .traduz{ margin:var(--sp-2) 0 0; }
+  .recorte .link{ margin-top:var(--sp-2); }
+  .recorte .link a{ font-family:var(--sans); font-size:var(--t-sm); font-weight:700;
+    text-decoration:none; border-bottom:2px solid var(--gold-tint); padding-bottom:1px; }
+  .recorte .link a:hover{ border-bottom-color:var(--gold); }
+
+  /* ── FONTES ── */
+  ol.src{ list-style:none; counter-reset:s; padding:0; margin:var(--sp-2) 0 0; }
+  ol.src li{ counter-increment:s; position:relative; padding-left:var(--sp-4);
+    margin:var(--sp-2) 0; font-family:var(--sans); font-size:var(--t-sm); line-height:1.6;
+    color:var(--ink-soft); }
+  ol.src li::before{ content:counter(s,decimal-leading-zero); position:absolute; left:0; top:0;
+    font-family:var(--serif); font-weight:700; color:var(--gold); }
+  ol.src b{ color:var(--ink); } ol.src a{ font-weight:600; }
+
+  /* ── assinatura ── */
+  .assinatura{ margin-top:var(--sp-6); padding-top:var(--sp-3); border-top:2px solid var(--gold);
+    text-align:center; font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-faint); line-height:1.9; }
+
+  /* ── telas pequenas: menos margem lateral, mesma hierarquia ── */
+  @media (max-width:520px){
+    :root{ --sp-6:60px; --sp-5:40px; }
+    .revista{ padding:var(--sp-3) 16px var(--sp-5); }
+    .recorte{ grid-template-columns:1.9rem 1fr; }
+    .capitular::first-letter{ font-size:2.7em; }
+  }
+
+  /* ── impressão / salvar como PDF pelo navegador ── */
+  @media print{
+    :root{ --paper:#fff; --surface:#fff; --panel:#faf7f0; --ink:#1a1a1a; --ink-soft:#3d3d3d;
+           --ink-faint:#5a5a5a; --line:#d8d2c4; --line-soft:#e8e4da; --card-dark:#2a2419; }
+    body{ font-size:11.5pt; }
+    .revista{ max-width:none; padding:0; }
+    .materia{ margin-top:28pt; break-inside:auto; }
+    .recorte,.nota,.hoje,.numero,.olho,.traduz{ break-inside:avoid; }
+    .sumario{ break-after:page; }
+    a{ text-decoration:none; }
+    .recorte .link a::after{ content:" (" attr(href) ")"; font-size:8pt; color:#5a5a5a; word-break:break-all; }
+  }
+
+  /* ══════════ COMPATIBILIDADE (edições 001-005) ══════════
+     Mapeia os nomes antigos para o sistema novo. Não use em edições novas. */
+  .wrap{ max-width:780px; margin:0 auto; padding:var(--sp-4) var(--sp-3) var(--sp-6); }
+  .eyebrow{ font-size:var(--t-xs); font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); }
+  h1{ font-family:var(--serif); font-weight:700; font-size:var(--t-xl); line-height:var(--lh-tight); margin:var(--sp-2) 0 var(--sp-1); }
+  .dateline{ font-size:var(--t-xs); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); }
+  .rule2{ height:4px; border-top:3px solid var(--gold); border-bottom:1px solid var(--gold); margin:var(--sp-2) 0 0; }
+  section{ scroll-margin-top:var(--sp-3); margin-top:var(--sp-6); }
+  .sechead{ display:flex; align-items:baseline; gap:var(--sp-2); margin-bottom:var(--sp-4); }
+  .sechead .n{ font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold); }
+  .sechead h2{ font-size:var(--t-xs); font-weight:700; letter-spacing:.18em; text-transform:uppercase; margin:0; }
+  .sechead .fill{ flex:1; height:1px; background:var(--line); align-self:center; }
+  .standfirst{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid); max-width:var(--medida); }
+  .standfirst b{ color:var(--gold-deep); }
+  .action{ margin-top:var(--sp-3); padding-top:var(--sp-2); border-top:1px solid var(--line); font-family:var(--sans); font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  .action b{ color:var(--ink); }
+  .fmt{ display:block; margin-top:var(--sp-1); font-size:var(--t-xs); letter-spacing:.06em; text-transform:uppercase; color:var(--gold-deep); }
+  .news{ border-top:1px solid var(--line); }
+  .item{ padding:var(--sp-4) 0; border-bottom:1px solid var(--line-soft); display:grid; grid-template-columns:2.4rem 1fr; gap:var(--sp-2); }
+  .item .num{ font-family:var(--serif); font-weight:700; color:var(--gold); font-size:17px; }
+  .item .h{ font-weight:600; font-size:var(--t-md); line-height:1.32; }
+  .item .sub{ margin-top:var(--sp-2); font-size:var(--t-xs); color:var(--ink-faint); display:flex; flex-wrap:wrap; gap:var(--sp-1) var(--sp-2); align-items:center; }
+  .fresh{ font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; padding:3px 9px; border-radius:100px; }
+  .fresh.hoje{ background:var(--gold-tint); color:var(--gold-deep); } .fresh.sem{ border:1px solid var(--gold); color:var(--ink-soft); }
+  .item .read{ margin-top:var(--sp-2); font-family:var(--serif); font-size:var(--t-base); line-height:var(--lh-read); color:var(--ink); max-width:var(--medida); }
+  .item .more{ margin-top:var(--sp-2); } .item .more a{ font-size:var(--t-sm); font-weight:700; text-decoration:none; border-bottom:2px solid var(--gold-tint); }
+  .panel{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:var(--sp-3); margin:var(--sp-4) 0; }
+  .panel .flag{ font-size:var(--t-xs); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  ul.clean{ list-style:none; padding:0; margin:var(--sp-2) 0 0; }
+  ul.clean li{ position:relative; padding-left:var(--sp-3); margin:var(--sp-2) 0; font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  ul.clean li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--gold); }
+  ul.clean li b{ color:var(--ink); }
+  .stat{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--sp-2); margin:var(--sp-4) 0; }
+  .stat .s{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:var(--sp-3); }
+  .stat .big{ font-family:var(--serif); font-size:26px; font-weight:700; color:var(--gold-deep); line-height:1; }
+  .stat .lbl{ font-size:var(--t-sm); line-height:1.5; color:var(--ink-soft); margin-top:var(--sp-1); }
+  .sop{ margin-top:var(--sp-4); background:var(--card-dark); color:oklch(0.955 0.03 85); border-radius:14px; padding:var(--sp-3); }
+  .sop .l{ font-size:var(--t-xs); font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+  .sop p{ margin:var(--sp-2) 0 0; font-family:var(--serif); font-size:var(--t-base); line-height:1.62; max-width:var(--medida); }
+  .sop b{ color:oklch(0.90 0.09 82); } .sop a{ color:oklch(0.86 0.09 82); }
+  .idea{ margin:var(--sp-4) 0; }
+  .idea .t{ font-size:var(--t-xs); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  .idea blockquote{ margin:var(--sp-2) 0 0; font-family:var(--serif); font-style:italic; font-size:var(--t-lg); line-height:var(--lh-mid); padding-left:var(--sp-3); position:relative; max-width:var(--medida); }
+  .idea blockquote::before{ content:"\201C"; position:absolute; left:-2px; top:-6px; font-size:30px; color:var(--gold); }
+  .idea .b{ font-size:15px; line-height:1.62; color:var(--ink-soft); margin-top:var(--sp-2); max-width:var(--medida); }
+  nav.toc{ display:flex; gap:var(--sp-1); overflow-x:auto; padding:var(--sp-2) 0; margin:var(--sp-3) 0 0; border-bottom:1px solid var(--line); }
+  nav.toc a{ flex:0 0 auto; font-size:var(--t-xs); font-weight:600; letter-spacing:.05em; text-transform:uppercase; text-decoration:none; color:var(--ink-soft); padding:6px 12px; border-radius:100px; border:1px solid var(--line); white-space:nowrap; }
+  nav.toc a:hover{ color:var(--gold-deep); border-color:var(--gold); }
+  .foot{ margin-top:var(--sp-6); padding-top:var(--sp-3); border-top:2px solid var(--gold); text-align:center; font-size:var(--t-xs); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); line-height:1.9; }
+</style>
+</head>
+<body>
+<div class="revista">
+<header class="capa">
+<div class="selo">🧠 Radar André Oliveira · Pulso diário</div>
+<h1>O robô ficou rápido, e o cliente continua na fila</h1>
+<p class="chamada">Um artigo publicado hoje no iMasters faz a pergunta que falta em muita proposta de automação. De que adianta escrever o orçamento dez vezes mais rápido, se ele espera três dias por uma assinatura? A resposta vira serviço.</p>
+<div class="dateline">Edição Nº 139 · quinta-feira, 24 de dezembro de 2026</div>
+<div class="fio"></div>
+</header>
+<div class="sumario"><div class="rot">Nesta edição</div><ol>
+<li><div><a href="#hoje">O que aconteceu hoje</a><div class="d">Por que acelerar cada setor pode não mudar nada para quem compra.</div></div></li>
+<li><div><a href="#novidades">As novidades do dia</a><div class="d">Sete recortes: a Meta e os sites, IA aberta mais barata, golpe no pagamento e um narrador de hóquei.</div></div></li>
+<li><div><a href="#territorio">Seu território: automação</a><div class="d">Um aplicativo de tarefas abriu duas portas para a IA. Uma delas só deixa entrar coisa.</div></div></li>
+<li><div><a href="#oportunidade">A oportunidade do dia</a><div class="d">A caça à fila: seguir um pedido com o relógio na mão, antes de vender robô.</div></div></li>
+<li><div><a href="#fontes">De onde veio cada informação</a><div class="d">Os links, e o que não deu para confirmar.</div></div></li>
+</ol></div>
+
+<section class="materia" id="hoje">
+<div class="titulo"><span class="n">01</span><h2>O que aconteceu hoje</h2><span class="fio"></span></div>
+<p class="abertura">O consultor Cezar Taurion publicou hoje um alerta curto: <b>“Automatizar o desperdício é industrializar a ineficiência.”</b></p>
+<p class="texto capitular">O <a href="https://imasters.com.br/inteligencia-artificial/agentes-de-ia-estamos-transformando-empresas-ou-industrializando-ineficiencias">artigo saiu no iMasters</a>, às 15h04. Ele descreve uma empresa com robôs em vendas, crédito, faturamento e atendimento. Cada setor comemora a própria velocidade. O cliente segue esperando vários dias.</p>
+<p class="texto">O tempo se perde na passagem de um setor para outro: aprovação em fila, informação que não bate, trabalho refeito. É a cozinha que faz o prato em cinco minutos, com um garçom só para o salão inteiro.</p>
+<p class="texto">Taurion propõe uma ordem. Primeiro, cortar o que não precisa existir. Depois, simplificar. Em seguida, usar automação comum, se ela bastar. Só então entra o robô de IA. O julgamento fica com gente.</p>
+<div class="traduz"><span class="r">Em português claro</span><p>“Agente de IA” é um robô: um programa que executa uma tarefa do início ao fim sozinho. “Teoria das restrições” é a ideia do funil: não adianta alargar a boca se o bico continua estreito.</p></div>
+<div class="olho"><p>“Antes de perguntar o que o robô pode fazer, pergunte onde o cliente está esperando.”</p><span class="quem">A frase para levar à reunião</span></div>
+<div class="hoje"><span class="r">O que isso significa para você</span><p>Você sabe montar robôs. Muita gente também vai saber. O que separa um do outro é <b>escolher o lugar certo para colocar o robô</b>.</p><p>Troque o número que você mostra ao cliente. Em vez de “economizamos duas horas por dia”, mostre quanto tempo passa entre o pedido e a entrega. A seção 04 ensina a medir.</p></div>
+</section>
+
+<section class="materia" id="novidades">
+<div class="titulo"><span class="n">02</span><h2>As novidades do dia</h2><span class="fio"></span></div>
+<p class="abertura">Sete recortes. Esta é a terceira edição de hoje, então aqui entra <b>só o que não saiu nas Nº 137 e 138</b>.</p>
+<div class="recortes">
+
+<article class="recorte"><div class="ordem">01</div><div>
+<h3>Funcionários da Meta anotaram: a IA tira visita dos sites</h3>
+<div class="credito"><span class="frescor hoje">🟢 hoje · 11h33</span><span>The Next Web</span></div>
+<p class="texto">As frases estão em um processo da revista Entrepreneur contra a Meta, dona do Instagram. Uma delas diz: “estamos nos beneficiando do conteúdo deles sem dividir os benefícios”. Num teste interno, só 0,24% das respostas da IA traziam link para fora.</p>
+<p class="texto">É a feira que oferece prova grátis da fruta do vizinho e não aponta a barraca. A Meta nega ter violado a lei, e o juiz ainda não decidiu. Foi a revista que escolheu os trechos.</p>
+<p class="texto">Para quem cuida de site de cliente, fica a lição: visita não pode ser o único número do relatório. Conte também contatos e vendas.</p>
+<div class="link"><a href="https://thenextweb.com/news/meta-ai-publishers-traffic-entrepreneur-court-filing">clique aqui para ler</a></div>
+</div></article>
+
+<article class="recorte"><div class="ordem">02</div><div>
+<h3>IA aberta já responde por boa parte do trabalho dos robôs, num serviço medido</h3>
+<div class="credito"><span class="frescor hoje">🟢 hoje · 15h18</span><span>iMasters, sobre reportagem da CIO.com</span></div>
+<p class="texto">Quase 63% do uso que passa pela central de IA da Vercel ia para motores abertos, em meados de outubro. Noventa dias antes, eram 51%. A consultoria Gartner diz que eles fazem as etapas de rotina por um quarto do preço do fechado mais barato.</p>
+<p class="texto">Mas há um porém na mesma matéria: “você vira o fornecedor”. É trocar o táxi por carro próprio. A corrida fica barata, e a oficina passa a ser sua. Rodar em casa só compensa com volume alto e equipe preparada.</p>
+<div class="traduz"><span class="r">Em português claro</span><p>Motor “de pesos abertos” é uma IA que qualquer um pode baixar e rodar por conta. O uso é medido em “tokens”, a unidade que as empresas de IA cobram, como o minuto na conta de telefone antiga.</p></div>
+<div class="link"><a href="https://imasters.com.br/tecnologia/modelos-de-ia-de-pesos-abertos-avancam-no-orcamento-corporativo-mostra">clique aqui para ler</a></div>
+</div></article>
+
+<article class="recorte"><div class="ordem">03</div><div>
+<h3>“Quase todo aplicativo vai ser grátis”, prevê um programador</h3>
+<div class="credito"><span class="frescor hoje">🟢 hoje · 14h56</span><span>Blog de Manton Reece, via Hacker News</span></div>
+<p class="texto">Reece imagina o custo de criar programas caindo para perto de zero. A maioria ficaria “boa o bastante”, com a mesma cara. O dinheiro iria para assinaturas e para o serviço em volta do programa, mais difícil de copiar.</p>
+<p class="texto">É opinião, não dado. Mas serve de bússola. Quando todo mundo tem forno, vende quem tem receita e entrega. Cobre pelo cuidado mensal, não só pela montagem.</p>
+<div class="traduz"><span class="r">Em português claro</span><p>O Hacker News é o mural onde programadores do mundo todo postam o que saiu. O horário acima é o da postagem lá.</p></div>
+<div class="link"><a href="https://www.manton.org/2026/12/24/the-app-store-and-the.html">clique aqui para ler</a></div>
+</div></article>
+
+<article class="recorte"><div class="ordem">04</div><div>
+<h3>Railway dá a cada robô programador uma cópia da loja para treinar</h3>
+<div class="credito"><span class="frescor hoje">🟢 ontem · 15h20</span><span>Product Hunt e site da Railway</span></div>
+<p class="texto">O Railway Express monta um ambiente temporário só com as peças que a tarefa usa. O robô constrói e testa ali, longe do sistema que está no ar. Você vê uma prévia antes de aprovar.</p>
+<p class="texto">É o provador da loja: experimenta, erra e troca sem ninguém ver. No exemplo da empresa, 20 minutos de máquina custam cerca de um centavo e meio de dólar. A IA é cobrada à parte.</p>
+<div class="traduz"><span class="r">Em português claro</span><p>A Railway é um serviço que coloca sistemas no ar. O Product Hunt é a vitrine onde produtos novos são lançados. A cópia nasce com o banco de dados vazio, sem os dados reais.</p></div>
+<div class="link"><a href="https://www.producthunt.com/products/railway-2">clique aqui para ler</a></div>
+</div></article>
+
+<article class="recorte"><div class="ordem">05</div><div>
+<h3>Golpe escondido rouba cartão em mais de 300 páginas de pagamento</h3>
+<div class="credito"><span class="frescor hoje">🟢 hoje · 15h29</span><span>iMasters, sobre relatório da Guardio Labs</span></div>
+<p class="texto">O código invasor espera o campo do cartão aparecer. Depois usa um canal de chamada de vídeo do navegador para agir, e por isso escapa de vigias comuns. Há casos em oito países.</p>
+<p class="texto">É o chupa-cabra do caixa eletrônico, só que dentro do site. Se você cuida de loja de cliente, abra a página de pagamento. Liste todo programa de terceiros que roda ali e tire o que ninguém reconhece.</p>
+<div class="link"><a href="https://imasters.com.br/back-end/skimmer-por-webrtc-atinge-mais-de-300-paginas-de-pagamento-incluindo-portais">clique aqui para ler</a></div>
+</div></article>
+
+<article class="recorte"><div class="ordem">06</div><div>
+<h3>Um pai criou um narrador de IA para o hóquei de mesa dos filhos</h3>
+<div class="credito"><span class="frescor hoje">🟢 hoje · 7h33</span><span>Blog de Simon Edwardsson, via Hacker News</span></div>
+<p class="texto">Ele pendurou um iPhone na luminária. O aplicativo segue o disco, narra o jogo e monta os melhores momentos. Na primeira contagem, deu 2 a 0 para o filho. O pai tinha ganhado de 3 a 2.</p>
+<p class="texto">O conserto teve muita regra simples, como esperar 0,4 segundo antes de decidir se foi gol. Também foi preciso ensinar o narrador a calar a boca. Seu robô de atendimento precisa da mesma aula: hora de falar e hora de esperar.</p>
+<div class="link"><a href="https://simedw.com/2026/12/23/tinyrink-ice-hockey/">clique aqui para ler</a></div>
+</div></article>
+
+<article class="recorte"><div class="ordem">07</div><div>
+<h3>Um aplicativo leva a imagem do drone ao vivo para várias redes de uma vez</h3>
+<div class="credito"><span class="frescor hoje">🟢 ontem · 15h16</span><span>Product Hunt</span></div>
+<p class="texto">O Stream My Drone usa o celular como ponte entre o drone da marca DJI e redes como YouTube, Instagram e TikTok. Dá para narrar pelo microfone. A página promete uso sem assinatura e sem marca d’água.</p>
+<p class="texto">Não é IA, mas é ferramenta de quem produz vídeo. Pense em imobiliária, evento e pousada: a visita guiada vira transmissão. Teste antes, porque só funciona com parte dos drones da marca.</p>
+<div class="link"><a href="https://www.producthunt.com/products/dji-live-bridge">clique aqui para ler</a></div>
+</div></article>
+</div>
+<p class="texto" style="margin-top:32px">Quatro números para quem só tem um minuto.</p>
+<div class="numeros"><div class="numero"><div class="big">0,24%</div><div class="lbl">das respostas da IA da Meta tinham <b>link para fora</b>, em um teste interno</div></div><div class="numero"><div class="big">63%</div><div class="lbl">do uso na central de IA da Vercel ia para <b>motores abertos</b>, em outubro</div></div><div class="numero"><div class="big">1/4</div><div class="lbl">do preço: o custo do motor aberto <b>na rotina</b>, segundo a Gartner</div></div><div class="numero"><div class="big">300+</div><div class="lbl">páginas de pagamento atingidas pelo <b>golpe do cartão</b></div></div></div>
+</section>
+
+<section class="materia" id="territorio">
+<div class="titulo"><span class="n">03</span><h2>Seu território: automação</h2><span class="fio"></span></div>
+<p class="abertura">O aplicativo de tarefas Things agora conversa com o ChatGPT e o Claude. O mais útil é o desenho: ele abriu <b>duas portas, com permissões diferentes</b>.</p>
+<p class="texto">A novidade é de terça, segundo o <a href="https://culturedcode.com/things/blog/">blog da Cultured Code</a>, dona do aplicativo. Hoje ela chegou ao noticiário brasileiro. Está em teste aberto a todos os usuários e vem desligada.</p>
+<p class="texto"><b>A porta do computador abre tudo.</b> No Mac, a IA lê suas listas, muda tarefas, marca como feitas e mexe nas configurações. O fabricante avisa: o que ela ler fica no histórico da conversa, guardado na empresa dona da IA.</p>
+<p class="texto"><b>A porta da nuvem quase só recebe.</b> Pelo celular, a IA cria tarefas e projetos. Ela pode ajustar o que criou naquela conversa. Mas não enxerga o que já estava lá.</p>
+<div class="traduz"><span class="r">Em português claro</span><p>A ligação usa o MCP, um padrão de encaixe, como a tomada de três pinos, que faz a IA conversar com as suas ferramentas. A porta da nuvem lembra a caixa de correio: qualquer carta entra, e o carteiro não lê as que estão dentro.</p></div>
+<p class="texto">Copie essa ideia. Um robô que anota pedidos no sistema de vendas não precisa ler a lista inteira de clientes. Se só escreve, um erro ou uma invasão expõe bem menos.</p>
+<p class="texto">Vai testar? Atualize o Things em todos os aparelhos antes de ligar a nuvem. Versões antigas param de sincronizar.</p>
+<div class="hoje"><span class="r">O que isso significa para você</span><p>Liste os robôs que você já montou. Ao lado de cada um, escreva <b>“só anota”</b> ou <b>“precisa ler”</b>. Se ele só anota e hoje lê tudo, feche a porta que sobra.</p><p>Isso completa o crachá e o mapa dos dados das edições passadas: menos chave na mão, menos dado na mochila.</p></div>
+</section>
+
+<section class="materia" id="oportunidade">
+<div class="titulo"><span class="n">04</span><h2>A oportunidade do dia</h2><span class="fio"></span></div>
+<p class="abertura">O movimento de hoje: <b>a caça à fila</b>. Você segue um pedido real do começo ao fim, com relógio, e mostra onde ele ficou parado.</p>
+<p class="texto">Funciona como rastrear uma encomenda. O caminhão roda poucas horas. O pacote passa dias no galpão. Comprar um caminhão mais veloz não resolve o galpão.</p>
+<p class="texto">As edições de hoje cedo trouxeram a vistoria e o mapa dos dados, para quem <b>já tem</b> robô. A caça à fila vem antes: serve para quem ainda vai comprar o primeiro, ou comprou e não viu diferença.</p>
+<div class="nota"><span class="r">O que anotar em cada etapa</span><ul class="lista"><li><b>Chegou quando?</b> Hora em que o pedido entrou na etapa.</li><li><b>Começou quando?</b> A diferença entre as duas é a fila.</li><li><b>Terminou quando?</b> Isso é o trabalho de verdade.</li><li><b>Esperou por quem?</b> Uma pessoa, um sistema, uma informação que faltava.</li><li><b>Precisa existir?</b> Se ninguém souber dizer por quê, é candidata a corte.</li></ul></div>
+<p class="texto"><b>O que você entrega.</b> Uma página com a linha do tempo, a maior espera pintada de vermelho e um conserto sugerido. Às vezes o conserto é um aviso automático no WhatsApp. Às vezes é deixar o vendedor aprovar desconto pequeno sem pedir.</p>
+<p class="texto"><b>Por que combina com você.</b> Atendimento, vendas e retorno ao cliente são justamente as passagens onde pedido costuma dormir. Você conhece os três lados do balcão.</p>
+<p class="texto"><b>O risco, dito com clareza.</b> A resposta pode ser “você não precisa de robô aqui”. Por isso, cobre pelo diagnóstico. E mostre etapas, não culpados, ou a equipe esconde a fila.</p>
+<div class="hoje"><span class="r">O primeiro passo, hoje, em uma tarde</span><p>Abra o WhatsApp e escolha <b>três vendas suas que já fecharam</b>. Anote a hora do primeiro contato, da proposta, da resposta e do pagamento. Circule o maior intervalo de cada uma.</p><p>Se o mesmo buraco aparecer nas três, você achou sua fila e sua primeira amostra. Se a ceia já está na mesa, feliz Natal: as conversas continuam lá na segunda.</p></div>
+</section>
+
+<section class="materia" id="fontes">
+<div class="titulo"><span class="n">05</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+<p class="abertura">Cada afirmação tem endereço, como o remetente no envelope. Horários de Brasília.</p>
+<ol class="src">
+<li><b>iMasters, Cezar Taurion</b> — “Agentes de IA: estamos transformando empresas ou industrializando ineficiências?” (24/12, 15h04; saiu antes no LinkedIn, em 10/12). <a href="https://imasters.com.br/inteligencia-artificial/agentes-de-ia-estamos-transformando-empresas-ou-industrializando-ineficiencias">abrir</a></li>
+<li><b>The Next Web</b> — “Meta staff warned its AI could cost publishers traffic, filing says” (24/12, 11h33). <a href="https://thenextweb.com/news/meta-ai-publishers-traffic-entrepreneur-court-filing">abrir</a></li>
+<li><b>iMasters</b> — “Modelos de IA de pesos abertos avançam no orçamento corporativo, mostra levantamento da LocalClaw.io” (24/12, 15h18). <a href="https://imasters.com.br/tecnologia/modelos-de-ia-de-pesos-abertos-avancam-no-orcamento-corporativo-mostra">abrir</a></li>
+<li><b>Manton Reece, via Hacker News</b> — “The App Store and the end of software scarcity” (no mural em 24/12, 14h56). <a href="https://www.manton.org/2026/12/24/the-app-store-and-the.html">abrir</a></li>
+<li><b>Product Hunt</b> — “Railway Express” (23/12, 15h20). <a href="https://www.producthunt.com/products/railway-2">abrir</a></li>
+<li><b>Railway</b> — lista de novidades, com o Express em 18/12. <a href="https://railway.com/changelog">abrir</a></li>
+<li><b>iMasters</b> — “Skimmer por WebRTC atinge mais de 300 páginas de pagamento” (24/12, 15h29). <a href="https://imasters.com.br/back-end/skimmer-por-webrtc-atinge-mais-de-300-paginas-de-pagamento-incluindo-portais">abrir</a></li>
+<li><b>Simon Edwardsson, via Hacker News</b> — “I built a live commentator for my kids’ table hockey game” (23/12; no mural em 24/12, 7h33). <a href="https://simedw.com/2026/12/23/tinyrink-ice-hockey/">abrir</a></li>
+<li><b>Product Hunt</b> — “Stream My Drone” (23/12, 15h16). <a href="https://www.producthunt.com/products/dji-live-bridge">abrir</a></li>
+<li><b>Cultured Code</b> — “Hi There MCP” (22/12). <a href="https://culturedcode.com/things/blog/">abrir</a></li>
+<li><b>9to5Mac</b> — “Things 3.26 lets ChatGPT and Claude manage your to-dos on Mac” (22/12), com o aviso sobre versões antigas. <a href="https://9to5mac.com/2026/12/22/things-3-26-chatgpt-claude-mcp/">abrir</a></li>
+<li><b>Ativo Virtual</b> — “Things abre integração com ChatGPT e Claude via MCP” (24/12, 12h16), visto só no título, pelo Google News.</li>
+<li><b>Edições Nº 135, 137 e 138 deste radar</b> — o crachá, a vistoria e o mapa dos dados.</li>
+</ol>
+<div class="traduz"><span class="r">O que não deu para confirmar — leia antes de usar</span><p><b>Artigo do iMasters:</b> é opinião. O autor não traz pesquisa, e os exemplos (dez vezes, três dias, duas horas) são ilustrações dele. Não use como estatística.<br><br>
+<b>Meta:</b> lemos a matéria, não o processo. A revista selecionou as frases, e as conversas completas não aparecem. O documento não prova quanta visita foi perdida.<br><br>
+<b>IA aberta:</b> os 63% valem só para um serviço, o da Vercel, e não para o mercado. Lemos o resumo do iMasters, não a CIO.com nem a Gartner. Este radar é escrito com o Claude, um motor fechado: leia o recorte sabendo disso.<br><br>
+<b>Golpe do cartão:</b> lemos parte do texto do iMasters e não achamos o relatório original. Não sabemos se há sites brasileiros na lista.<br><br>
+<b>Railway:</b> o custo por tarefa é exemplo da própria empresa. As páginas lidas não mostram o preço do plano.<br><br>
+<b>Stream My Drone:</b> a página não deixa claro o preço no celular. Nenhum produto desta edição foi testado por este radar.<br><br>
+<b>Ordem das edições:</b> esta é a terceira de hoje. O sinal da tarde repetiu boa parte da manhã, então alguns recortes são menores.<br><br>
+<b>Seções 03 e 04:</b> a regra “só anota ou precisa ler” e a caça à fila são sugestões deste radar. Não há dado de quanto clientes pagariam.</p></div>
+</section>
+
+<div class="assinatura">Radar André Oliveira · Nº 139 · quinta-feira, 24 de dezembro de 2026<br>Próxima edição: Pulso diário de sexta-feira, 25 de dezembro</div>
+</div>
+</body>
+</html>
