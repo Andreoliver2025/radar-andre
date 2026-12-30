@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Radar de Passagens Nº 053 · 2026-12-30</title>
+<style>
+  /* ============================================================
+     RADAR ANDRÉ OLIVEIRA — SISTEMA EDITORIAL "REVISTA"  v2
+     Princípios:
+     1. UMA escala tipográfica (não seis tamanhos avulsos)
+     2. Medida de leitura ~62 caracteres — a coluna estreita é o que faz parecer revista
+     3. Respiro em degraus: seção respira 4x mais que bloco
+     4. Serifa no texto longo, sans nos rótulos — o contraste é a linguagem de revista
+     5. Todo jargão tem tradução ao lado (.traduz), nunca solto
+     6. WCAG AA em todos os pares de cor, claro e escuro
+     ============================================================ */
+  :root{
+    /* — cor — */
+    --paper:oklch(0.977 0.008 85); --surface:oklch(0.993 0.006 85); --panel:oklch(0.958 0.013 80);
+    --ink:oklch(0.235 0.012 68); --ink-soft:oklch(0.435 0.015 68); --ink-faint:oklch(0.545 0.014 70);
+    --gold:oklch(0.68 0.086 67); --gold-deep:oklch(0.515 0.09 60); --gold-tint:oklch(0.947 0.03 82);
+    --line:oklch(0.875 0.015 78); --line-soft:oklch(0.925 0.01 78);
+    --card-dark:oklch(0.235 0.02 62); --amber:oklch(0.62 0.13 62);
+    --shadow:0 8px 30px oklch(0.55 0.05 65 / 0.10);
+
+    /* — tipografia — */
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    --t-xs:12px; --t-sm:13.5px; --t-base:17px; --t-md:19px;
+    --t-lg:clamp(20px,4.4vw,24px); --t-xl:clamp(28px,7.4vw,42px);
+    --lh-tight:1.22; --lh-mid:1.45; --lh-read:1.72;
+
+    /* — espaço (degraus, não valores avulsos) — */
+    --sp-1:6px; --sp-2:12px; --sp-3:20px; --sp-4:32px; --sp-5:52px; --sp-6:84px;
+
+    /* — medida de leitura — */
+    --medida:62ch;
+  }
+  @media (prefers-color-scheme:dark){ :root{
+    --paper:oklch(0.185 0.014 65); --surface:oklch(0.235 0.016 65); --panel:oklch(0.262 0.017 64);
+    --ink:oklch(0.945 0.012 82); --ink-soft:oklch(0.80 0.015 80); --ink-faint:oklch(0.685 0.015 78);
+    --gold:oklch(0.79 0.088 72); --gold-deep:oklch(0.845 0.085 76); --gold-tint:oklch(0.295 0.032 66);
+    --line:oklch(0.345 0.02 66); --line-soft:oklch(0.285 0.016 66);
+    --card-dark:oklch(0.145 0.016 60); --amber:oklch(0.82 0.11 75);
+    --shadow:0 8px 30px oklch(0 0 0 / 0.45);
+  }}
+  :root[data-theme="light"]{ --paper:oklch(0.977 0.008 85); --surface:oklch(0.993 0.006 85); --panel:oklch(0.958 0.013 80); --ink:oklch(0.235 0.012 68); --ink-soft:oklch(0.435 0.015 68); --ink-faint:oklch(0.545 0.014 70); --gold:oklch(0.68 0.086 67); --gold-deep:oklch(0.515 0.09 60); --gold-tint:oklch(0.947 0.03 82); --line:oklch(0.875 0.015 78); --line-soft:oklch(0.925 0.01 78); --card-dark:oklch(0.235 0.02 62); --amber:oklch(0.62 0.13 62); }
+  :root[data-theme="dark"]{ --paper:oklch(0.185 0.014 65); --surface:oklch(0.235 0.016 65); --panel:oklch(0.262 0.017 64); --ink:oklch(0.945 0.012 82); --ink-soft:oklch(0.80 0.015 80); --ink-faint:oklch(0.685 0.015 78); --gold:oklch(0.79 0.088 72); --gold-deep:oklch(0.845 0.085 76); --gold-tint:oklch(0.295 0.032 66); --line:oklch(0.345 0.02 66); --line-soft:oklch(0.285 0.016 66); --card-dark:oklch(0.145 0.016 60); --amber:oklch(0.82 0.11 75); }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+        font-family:var(--sans); font-size:var(--t-base); line-height:var(--lh-read); }
+  ::selection{ background:var(--gold-tint); color:var(--ink); }
+  a{ color:var(--gold-deep); text-underline-offset:3px; }
+  a:focus-visible,[tabindex]:focus-visible{ outline:2px solid var(--gold-deep); outline-offset:3px; border-radius:3px; }
+
+  /* ── container ── */
+  .revista{ max-width:780px; margin:0 auto; padding:var(--sp-4) var(--sp-3) var(--sp-6); }
+  /* medida de leitura: a coluna de texto é estreita mesmo quando a página é larga */
+  .medida{ max-width:var(--medida); }
+
+  /* ══════════ CAPA ══════════ */
+  .capa{ padding:var(--sp-3) 0 var(--sp-4); }
+  .capa .selo{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); }
+  .capa h1{ font-family:var(--serif); font-weight:700; font-size:var(--t-xl);
+    line-height:var(--lh-tight); letter-spacing:-.015em; margin:var(--sp-2) 0 0; max-width:20ch; }
+  .capa .chamada{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid);
+    color:var(--ink-soft); margin:var(--sp-3) 0 0; max-width:46ch; }
+  .capa .dateline{ font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.12em;
+    text-transform:uppercase; color:var(--ink-faint); margin-top:var(--sp-4); }
+  .capa .fio{ height:4px; border-top:3px solid var(--gold); border-bottom:1px solid var(--gold);
+    margin-top:var(--sp-2); }
+
+  /* ══════════ SUMÁRIO ══════════ */
+  .sumario{ margin-top:var(--sp-5); }
+  .sumario .rot{ font-size:var(--t-xs); font-weight:700; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--ink-faint); }
+  .sumario ol{ list-style:none; counter-reset:sm; padding:0; margin:var(--sp-3) 0 0;
+    border-top:1px solid var(--line); }
+  .sumario li{ counter-increment:sm; border-bottom:1px solid var(--line-soft);
+    display:grid; grid-template-columns:2.6rem 1fr; gap:var(--sp-2); padding:var(--sp-2) 0; }
+  .sumario li::before{ content:counter(sm,decimal-leading-zero); font-family:var(--serif);
+    font-weight:700; font-size:15px; color:var(--gold); line-height:1.6; }
+  .sumario a{ font-family:var(--sans); font-weight:600; font-size:15px; line-height:1.4;
+    text-decoration:none; color:var(--ink); display:block; }
+  .sumario a:hover{ color:var(--gold-deep); }
+  .sumario .d{ grid-column:2; font-size:var(--t-sm); color:var(--ink-faint); line-height:1.5; margin-top:2px; }
+
+  /* ══════════ MATÉRIA (seção) ══════════ */
+  .materia{ margin-top:var(--sp-6); scroll-margin-top:var(--sp-3); }
+  .materia > .titulo{ display:flex; align-items:baseline; gap:var(--sp-2); margin-bottom:var(--sp-4); }
+  .materia > .titulo .n{ font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold); }
+  .materia > .titulo h2{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.18em; text-transform:uppercase; margin:0; color:var(--ink); }
+  .materia > .titulo .fio{ flex:1; height:1px; background:var(--line); align-self:center; }
+
+  /* ── texto corrido ── */
+  .abertura{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid);
+    max-width:var(--medida); margin:0 0 var(--sp-3); }
+  .abertura b{ color:var(--gold-deep); font-weight:700; }
+  .texto{ font-family:var(--serif); font-size:var(--t-base); line-height:var(--lh-read);
+    max-width:var(--medida); margin:0 0 var(--sp-3); color:var(--ink); }
+  .texto:last-child{ margin-bottom:0; }
+  .texto b{ font-weight:700; }
+  /* capitular discreta: abre a matéria principal como revista */
+  .capitular::first-letter{ font-family:var(--serif); font-weight:700; float:left;
+    font-size:3.1em; line-height:.84; padding:6px 10px 0 0; color:var(--gold-deep); }
+
+  /* ── TRADUZ: o dispositivo central da linguagem não-técnica ──
+     Nunca deixe um termo técnico sozinho. Traduza ao lado, sem apagar a fonte. */
+  .traduz{ max-width:var(--medida); margin:var(--sp-3) 0; padding:var(--sp-2) var(--sp-3);
+    background:var(--gold-tint); border-radius:10px; border-left:3px solid var(--gold); }
+  .traduz .r{ display:block; font-family:var(--sans); font-size:var(--t-xs); font-weight:700;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); margin-bottom:var(--sp-1); }
+  .traduz p{ font-family:var(--sans); font-size:15px; line-height:1.6; margin:0; color:var(--ink); }
+
+  /* ── OLHO: frase solta que dá pausa e permite ler só os destaques ── */
+  .olho{ margin:var(--sp-5) 0; padding:var(--sp-3) 0; border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line); max-width:var(--medida); }
+  .olho p{ font-family:var(--serif); font-style:italic; font-size:var(--t-lg);
+    line-height:var(--lh-mid); margin:0; color:var(--ink); }
+  .olho .quem{ font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-faint); margin-top:var(--sp-2); display:block; }
+
+  /* ── NÚMEROS ── */
+  .numeros{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:var(--sp-2); margin:var(--sp-4) 0; }
+  .numero{ background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:var(--sp-3); }
+  .numero .big{ font-family:var(--serif); font-size:26px; font-weight:700; color:var(--gold-deep);
+    line-height:1; letter-spacing:-.02em; }
+  .numero .lbl{ font-family:var(--sans); font-size:var(--t-sm); line-height:1.5;
+    color:var(--ink-soft); margin-top:var(--sp-1); }
+  .numero .lbl b{ color:var(--ink); }
+
+  /* ── NOTA (painel de apoio) ── */
+  .nota{ background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:var(--sp-3) var(--sp-3) calc(var(--sp-3) - 4px); margin:var(--sp-4) 0; }
+  .nota .r{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--gold-deep); }
+  .nota .texto{ margin-top:var(--sp-2); }
+  .lista{ list-style:none; padding:0; margin:var(--sp-2) 0 0; }
+  .lista li{ position:relative; padding-left:var(--sp-3); margin:var(--sp-2) 0;
+    font-family:var(--sans); font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  .lista li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px;
+    border-radius:50%; background:var(--gold); }
+  .lista li b{ color:var(--ink); }
+
+  /* ── HOJE: o bloco de ação, escuro, fim de seção ── */
+  .hoje{ background:var(--card-dark); color:oklch(0.955 0.03 85); border-radius:14px;
+    padding:var(--sp-3) var(--sp-3) calc(var(--sp-3) + 2px); margin:var(--sp-4) 0 0; }
+  .hoje .r{ font-family:var(--sans); font-size:var(--t-xs); font-weight:700; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--gold); }
+  .hoje p{ font-family:var(--serif); font-size:var(--t-base); line-height:1.62;
+    margin:var(--sp-2) 0 0; max-width:var(--medida); }
+  .hoje p + p{ margin-top:var(--sp-2); }
+  .hoje b{ color:oklch(0.90 0.09 82); }
+  .hoje a{ color:oklch(0.86 0.09 82); }
+
+  /* ── RECORTE (uma novidade) ── */
+  .recortes{ border-top:1px solid var(--line); }
+  .recorte{ padding:var(--sp-4) 0; border-bottom:1px solid var(--line-soft);
+    display:grid; grid-template-columns:2.4rem 1fr; gap:var(--sp-2); }
+  .recorte .ordem{ font-family:var(--serif); font-weight:700; font-size:17px; color:var(--gold);
+    line-height:1.35; }
+  .recorte h3{ font-family:var(--sans); font-weight:600; font-size:var(--t-md);
+    line-height:1.32; margin:0; letter-spacing:-.01em; max-width:34ch; }
+  .recorte .credito{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-1) var(--sp-2);
+    margin-top:var(--sp-2); font-family:var(--sans); font-size:var(--t-xs); color:var(--ink-faint); }
+  /* inline-flex + line-height fixo: sem isso o emoji do selo estica a linha e desalinha o crédito */
+  .frescor{ display:inline-flex; align-items:center; line-height:1.45;
+    font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+    padding:3px 9px; border-radius:100px; white-space:nowrap; }
+  .frescor.hoje{ background:var(--gold-tint); color:var(--gold-deep); }
+  .frescor.antes{ border:1px solid var(--gold); color:var(--ink-soft); }
+  .recorte .texto{ margin-top:var(--sp-2); margin-bottom:0; }
+  .recorte .traduz{ margin:var(--sp-2) 0 0; }
+  .recorte .link{ margin-top:var(--sp-2); }
+  .recorte .link a{ font-family:var(--sans); font-size:var(--t-sm); font-weight:700;
+    text-decoration:none; border-bottom:2px solid var(--gold-tint); padding-bottom:1px; }
+  .recorte .link a:hover{ border-bottom-color:var(--gold); }
+
+  /* ── FONTES ── */
+  ol.src{ list-style:none; counter-reset:s; padding:0; margin:var(--sp-2) 0 0; }
+  ol.src li{ counter-increment:s; position:relative; padding-left:var(--sp-4);
+    margin:var(--sp-2) 0; font-family:var(--sans); font-size:var(--t-sm); line-height:1.6;
+    color:var(--ink-soft); }
+  ol.src li::before{ content:counter(s,decimal-leading-zero); position:absolute; left:0; top:0;
+    font-family:var(--serif); font-weight:700; color:var(--gold); }
+  ol.src b{ color:var(--ink); } ol.src a{ font-weight:600; }
+
+  /* ── assinatura ── */
+  .assinatura{ margin-top:var(--sp-6); padding-top:var(--sp-3); border-top:2px solid var(--gold);
+    text-align:center; font-family:var(--sans); font-size:var(--t-xs); letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-faint); line-height:1.9; }
+
+  /* ── telas pequenas: menos margem lateral, mesma hierarquia ── */
+  @media (max-width:520px){
+    :root{ --sp-6:60px; --sp-5:40px; }
+    .revista{ padding:var(--sp-3) 16px var(--sp-5); }
+    .recorte{ grid-template-columns:1.9rem 1fr; }
+    .capitular::first-letter{ font-size:2.7em; }
+  }
+
+  /* ── impressão / salvar como PDF pelo navegador ── */
+  @media print{
+    :root{ --paper:#fff; --surface:#fff; --panel:#faf7f0; --ink:#1a1a1a; --ink-soft:#3d3d3d;
+           --ink-faint:#5a5a5a; --line:#d8d2c4; --line-soft:#e8e4da; --card-dark:#2a2419; }
+    body{ font-size:11.5pt; }
+    .revista{ max-width:none; padding:0; }
+    .materia{ margin-top:28pt; break-inside:auto; }
+    .recorte,.nota,.hoje,.numero,.olho,.traduz{ break-inside:avoid; }
+    .sumario{ break-after:page; }
+    a{ text-decoration:none; }
+    .recorte .link a::after{ content:" (" attr(href) ")"; font-size:8pt; color:#5a5a5a; word-break:break-all; }
+  }
+
+  /* ══════════ COMPATIBILIDADE (edições 001-005) ══════════
+     Mapeia os nomes antigos para o sistema novo. Não use em edições novas. */
+  .wrap{ max-width:780px; margin:0 auto; padding:var(--sp-4) var(--sp-3) var(--sp-6); }
+  .eyebrow{ font-size:var(--t-xs); font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); }
+  h1{ font-family:var(--serif); font-weight:700; font-size:var(--t-xl); line-height:var(--lh-tight); margin:var(--sp-2) 0 var(--sp-1); }
+  .dateline{ font-size:var(--t-xs); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); }
+  .rule2{ height:4px; border-top:3px solid var(--gold); border-bottom:1px solid var(--gold); margin:var(--sp-2) 0 0; }
+  section{ scroll-margin-top:var(--sp-3); margin-top:var(--sp-6); }
+  .sechead{ display:flex; align-items:baseline; gap:var(--sp-2); margin-bottom:var(--sp-4); }
+  .sechead .n{ font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold); }
+  .sechead h2{ font-size:var(--t-xs); font-weight:700; letter-spacing:.18em; text-transform:uppercase; margin:0; }
+  .sechead .fill{ flex:1; height:1px; background:var(--line); align-self:center; }
+  .standfirst{ font-family:var(--serif); font-size:var(--t-lg); line-height:var(--lh-mid); max-width:var(--medida); }
+  .standfirst b{ color:var(--gold-deep); }
+  .action{ margin-top:var(--sp-3); padding-top:var(--sp-2); border-top:1px solid var(--line); font-family:var(--sans); font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  .action b{ color:var(--ink); }
+  .fmt{ display:block; margin-top:var(--sp-1); font-size:var(--t-xs); letter-spacing:.06em; text-transform:uppercase; color:var(--gold-deep); }
+  .news{ border-top:1px solid var(--line); }
+  .item{ padding:var(--sp-4) 0; border-bottom:1px solid var(--line-soft); display:grid; grid-template-columns:2.4rem 1fr; gap:var(--sp-2); }
+  .item .num{ font-family:var(--serif); font-weight:700; color:var(--gold); font-size:17px; }
+  .item .h{ font-weight:600; font-size:var(--t-md); line-height:1.32; }
+  .item .sub{ margin-top:var(--sp-2); font-size:var(--t-xs); color:var(--ink-faint); display:flex; flex-wrap:wrap; gap:var(--sp-1) var(--sp-2); align-items:center; }
+  .fresh{ font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; padding:3px 9px; border-radius:100px; }
+  .fresh.hoje{ background:var(--gold-tint); color:var(--gold-deep); } .fresh.sem{ border:1px solid var(--gold); color:var(--ink-soft); }
+  .item .read{ margin-top:var(--sp-2); font-family:var(--serif); font-size:var(--t-base); line-height:var(--lh-read); color:var(--ink); max-width:var(--medida); }
+  .item .more{ margin-top:var(--sp-2); } .item .more a{ font-size:var(--t-sm); font-weight:700; text-decoration:none; border-bottom:2px solid var(--gold-tint); }
+  .panel{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:var(--sp-3); margin:var(--sp-4) 0; }
+  .panel .flag{ font-size:var(--t-xs); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  ul.clean{ list-style:none; padding:0; margin:var(--sp-2) 0 0; }
+  ul.clean li{ position:relative; padding-left:var(--sp-3); margin:var(--sp-2) 0; font-size:15px; line-height:1.62; color:var(--ink-soft); max-width:var(--medida); }
+  ul.clean li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--gold); }
+  ul.clean li b{ color:var(--ink); }
+  .stat{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--sp-2); margin:var(--sp-4) 0; }
+  .stat .s{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:var(--sp-3); }
+  .stat .big{ font-family:var(--serif); font-size:26px; font-weight:700; color:var(--gold-deep); line-height:1; }
+  .stat .lbl{ font-size:var(--t-sm); line-height:1.5; color:var(--ink-soft); margin-top:var(--sp-1); }
+  .sop{ margin-top:var(--sp-4); background:var(--card-dark); color:oklch(0.955 0.03 85); border-radius:14px; padding:var(--sp-3); }
+  .sop .l{ font-size:var(--t-xs); font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+  .sop p{ margin:var(--sp-2) 0 0; font-family:var(--serif); font-size:var(--t-base); line-height:1.62; max-width:var(--medida); }
+  .sop b{ color:oklch(0.90 0.09 82); } .sop a{ color:oklch(0.86 0.09 82); }
+  .idea{ margin:var(--sp-4) 0; }
+  .idea .t{ font-size:var(--t-xs); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  .idea blockquote{ margin:var(--sp-2) 0 0; font-family:var(--serif); font-style:italic; font-size:var(--t-lg); line-height:var(--lh-mid); padding-left:var(--sp-3); position:relative; max-width:var(--medida); }
+  .idea blockquote::before{ content:"\201C"; position:absolute; left:-2px; top:-6px; font-size:30px; color:var(--gold); }
+  .idea .b{ font-size:15px; line-height:1.62; color:var(--ink-soft); margin-top:var(--sp-2); max-width:var(--medida); }
+  nav.toc{ display:flex; gap:var(--sp-1); overflow-x:auto; padding:var(--sp-2) 0; margin:var(--sp-3) 0 0; border-bottom:1px solid var(--line); }
+  nav.toc a{ flex:0 0 auto; font-size:var(--t-xs); font-weight:600; letter-spacing:.05em; text-transform:uppercase; text-decoration:none; color:var(--ink-soft); padding:6px 12px; border-radius:100px; border:1px solid var(--line); white-space:nowrap; }
+  nav.toc a:hover{ color:var(--gold-deep); border-color:var(--gold); }
+  .foot{ margin-top:var(--sp-6); padding-top:var(--sp-3); border-top:2px solid var(--gold); text-align:center; font-size:var(--t-xs); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); line-height:1.9; }
+</style>
+</head>
+<body>
+<div class="revista">
+<header class="capa">
+<div class="selo">✈️ Radar de Passagens · Edição de quarta-feira</div>
+<h1>Salvador ida e volta, em voo direto, por R$ 667: 42% abaixo do preço normal</h1>
+<p class="chamada">A viagem é de 15 a 19 de março, pela LATAM, e economiza R$ 485 por pessoa. Não há prazo: é o preço do dia. Para a Páscoa, a pista é Madri por 16 mil Avios; e o bônus de 80% da Smiles acaba hoje, às 23h59. <a href="https://www.google.com/travel/flights?q=Flights%20from%20FOR%20to%20SSA%20on%202027-03-15%20through%202027-03-19&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">Abrir o voo de Salvador</a>.</p>
+<div class="dateline">Edição Nº 053 · quarta-feira, 30 de dezembro de 2026 · saindo de Fortaleza</div>
+<div class="fio"></div>
+</header>
+<div class="numeros"><div class="numero"><div class="big">R$ 797</div><div class="lbl"><b>Maior economia por passagem</b>: Fortaleza → Madri, só ida, 15/03, por R$ 1.939. O normal é R$ 2.736.</div></div><div class="numero"><div class="big">R$ 2,75</div><div class="lbl"><b>Menor custo por mil pontos do dia</b>: 10 mil pontos Azul ao abrir conta na Nomad, com custo de câmbio estimado.</div></div><div class="numero"><div class="big">Hoje, 23h59</div><div class="lbl"><b>Prazo mais curto</b>: bônus de até 80% da Livelo para a Smiles.</div></div><div class="numero"><div class="big">11 de 16</div><div class="lbl"><b>Ofertas conferidas hoje e com vantagem provada.</b> As outras 5 são 👀: ou o desconto é pequeno, ou falta um dado.</div></div></div>
+<div class="sumario"><span class="rot">Nesta edição</span><ol><li><a href="#semana-santa">Semana Santa 2027</a><div class="d">Barcelona parada em R$ 5.085. A pista do dia é Madri por 16 mil Avios.</div></li><li><a href="#carnaval">Carnaval 2027</a><div class="d">Foz e Beto Carrero subiram. Não é dia de comprar.</div></li><li><a href="#melhor">A melhor da edição</a><div class="d">Salvador ida e volta, voo direto, por R$ 667.</div></li><li><a href="#dinheiro">Saindo de Fortaleza, em dinheiro</a><div class="d">Brasília 44% abaixo do normal e São Paulo por R$ 505.</div></li><li><a href="#milhas">Com milhas: onde a milha rende</a><div class="d">Paris pela Smiles rende quase três vezes o custo da milha.</div></li><li><a href="#bonus">Bônus, compra de pontos e clubes</a><div class="d">Smiles com 80% até hoje, 23h59. Brindes da Azul até amanhã.</div></li><li><a href="#estadias">Estadias e pacotes</a><div class="d">Nada com conta fechada; uma referência de hotel em Salvador.</div></li><li><a href="#internacional">Garimpo internacional</a><div class="d">Nada passou no filtro. A armadilha da ida barata para o Porto.</div></li><li><a href="#regua">A régua de Fortaleza</a><div class="d">22 rotas medidas e as 13 vigias da família.</div></li><li><a href="#calendario">Calendário: o que vence quando</a><div class="d">O que acaba hoje, amanhã e em janeiro.</div></li><li><a href="#fontes">De onde veio cada informação</a><div class="d">Fontes e o que não deu para confirmar.</div></li></ol></div>
+<section class="materia" id="semana-santa">
+<div class="titulo"><span class="n">00</span><h2>Semana Santa 2027: a viagem da família</h2><span class="fio"></span></div>
+<p class="abertura">Barcelona ficou parada desde segunda. A novidade é outra: a Iberia voltou a mostrar Fortaleza → Madri por 16 mil Avios, o preço mais baixo da tabela dela.</p>
+<p class="texto">Lisboa, a porta alternativa para Barcelona, caiu R$ 210 por pessoa no voo direto da LATAM. Madri caiu R$ 61. Nenhuma das datas chegou à meta da casa.</p>
+<div class="numeros"><div class="numero"><div class="big">R$ 5.085</div><div class="lbl"><b>Barcelona 18–28/03</b> (Gol + KLM, 2 paradas): R$ 20.340 os quatro. Parado: subiu R$ 1. Meta R$ 4.100.</div></div><div class="numero"><div class="big">R$ 3.989</div><div class="lbl"><b>Barcelona 22/03–02/04</b> (TAP, 1 parada): R$ 15.956 os quatro. Parado: caiu R$ 2. Meta R$ 3.400.</div></div><div class="numero"><div class="big">R$ 4.341</div><div class="lbl"><b>Lisboa 18–28/03</b> (LATAM direto): R$ 17.364 os quatro. <b>Caiu R$ 210.</b> Meta R$ 4.000.</div></div><div class="numero"><div class="big">R$ 4.977</div><div class="lbl"><b>Madri 18–28/03</b> (TAP, 1 parada): R$ 19.908 os quatro. Caiu R$ 61. Direto da Iberia: R$ 5.219. Meta R$ 3.800.</div></div></div>
+<div class="recortes"><article class="recorte"><div class="ordem">01</div><div><h3>Fortaleza → Madri direto por 16 mil Avios + taxas, por trecho</h3><div class="credito"><span class="frescor antes">👀 De olho</span><span>sem prazo informado</span><span>sai de FOR</span><span>Passageiro de Primeira, 29/12</span></div><p class="texto">Econômica, em voo da Iberia. A matéria não deixou ler as datas, e a Semana Santa costuma ser alta temporada. Em julho, o Melhores Destinos já tinha visto esse preço <a href="https://www.melhoresdestinos.com.br/milhas/voos-for-mad-iberia-jul26">para viagens de março a maio de 2027</a>.</p><div class="traduz"><span class="r">A conta</span><p><b>Se houver lugar pelo preço de baixa</b>, ida e volta custam 32 mil Avios, ou 64 mil pontos Esfera. A R$ 31,50 por mil pontos, a melhor compra que registramos, são R$ 2.016. Some cerca de R$ 892 de taxas, valor que apuramos em setembro. Total: <b>R$ 2.908 por pessoa, R$ 11.632 os quatro</b>. O mesmo voo direto custa hoje R$ 5.219 por pessoa. Na tabela de alta (19.500 por trecho), seriam R$ 3.349 por pessoa e R$ 13.396 os quatro. A conta fica pendente até achar os lugares.</p></div><div class="traduz"><span class="r">Como pegar</span><p>1) No site da Iberia, busque Fortaleza → Madri com Avios, 4 passageiros, ida 18/03 e volta 28/03. 2) Teste também 22/03 e 02/04. 3) Só depois de ver os quatro lugares na tela, transfira da Esfera: são de 256 mil a 312 mil pontos para a família, e a transferência não tem volta. 4) Pesquise o trecho Madri–Barcelona, que fica por fora.</p></div><div class="link"><a href="https://passageirodeprimeira.com/voe-de-fortaleza-para-madri-a-partir-de-16-mil-avios-iberia-club-taxas/">abrir a matéria</a> · <a href="https://www.google.com/travel/flights?q=Flights%20from%20FOR%20to%20MAD%20on%202027-03-18%20through%202027-03-28&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">ver o preço em dinheiro</a></div></div></article>
+<article class="recorte"><div class="ordem">02</div><div><h3>Barcelona de 22/03 a 02/04: R$ 3.989 por pessoa, R$ 15.956 os quatro</h3><div class="credito"><span class="frescor antes">👀 De olho</span><span>sem prazo (preço do dia)</span><span>sai de FOR</span><span>Google Flights, 30/12 às 07h03</span></div><p class="texto">TAP, com 1 parada. Continua sendo a data mais barata da Páscoa, mas toma mais dias de escola e trabalho. Voltando no domingo 04/04, sai por R$ 4.026 por pessoa, R$ 16.104 os quatro.</p><div class="traduz"><span class="r">A conta</span><p>O Google chama o preço de normal, então não é liquidação. São R$ 1.096 a menos por pessoa que 18–28/03, ou <b>R$ 4.384 para os quatro</b>. Está R$ 59 acima do menor já visto (R$ 3.930, em 09/11) e R$ 589 acima da meta. Pagamento em dinheiro, no cartão; o parcelamento depende de onde você compra.</p></div><div class="traduz"><span class="r">Como pegar</span><p>1) Confirme se a família pode ficar fora até 02/04. 2) Se puder, use R$ 3.930 como gatilho de compra. 3) Se a data original for inegociável, o gatilho segue em R$ 4.100.</p></div><div class="link"><a href="https://www.google.com/travel/flights?q=Flights%20from%20FOR%20to%20BCN%20on%202027-03-22%20through%202027-04-02&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir 22/03–02/04</a> · <a href="https://www.google.com/travel/flights?q=Flights%20from%20FOR%20to%20BCN%20on%202027-03-22%20through%202027-04-04&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir 22/03–04/04</a> · <a href="https://www.google.com/travel/flights?q=Flights%20from%20FOR%20to%20BCN%20on%202027-03-18%20through%202027-03-28&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir 18–28/03</a></div></div></article></div>
+<div class="traduz"><span class="r">Em português claro</span><p><b>Avios</b> são os pontos da Iberia. Cada 2 mil pontos Esfera viram mil Avios. <b>Tabela de baixa e de alta</b> é como diária de pousada: o mesmo quarto custa mais no feriado.</p></div>
+<p class="texto"><b>Esfera → Iberia:</b> nenhum bônus aberto. O último foi de 25%, em 22/09, há 99 dias. Uma novidade ajuda pouco, mas vale saber: <a href="https://passageirodeprimeira.com/iberia-club-e-finnair-plus-liberam-transferencias-diretas-de-avios-entre-os-programas/">Iberia e Finnair agora trocam Avios entre si</a>, um por um e sem taxa.</p>
+<p class="texto"><b>Lisboa com milhas LATAM:</b> <a href="https://passageirodeprimeira.com/voe-de-fortaleza-para-lisboa-a-partir-de-69-mil-milhas-latam-pass-taxas/">a partir de 69.002 milhas + taxas</a> o trecho, sem datas legíveis. Sem a data, não há conta. <b>Cancún:</b> o Google não abriu a data. E a <a href="https://pontospravoar.com/taxa-entrada-mexico/">taxa de entrada no México</a> sobe em 1º de janeiro para cerca de R$ 330 por pessoa, R$ 1.318 os quatro. Costuma já vir na passagem.</p>
+<p class="texto"><b>Cruzeiro:</b> o cupom de 20% da MSC acabou na segunda, e não achamos outro. Das datas de olho da casa, resta <b>fevereiro de 2027</b>: comprar o passe de esqui pela internet e conferir a neve. É decisão do projeto, não promoção. O prazo da casa para emitir os quatro lugares, meados de outubro, já passou.</p>
+<div class="hoje"><span class="r">O passo desta semana para a Semana Santa</span><p>Gastar dez minutos no site da Iberia procurando quatro lugares com Avios, em 18/03 e 28/03. É a única pista de hoje que pode cortar mais de R$ 7 mil da viagem dos quatro.</p></div>
+</section>
+<section class="materia" id="carnaval">
+<div class="titulo"><span class="n">0B</span><h2>Carnaval 2027: Foz e Beto Carrero</h2><span class="fio"></span></div>
+<p class="abertura">Os dois destinos encareceram desde segunda. Hoje nenhum está abaixo do normal nem da meta, e o "comprar agora" da edição passada deixou de valer.</p>
+<div class="numeros"><div class="numero"><div class="big">R$ 1.578</div><div class="lbl"><b>Foz 03–08/02</b> (LATAM, 1 parada): R$ 6.312 os quatro. <b>Subiu R$ 72</b> e voltou ao preço normal.</div></div><div class="numero"><div class="big">R$ 1.769</div><div class="lbl"><b>Foz 04–08/02</b> (Gol, 1 parada): R$ 7.076 os quatro. Igual a 25/12. Meta R$ 1.300.</div></div><div class="numero"><div class="big">R$ 1.739</div><div class="lbl"><b>Beto Carrero 03–08/02</b> (LATAM, 1 parada): R$ 6.956 os quatro. <b>Subiu R$ 176</b> e saiu da meta de R$ 1.600.</div></div><div class="numero"><div class="big">R$ 1.969</div><div class="lbl"><b>Beto Carrero 04–08/02</b> (LATAM, 1 parada): R$ 7.876 os quatro. <b>Subiu R$ 316.</b></div></div></div>
+<p class="texto">Preço de passagem perto de feriado é como peixe na Sexta-Feira Santa: sobe quando todo mundo lembra de comprar. Faltam cinco semanas. Foz de 03 a 08/02 ainda é a combinação mais barata, com saída às 10h50 e chegada às 20h.</p>
+<p class="texto"><b>Foz voltando na Quarta de Cinzas (03–10/02):</b> R$ 1.865 por pessoa, R$ 7.460 os quatro. Caiu R$ 171 desde 25/12. Todos os preços são sem mala despachada; o valor com mala não foi conferido.</p>
+<div class="recortes"><article class="recorte"><div class="ordem">01</div><div><h3>Barcelona depois do Carnaval, 11 a 26/02: R$ 3.989 por pessoa, R$ 15.956 os quatro</h3><div class="credito"><span class="frescor antes">👀 De olho</span><span>sem prazo (preço do dia)</span><span>sai de FOR</span><span>Google Flights, 30/12 às 07h09</span></div><p class="texto">TAP, com 1 parada. É o único preço deste bloco que o Google marca como baixo. Serve como plano B da Páscoa, mas cai em período de aulas.</p><div class="traduz"><span class="r">A conta</span><p>O normal é R$ 4.558. Economia de R$ 569 por pessoa, ou 12%: abaixo dos 15% que o radar exige para o "vale a pena". Está R$ 173 acima do menor já visto (R$ 3.816) e R$ 389 acima da meta.</p></div><div class="traduz"><span class="r">Como pegar</span><p>Só compre se esta viagem substituir a da Páscoa. Nesse caso o preço é bom hoje.</p></div><div class="link"><a href="https://www.google.com/travel/flights?q=Flights%20from%20FOR%20to%20BCN%20on%202027-02-11%20through%202027-02-26&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir no Google Flights</a></div></div></article></div>
+<div class="nota"><span class="rot">Ainda valendo, da edição passada</span><ul class="lista"><li>👀 <b>Ingresso do Beto Carrero com 15%, cupom MDESTINOS15</b>: compras até amanhã, 31/12 (hora não informada). Um dia a partir de R$ 84,92, dois dias a partir de R$ 127,42, em até 10 vezes sem juros. Não vale para meia-entrada, e trocar a data cancela o desconto. O preço no Carnaval não aparece: conta pendente. <a href="https://www.melhoresdestinos.com.br/promocao/super-oferta-dois-dias-no-beto-carrero-world-23dez26">abrir</a></li></ul></div>
+<p class="texto"><b>Pacotes para Foz:</b> a <a href="https://www.melhoresdestinos.com.br/promocao/pacotes-de-viagem-para-foz-do-iguacu-23nov26">lista de novembro do Melhores Destinos</a> não tem saída de Fortaleza nem menciona o Carnaval. Nenhuma companhia anunciou promoção para essas datas.</p>
+<div class="hoje"><span class="r">O passo desta semana para o Carnaval</span><p>Se é Foz, compre 03–08/02 quando voltar a R$ 1.506 ou menos. Nossa sugestão é não esperar além de 8 de janeiro: a um mês da viagem, o risco de subir pesa mais que a chance de cair. Se é Beto Carrero, o gatilho segue em R$ 1.600.</p></div>
+</section>
+<section class="materia" id="melhor">
+<div class="titulo"><span class="n">01</span><h2>A melhor da edição</h2><span class="fio"></span></div>
+<p class="abertura">Fortaleza ⇄ Salvador, ida e volta, em voo direto, por R$ 667. É 42% abaixo do normal para essas datas.</p>
+<p class="texto capitular">O voo de ida é da LATAM, na segunda 15 de março, às 9h, e chega às 10h50. A volta é na sexta, dia 19. O preço já é de ida e volta, por pessoa, sem mala despachada.</p>
+<p class="texto">Ganhou a capa porque reúne três coisas raras: desconto grande, voo direto e volta incluída. Muitas ofertas baratas que medimos valem só para a ida, e o preço se desfaz quando você soma o retorno.</p>
+<p class="texto"><b>Atenção à agenda:</b> essas datas batem com a viagem da Páscoa se a família sair em 18/03. Se a saída for em 22/03, cabem as duas. É semana de aula, então serve melhor para uma viagem a dois ou de trabalho.</p>
+<div class="olho"><p>"Salvador em março, voo direto, R$ 667 ida e volta. É quase metade do que costuma custar."</p></div>
+<div class="traduz"><span class="r">A conta</span><p>Preço de hoje: R$ 667. Normal, segundo o Google: R$ 1.152. Economia de <b>R$ 485 por pessoa (42%)</b>. Para duas pessoas, R$ 1.334. As outras opções do dia mostram a diferença: Gol com 2 paradas por R$ 994, e o LATAM direto da tarde por R$ 1.275.</p></div>
+<div class="traduz"><span class="r">Como pegar, passo a passo</span><p>1) Abra o link e escolha a ida das 9h. 2) Escolha a volta e veja se o total continua em R$ 667: a nossa consulta não mostra o horário do retorno. 3) Ajuste o número de passageiros. 4) Compre no site da LATAM e confira a bagagem antes de pagar.</p></div>
+<p class="texto"><b>Prazo e riscos.</b> Não há prazo: é preço do dia e pode mudar em horas. Pela regra da Anac, compra feita com sete dias ou mais de antecedência pode ser cancelada sem custo em até 24 horas.</p>
+<div class="hoje"><span class="r">O que fazer e até quando</span><p>Se Salvador interessa, compre enquanto a tela mostrar perto de R$ 667. Acima de R$ 980, o desconto cai para menos de 15% e deixa de valer a pena.</p></div>
+<div class="link"><a href="https://www.google.com/travel/flights?q=Flights%20from%20FOR%20to%20SSA%20on%202027-03-15%20through%202027-03-19&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir Salvador 15–19/03 no Google Flights</a></div>
+</section>
+<section class="materia" id="dinheiro">
+<div class="titulo"><span class="n">02</span><h2>Saindo de Fortaleza, em dinheiro</h2><span class="fio"></span></div>
+<p class="abertura">A semana de 15 de março está barata para o Brasil. Brasília e Belo Horizonte acompanham Salvador, e São Paulo aparece pela metade do preço em maio.</p>
+<p class="texto">São preços do Google Flights desta manhã, para um adulto, sem mala despachada. Nenhum blog noticiou. É a fruta da estação: ninguém faz cartaz, mas o preço caiu na banca.</p>
+<div class="recortes"><article class="recorte"><div class="ordem">01</div><div><h3>Fortaleza ⇄ Brasília, ida e volta, por R$ 973 de 15 a 19/03</h3><div class="credito"><span class="frescor hoje">🔥 Imperdível</span><span>sem prazo (preço do dia)</span><span>sai de FOR</span><span>Google Flights, 30/12 às 07h11</span></div><p class="texto">O mais barato é da Gol, com 2 paradas e 18h35 de viagem: não recomendamos. O <b>LATAM direto custa R$ 1.057</b>, sai às 10h20 e chega às 13h. Por R$ 84 a mais, você ganha um dia.</p><div class="traduz"><span class="r">A conta</span><p>O normal é R$ 1.748. No mais barato, economia de R$ 775, ou 44%. No voo direto, economia de R$ 691, ou 40%.</p></div><div class="traduz"><span class="r">Como pegar</span><p>1) Abra o link e escolha o LATAM direto. 2) Confira a volta, que a consulta não detalha. 3) Compre no site da companhia.</p></div><div class="link"><a href="https://www.google.com/travel/flights?q=Flights%20from%20FOR%20to%20BSB%20on%202027-03-15%20through%202027-03-19&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir no Google Flights</a></div></div></article>
+<article class="recorte"><div class="ordem">02</div><div><h3>Fortaleza → São Paulo (Guarulhos), só ida, direto, por R$ 505 em 12/05</h3><div class="credito"><span class="frescor hoje">🔥 Imperdível</span><span>sem prazo (preço do dia)</span><span>sai de FOR</span><span>Google Flights, 30/12 às 07h11</span></div><p class="texto">LATAM, quarta-feira, com quatro horários pelo mesmo preço: 2h, 3h25, 19h50 e 20h55. A volta não foi conferida em dinheiro.</p><div class="traduz"><span class="r">A conta</span><p>O normal para essa ida é R$ 972. Economia de R$ 467, ou 48%. Para a volta, há uma pista: a LATAM tem <a href="https://www.melhoresdestinos.com.br/milhas/voos-sao-for-latam-28dez26">São Paulo–Fortaleza direto por 10 mil milhas + taxas</a>, de abril a junho. As datas exatas não abriram para nós.</p></div><div class="traduz"><span class="r">Como pegar</span><p>1) Procure primeiro a volta com 10 mil milhas no site da LATAM. 2) Achou? Compre a ida em dinheiro. 3) Não achou? Compare com a ida e volta antes de pagar.</p></div><div class="link"><a href="https://www.google.com/travel/flights?q=Voos%20de%20FOR%20para%20GRU%20em%202027-05-12%20s%C3%B3%20ida&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir no Google Flights</a></div></div></article>
+<article class="recorte"><div class="ordem">03</div><div><h3>Fortaleza ⇄ Belo Horizonte, ida e volta, por R$ 923 de 15 a 19/03</h3><div class="credito"><span class="frescor hoje">✅ Vale a pena</span><span>sem prazo (preço do dia)</span><span>sai de FOR</span><span>Google Flights, 30/12 às 07h10</span></div><p class="texto">Gol, com 1 parada: sai às 3h30 e chega às 9h15. O direto da LATAM custa R$ 1.429, sem desconto.</p><div class="traduz"><span class="r">A conta</span><p>O normal é R$ 1.407. Economia de R$ 484, ou 34%. Faltou pouco para o 🔥, que começa em 35%.</p></div><div class="traduz"><span class="r">Como pegar</span><p>1) Veja se o horário da madrugada serve. 2) Confira a volta e a bagagem. 3) Compre no site da Gol.</p></div><div class="link"><a href="https://www.google.com/travel/flights?q=Flights%20from%20FOR%20to%20CNF%20on%202027-03-15%20through%202027-03-19&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir no Google Flights</a></div></div></article>
+<article class="recorte"><div class="ordem">04</div><div><h3>Fortaleza → Fernando de Noronha, só ida, por R$ 1.062 em 15/03</h3><div class="credito"><span class="frescor hoje">✅ Vale a pena</span><span>sem prazo (preço do dia)</span><span>sai de FOR</span><span>Google Flights, 30/12 às 07h04</span></div><p class="texto">Azul, com 1 parada e só 3h50 de viagem. Na edição passada havia voo por R$ 976 em 13/03, mas com quase 14 horas. Em 29/01, o mesmo voo rápido sai por R$ 824, empatando com o menor preço que já medimos.</p><div class="traduz"><span class="r">A conta</span><p>O normal para 15/03 é R$ 1.495. Economia de R$ 433, ou 29%. Para 29/01, o Google não informou o normal: conta pendente. A taxa ambiental e o ingresso do parque ficam de fora.</p></div><div class="traduz"><span class="r">Como pegar</span><p>1) Pesquise a volta antes de comprar a ida. 2) Some taxas da ilha e pousada. 3) Só então decida.</p></div><div class="link"><a href="https://www.google.com/travel/flights?q=Voos%20de%20FOR%20para%20FEN%20em%202027-03-15%20s%C3%B3%20ida&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir 15/03</a> · <a href="https://www.google.com/travel/flights?q=Voos%20de%20FOR%20para%20FEN%20em%202027-01-29%20s%C3%B3%20ida&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir 29/01</a></div></div></article></div>
+<div class="nota"><span class="rot">Ainda valendo, da edição passada</span><ul class="lista"><li>🔥 <b>Fortaleza → Recife, só ida, R$ 429 em 21/05</b>: mesmo preço de segunda. LATAM direto. Normal R$ 694, 38% abaixo. <a href="https://www.google.com/travel/flights?q=Voos%20de%20FOR%20para%20REC%20em%202027-05-21%20s%C3%B3%20ida&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir</a></li><li>✅ <b>Fortaleza → Madri, só ida, R$ 1.939, agora em 15/03</b>: TAP, 1 parada. Normal R$ 2.736, 29% abaixo. Só serve para quem já tem a volta: ida e volta de 18 a 28/03 custa R$ 4.977. <a href="https://www.google.com/travel/flights?q=Voos%20de%20FOR%20para%20MAD%20em%202027-03-15%20s%C3%B3%20ida&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir</a></li><li><b>Belém mudou de preço:</b> os R$ 315 eram de 27/01, data que não medimos hoje. Em 29/01, sai por R$ 404, ainda 37% abaixo do normal de R$ 641. <a href="https://www.google.com/travel/flights?q=Voos%20de%20FOR%20para%20BEL%20em%202027-01-29%20s%C3%B3%20ida&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir</a></li><li><b>Saiu da lista: Rio de Janeiro, 10 a 14/03.</b> Subiu de R$ 1.046 para R$ 1.211 e voltou ao preço normal.</li></ul></div>
+</section>
+<section class="materia" id="milhas">
+<div class="titulo"><span class="n">03</span><h2>Com milhas: onde a milha rende</h2><span class="fio"></span></div>
+<p class="abertura">A melhor jogada do dia junta duas peças: milha Smiles barata até hoje à noite e uma passagem para Paris que usa essas milhas.</p>
+<p class="texto">Milha é como vale-compra: o valor depende da loja onde você gasta. A conta mostra quanto cada mil milhas rende naquela passagem, contra o que custa consegui-las.</p>
+<div class="traduz"><span class="r">Em português claro</span><p><b>Milheiro</b> é cada lote de mil milhas. É a unidade de preço do mercado, como o quilo na feira. <b>Taxas</b> são o valor em dinheiro que sempre se paga à parte, mesmo usando milhas.</p></div>
+<div class="recortes"><article class="recorte"><div class="ordem">01</div><div><h3>Fortaleza → Paris por 85 mil milhas Smiles + R$ 151,74, em 22/10/2027</h3><div class="credito"><span class="frescor antes">👀 De olho</span><span>sem prazo informado</span><span>sai de FOR, só ida</span><span>Passageiro de Primeira, 24/12</span></div><p class="texto">A oferta já estava na edição passada. O que mudou é o custo da milha: com o bônus que acaba hoje, ela sai mais barata. O lugar no voo não foi conferido na Smiles.</p><div class="traduz"><span class="r">A conta</span><p>Em dinheiro, a passagem mais barata do dia custa R$ 3.866 (LATAM, 1 parada). Cada mil milhas rende <b>R$ 43,70</b>. Comprando milhas a R$ 15,24, as 85 mil custam R$ 1.295. Com as taxas, dá R$ 1.447: <b>R$ 2.419 a menos</b>, se o lugar existir. São quase três vezes o custo.</p></div><div class="traduz"><span class="r">Como pegar</span><p>1) Abra a Smiles e confirme o lugar em 22/10/2027. 2) Só então transfira os pontos. 3) O bônus pode cair só em 14/01, e o lugar pode sumir até lá: esse é o risco da jogada.</p></div><div class="link"><a href="https://passageirodeprimeira.com/5-sugestoes-de-voos-a-europa-em-2027-com-milhas-smiles/">abrir a matéria</a> · <a href="https://www.google.com/travel/flights?q=Voos%20de%20FOR%20para%20CDG%20em%202027-10-22%20s%C3%B3%20ida&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">ver o preço em dinheiro</a></div></div></article></div>
+<p class="texto"><b>Fora da lista por falta de data:</b> <a href="https://passageirodeprimeira.com/emita-passagens-nacionais-latam-a-partir-3-455-milhas-taxas/">Fortaleza–Juazeiro do Norte por 3.628 milhas LATAM</a> + taxas, e <a href="https://passageirodeprimeira.com/voe-de-fortaleza-para-lisboa-a-partir-de-69-mil-milhas-latam-pass-taxas/">Fortaleza–Lisboa por 69.002 milhas LATAM</a>. As duas são de FOR, mas os dias só aparecem em imagem. Sem o dia, não dá para comparar com dinheiro.</p>
+<p class="texto"><b>As jogadas da casa:</b> a Iberia para Madri está na seção da <a href="#semana-santa">Semana Santa</a>. A executiva da Iberia por 40.500 Avios, citada na segunda, não apareceu com data. Air France pela Smiles e TAP para Lisboa seguem sem promoção.</p>
+</section>
+<section class="materia" id="bonus">
+<div class="titulo"><span class="n">04</span><h2>Bônus, compra de pontos e clubes</h2><span class="fio"></span></div>
+<p class="abertura">A Smiles abriu bônus de até 80% e o prazo foi esticado para hoje, às 23h59. Fica de fora quem tem ponto na Esfera.</p>
+<p class="texto">Bônus de transferência é o "leve 5, pague 3" dos pontos: você manda do cartão para a companhia e chegam mais milhas do que saíram.</p>
+<div class="recortes"><article class="recorte"><div class="ordem">01</div><div><h3>Livelo → Smiles com 80% de bônus: mil milhas por R$ 15,24</h3><div class="credito"><span class="frescor hoje">✅ Vale a pena</span><span>até hoje, 30/12, às 23h59</span><span>80% exige clube</span><span>Esfera não participa</span><span>Melhores Destinos, 28/12</span></div><p class="texto">Os 80% valem para Clube Smiles, Diamante e Magno. Na opção de completar com dinheiro na Livelo, o Clube Livelo também dá direito. Os demais ganham 40%. É preciso se cadastrar antes de transferir. O teto é de 300 mil milhas de bônus por CPF.</p><div class="traduz"><span class="r">A conta</span><p>Você precisa ter só 1% dos pontos e paga o resto. No Pix, mil pontos Livelo custam R$ 27,44; com 80% de bônus, viram milhas a <b>R$ 15,24 por mil</b> (R$ 15,55 no cartão, em 6 vezes). O valor de uso médio é R$ 22: rende 1,4 vez o custo. Fica abaixo do preço-alvo da casa (R$ 16), mas longe do recorde (R$ 10,80). <b>Com 40%, sai a R$ 19,60: não compensa.</b></p></div><div class="traduz"><span class="r">Como pegar</span><p>1) Tenha um uso certo, como a <a href="#milhas">passagem para Paris</a>. 2) Cadastre-se na página da campanha. 3) Confira o preço na tela da Livelo, que pode mudar. 4) Transfira até 23h59. O bônus cai até 14/01 e vale 12 meses.</p></div><div class="link"><a href="https://www.melhoresdestinos.com.br/milhas/pontos-dinheiro-livelo-smiles-bonus-28dez26">abrir a oferta</a> · <a href="https://www.melhoresdestinos.com.br/milhas/smiles-bonus-28dez26">regras do bônus</a></div></div></article></div>
+<div class="nota"><span class="rot">Ainda valendo, da edição passada</span><ul class="lista"><li>🔥 <b>Conta Nomad: 10 mil pontos Azul</b> (18 mil para Clube Azul), com o código MD18K e câmbio de R$ 500 em até 15 dias. Contas novas até amanhã, 31/12 (hora não informada), cupons limitados. Custo estimado de R$ 27,50 em câmbio, ou <b>R$ 2,75 por mil</b>. <a href="https://www.melhoresdestinos.com.br/milhas/promocao-nomad-azul-dez26">abrir</a></li><li>🔥 <b>Sam's Club: 11 mil pontos Azul</b> (15 mil para Clube Azul) pela assinatura de R$ 47 no ano. Exige compra de R$ 300 em 30 dias e vale para quem é sócio novo ou saiu há mais de 12 meses. Até amanhã, 31/12 (hora não informada). Sai a <b>R$ 4,27 por mil</b>. <a href="https://www.melhorescartoes.com.br/azul-sams-club-15k-pontos-dez26.html">abrir</a></li><li>✅ <b>Clube Smiles 1.000 com BONUSCLUBE: R$ 12,42 por mil milhas.</b> São 14 mil milhas na hora no plano anual à vista, com 6 meses obrigatórios. Fica 26% abaixo da compra direta (R$ 16,84). Vale enquanto houver cupom. <a href="https://pontospravoar.com/segue-valendo-clube-smiles-1000-ate-15-mil-milhas-adesao-milheiro-12-reais-42-centavos/">abrir</a></li></ul></div>
+<p class="texto"><b>Para que servem saindo de Fortaleza?</b> As milhas Smiles emitem Air France para Paris e TAP para Lisboa. Os pontos Azul cobrem trechos nacionais. A Azul não tem voo internacional daqui.</p>
+<p class="texto"><b>Esfera → Air France/KLM piora na segunda, 04/01.</b> Hoje são 3,5 pontos por milha (3 no Clube Esfera); <a href="https://pontospravoar.com/esfera-paridade-transferencia-flying-blue/">passam a 3,8 e 3,3</a>. Só vale antecipar se você já tem uma passagem escolhida. Transferir "para garantir" prende o ponto num programa só.</p>
+<p class="texto"><b>Não compensa:</b> <a href="https://www.melhorescartoes.com.br/compra-milhas-smiles-350-dez26.html">compra de milhas Smiles com até 350% de bônus</a>, de R$ 17,78 a R$ 20 por mil, agora até 11/01 às 21h. O <a href="https://altarendablog.com.br/2026/12/29/%f0%9f%9a%a8-ultimos-dias-clube-livelo-oferece-23-mil-pontos-em-12-meses-e-10-de-desconto-na-assinatura-anual/">Clube Livelo Essencial</a>, até hoje às 23h59, dá 23 mil pontos em 12 meses. Pela conta que registramos em 24/12, sai de R$ 23,43 a R$ 26,03 por mil.</p>
+<div class="hoje"><span class="r">O que fazer com os pontos até amanhã</span><p>Achou o lugar para Paris e tem clube? Transfira hoje. Não tem uso definido? Fique só com os brindes da Azul, na Nomad e no Sam's, até quinta. Os pontos Esfera continuam guardados para a Iberia.</p></div>
+</section>
+<section class="materia" id="estadias">
+<div class="titulo"><span class="n">05</span><h2>Estadias e pacotes</h2><span class="fio"></span></div>
+<p class="abertura">Nenhum hotel passou no filtro com conta fechada. Há uma referência útil para quem for a Salvador.</p>
+<p class="texto"><b>Salvador:</b> o Novotel Rio Vermelho aparece por <a href="https://pontospravoar.com/hoteis-novotel-opcoes-hospedagem-brasil-198-reais/">R$ 356 a diária em março</a>, mais taxas, em tarifa sem cancelamento. O texto é publicidade e dá o preço por mês, não por dia. Use como régua para comparar, não como promoção.</p>
+<p class="texto"><b>Beach Park:</b> a campanha de 12/12 dava <a href="https://brasilturis.com.br/2026/12/11/beach-park-oferece-ate-25-de-desconto-em-hospedagens/">20% nos resorts, mais 5% no Pix</a>, para estadias até 20/06/2027. A matéria não informa preço nem se a venda continua. <b>Jericoacoara:</b> segue o cupom HOTEISPP6, com <a href="https://passageirodeprimeira.com/hoteis-em-jericoacoara-com-ate-22-desconto-6-off-usando-nosso-cupom-hoteis-com/">6% extras em cinco hotéis</a>, também sem preço à vista.</p>
+<p class="texto">Desconto sem o preço antigo é etiqueta de liquidação sem o valor riscado: pode ser bom, mas não dá para saber.</p>
+<p class="texto"><b>Seguro viagem:</b> a Seguros Promo anuncia "até 45%", mas o cupom ANONOVO35 somado ao Pix dá <a href="https://altarendablog.com.br/2026/12/29/%f0%9f%9a%a8-imperdivel-maior-cupom-do-ano-esta-de-volta-seguros-promo-anuncia-ate-45-de-desconto-no-seguro-viagem/">41,5% de verdade</a>. Pode servir para a Páscoa. O prazo não foi informado: compare o valor final com outra seguradora.</p>
+</section>
+<section class="materia" id="internacional">
+<div class="titulo"><span class="n">06</span><h2>Garimpo internacional</h2><span class="fio"></span></div>
+<p class="abertura">Nada passou no filtro. E há uma armadilha para apontar: a ida barata para o Porto.</p>
+<p class="texto"><b>Porto por R$ 1.980, só ida, em 15/03</b>, parece ótimo: 33% abaixo do normal de R$ 2.948. Fomos ver a ida e volta de 15 a 28/03. Custa <b>R$ 5.154</b>, preço normal. É como a impressora barata com tinta cara: a conta aparece depois.</p>
+<p class="texto"><b>Amsterdã por 62.399 milhas LATAM</b> o trecho <a href="https://passageirodeprimeira.com/voe-para-amsterdam-a-partir-de-62-mil-milhas-latam-pass-taxas-2/">sai do Rio de Janeiro</a>, via São Paulo. Teria de somar Fortaleza → Rio, que hoje custa R$ 725 em 15/03. A matéria não dá datas legíveis, então ficou de fora.</p>
+<p class="texto"><b>Promoção mensal da Air France/KLM:</b> a <a href="https://onemileatatime.com/news/flying-blue-promo-rewards/">lista de dezembro</a> que abrimos não traz Fortaleza, só Europa e América do Norte. Um resumo de busca citava Fortaleza por 22.500 milhas, mas não achamos a confirmação. Não apareceu nenhum erro tarifário saindo do Brasil.</p>
+</section>
+<section class="materia" id="regua">
+<div class="titulo"><span class="n">07</span><h2>A régua de Fortaleza</h2><span class="fio"></span></div>
+<p class="abertura">O coletor mediu 22 rotas hoje às 07h04, só de ida, para sexta 29/01 e segunda 15/03. É a 48ª coleta desde setembro.</p>
+<p class="texto">"Normal" é o preço que o Google considera comum para aquela data. As datas mudam a cada edição: na segunda, eram 27/01 e 13/03. A comparação é entre dias próximos, não idênticos.</p>
+<div class="numeros"><div class="numero"><div class="big">R$ 336</div><div class="lbl"><b>Salvador 15/03</b>: R$ 236 abaixo do normal (−41%).</div></div><div class="numero"><div class="big">R$ 474</div><div class="lbl"><b>Belo Horizonte 15/03</b>: R$ 306 abaixo do normal (−39%).</div></div><div class="numero"><div class="big">R$ 1.939</div><div class="lbl"><b>Madri 15/03</b>: R$ 797 abaixo do normal (−29%).</div></div><div class="numero"><div class="big">R$ 2.459</div><div class="lbl"><b>Paris 15/03</b>: R$ 756 abaixo do normal (−24%), em 21 horas.</div></div></div>
+<div class="nota"><span class="rot">Rotas medidas hoje (menor preço só de ida · data · nível)</span><ul class="lista"><li><b>Salvador</b>: R$ 336 em 15/03 (LATAM direto), mais barato que o normal. Em 29/01, R$ 602, normal, igual a segunda. <a href="https://www.google.com/travel/flights?q=Voos%20de%20FOR%20para%20SSA%20em%202027-03-15%20s%C3%B3%20ida&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir</a></li><li><b>Belo Horizonte</b>: R$ 474 em 15/03 (Gol, 1 parada), mais barato que o normal. Ficou mais barata: era R$ 638 em 13/03. <a href="https://www.google.com/travel/flights?q=Voos%20de%20FOR%20para%20CNF%20em%202027-03-15%20s%C3%B3%20ida&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir</a></li><li><b>Belém</b>: R$ 404 em 29/01 (LATAM direto), R$ 237 abaixo do normal. Ficou mais cara: era R$ 315 em 27/01. Em 15/03, R$ 444, normal. <a href="https://www.google.com/travel/flights?q=Voos%20de%20FOR%20para%20BEL%20em%202027-01-29%20s%C3%B3%20ida&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir</a></li><li><b>Brasília</b>: R$ 646 em 15/03, R$ 245 abaixo do normal, com 2 paradas. O direto custa R$ 730. Quase igual a segunda (R$ 648). <a href="https://www.google.com/travel/flights?q=Voos%20de%20FOR%20para%20BSB%20em%202027-03-15%20s%C3%B3%20ida&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir</a></li><li><b>São Paulo</b>: R$ 547 em 15/03 (Gol direto), R$ 142 abaixo do normal. Ficou mais barata: era R$ 869 em 13/03. Em 29/01, R$ 1.162, normal. <a href="https://www.google.com/travel/flights?q=Voos%20de%20FOR%20para%20GRU%20em%202027-03-15%20s%C3%B3%20ida&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir</a></li><li><b>Porto Alegre</b>: R$ 529 em 15/03 (Gol, 1 parada), mais barato que o normal, sem o Google dizer quanto. Era R$ 889 em 13/03. Perto do recorde de R$ 520. <a href="https://www.google.com/travel/flights?q=Voos%20de%20FOR%20para%20POA%20em%202027-03-15%20s%C3%B3%20ida&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir</a></li><li><b>Noronha</b>: R$ 824 em 29/01 e R$ 1.062 em 15/03, mais barato que o normal nas duas. <a href="https://www.google.com/travel/flights?q=Voos%20de%20FOR%20para%20FEN%20em%202027-01-29%20s%C3%B3%20ida&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir</a></li><li><b>Recife</b>: R$ 373 em 15/03 (Gol, 2 paradas, 12 horas), normal. O direto custa R$ 442. Era R$ 572 em 13/03. <a href="https://www.google.com/travel/flights?q=Voos%20de%20FOR%20para%20REC%20em%202027-03-15%20s%C3%B3%20ida&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir</a></li><li><b>Lisboa</b>: R$ 1.862 em 15/03 (TAP direto), mais barato que o normal, sem valor. Igual a segunda. Em 29/01, R$ 3.262, normal. <a href="https://www.google.com/travel/flights?q=Voos%20de%20FOR%20para%20LIS%20em%202027-03-15%20s%C3%B3%20ida&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir</a></li><li><b>Madri</b>: R$ 1.939 em 15/03 (TAP, 1 parada), mais barato que o normal. Igual a segunda. <a href="https://www.google.com/travel/flights?q=Voos%20de%20FOR%20para%20MAD%20em%202027-03-15%20s%C3%B3%20ida&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir</a></li><li><b>Porto</b>: R$ 1.980 em 15/03 (TAP, 1 parada), R$ 968 abaixo do normal. A ida e volta não acompanha. <a href="https://www.google.com/travel/flights?q=Voos%20de%20FOR%20para%20OPO%20em%202027-03-15%20s%C3%B3%20ida&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir</a></li><li><b>Paris</b>: R$ 2.459 em 15/03 (Iberia, 1 parada), mais barato que o normal. Era R$ 2.913 em 13/03. Em 29/01, R$ 4.288, normal. <a href="https://www.google.com/travel/flights?q=Voos%20de%20FOR%20para%20CDG%20em%202027-03-15%20s%C3%B3%20ida&amp;curr=BRL&amp;hl=pt-BR&amp;gl=BR">abrir</a></li><li><b>Natal</b>: R$ 604. <b>Florianópolis</b>: R$ 719. <b>Rio de Janeiro</b>: R$ 725. Os três em 15/03, normais. O Rio subiu: era R$ 623 em 13/03.</li><li><b>Santiago</b>: R$ 1.249, normal. <b>Buenos Aires</b>: R$ 1.481, normal; era R$ 1.163 em 13/03. <b>Montevidéu</b>: R$ 1.350, mais caro que o normal. Todos em 15/03.</li><li><b>Miami</b>: R$ 2.708 em 29/01, normal. <b>Orlando</b>: R$ 3.401 em 29/01, normal. <b>Cancún</b>: R$ 2.698 em 15/03, mais caro que o normal. <b>Panamá</b>: R$ 6.152 em 29/01, mais caro que o normal.</li></ul></div>
+<div class="nota"><span class="rot">Vigia: viagens marcadas (por pessoa · total para quatro · desde segunda, 28/12)</span><ul class="lista"><li><b>Carnaval, Foz 04–08/02</b>: R$ 1.769 · R$ 7.076. Igual a 25/12 (segunda não abriu). Menor já visto R$ 1.428. Acima da meta (R$ 1.300).</li><li><b>Carnaval, Foz 04–10/02</b>: o Google não abriu a data, nem na coleta nem na consulta manual. Último preço: R$ 2.227, em 28/12. Menor já visto R$ 1.682. Meta R$ 1.500.</li><li><b>Carnaval, Beto Carrero 04–08/02</b>: R$ 1.969 · R$ 7.876. Subiu R$ 316. Menor já visto R$ 1.468. Acima da meta (R$ 1.600).</li><li><b>Pós-Carnaval, Barcelona 11–26/02</b>: R$ 3.989 · R$ 15.956 (consulta manual). Caiu R$ 2. Menor já visto R$ 3.816. Acima da meta (R$ 3.600).</li><li><b>Semana Santa, Barcelona 18–28/03</b>: R$ 5.085 · R$ 20.340. Subiu R$ 1. Menor já visto R$ 4.415. Acima da meta (R$ 4.100).</li><li><b>Semana Santa, Barcelona 22/03–02/04</b>: R$ 3.989 · R$ 15.956. Caiu R$ 2. Menor já visto R$ 3.930. Acima da meta (R$ 3.400).</li><li><b>Semana Santa, Barcelona 22/03–04/04</b>: R$ 4.026 · R$ 16.104 (consulta manual). Caiu R$ 3. Menor já visto R$ 3.930. Acima da meta (R$ 3.400).</li><li><b>Semana Santa, Lisboa 18–28/03</b>: R$ 4.341 · R$ 17.364. Caiu R$ 210. Menor já visto R$ 3.720. Acima da meta (R$ 4.000).</li><li><b>Semana Santa, Madri 18–28/03</b>: R$ 4.977 · R$ 19.908. Caiu R$ 61. Menor já visto R$ 4.163. Acima da meta (R$ 3.800).</li><li><b>Semana Santa, Cancún 18–28/03</b>: o Google não abriu a data. Último preço: R$ 6.478, em 21/12. Menor já visto R$ 5.612. Meta R$ 4.200.</li><li><b>Disney, julho (03–10/07)</b>: R$ 8.466 · R$ 33.864. <b>Caiu R$ 571</b>, mas segue mais caro que o normal. Menor já visto R$ 6.390. Meta R$ 5.200.</li><li><b>Disney, fim de agosto (21–28/08)</b>: o Google não abriu a data. Último preço: R$ 5.517, em 28/12. Menor já visto R$ 4.895. Meta R$ 5.200.</li><li><b>Réveillon em Palmas</b>: a data de ida passou em 27/12. Esta vigia pode ser encerrada.</li></ul></div>
+</section>
+<section class="materia" id="calendario">
+<div class="titulo"><span class="n">08</span><h2>Calendário: o que vence quando</h2><span class="fio"></span></div>
+<p class="abertura">Um prazo real acaba hoje à noite. Os outros se concentram em amanhã.</p>
+<p class="texto">Pense na geladeira antes da viagem: primeiro o que vence hoje, depois o resto. Onde a fonte não deu a hora, está escrito.</p>
+<div class="nota"><span class="rot">Prazos</span><ul class="lista"><li><b>Hoje, quarta 30/12, às 23h59</b>: Livelo → Smiles com até 80% de bônus.</li><li><b>Hoje, quarta 30/12, às 23h59</b>: adesão ao Clube Livelo Essencial (não compensa).</li><li><b>Quinta 31/12 (hora não informada)</b>: 10 mil pontos Azul da Nomad, 11 mil do Sam's Club e 15% no ingresso do Beto Carrero.</li><li><b>Quinta 31/12, às 21h</b>: <a href="https://otrotamundos.com/clube-smiles-50-mil-ou-10-mil-milhas-bonus/">campanha geral de adesão ao Clube Smiles</a> (a partir de R$ 15,53 por mil; o BONUSCLUBE, mais barato, vale enquanto houver cupom).</li><li><b>Sexta 01/01/2027, por volta das 2h</b>: <a href="https://altarendablog.com.br/2026/12/29/%f0%9f%9a%a8-ultimos-dias-hilton-honors-oferece-120-de-bonus-na-compra-de-pontos-com-milheiro-a-apenas-us-455/">compra de pontos Hilton com 120% de bônus</a>, a US$ 4,55 por mil (só faz sentido com hotel escolhido).</li><li><b>Sexta 01/01/2027</b>: sobe a taxa de entrada no México.</li><li><b>Domingo 03/01/2027</b>: último dia da Esfera para Air France/KLM na troca atual.</li><li><b>Segunda 11/01/2027, às 21h</b>: compra de milhas Smiles com até 350% (só assinantes; não compensa).</li><li><b>Terça 12/01/2027</b>: ingressos promocionais do Beach Park (R$ 250) e do Arvorar (R$ 99).</li><li><b>Fevereiro de 2027</b>: passe de esqui pela internet e conferir a neve (decisão do projeto).</li><li><b>30/06/2027</b>: limite das hospedagens com o cupom HOTEISPP6.</li><li><b>Sem prazo, preço do dia</b>: Salvador R$ 667 e Brasília R$ 973 (15–19/03), Belo Horizonte R$ 923 (15–19/03), São Paulo R$ 505 (12/05), Recife R$ 429 (21/05), Noronha R$ 1.062 (15/03), Madri R$ 1.939 (15/03).</li></ul></div>
+<div class="hoje"><span class="r">Se só der para fazer uma coisa hoje, faça esta</span><p>Procurar quatro lugares com Avios de Fortaleza a Madri, 18/03 e 28/03, no site da Iberia. É de graça, leva dez minutos e decide a viagem da família.</p></div>
+</section>
+<section class="materia" id="fontes">
+<div class="titulo"><span class="n">09</span><h2>De onde veio cada informação</h2><span class="fio"></span></div>
+<p class="abertura">As matérias abaixo foram abertas hoje, salvo onde está avisado.</p>
+<ol class="src"><li><b>Google Flights</b>: 15 consultas manuais em 30/12/2026, das 07h09 às 07h11 (13 com resposta), mais a coleta automática das 07h03–07h04 (22 rotas e 7 das 13 vigias). Links em cada oferta.</li><li><b>Passageiro de Primeira</b>: "Voe de Fortaleza para Madri a partir de 16 mil Avios Iberia Club + taxas", 29/12/2026. <a href="https://passageirodeprimeira.com/voe-de-fortaleza-para-madri-a-partir-de-16-mil-avios-iberia-club-taxas/">link</a></li><li><b>Melhores Destinos</b>: "Voos diretos Fortaleza-Madri" com pontos Iberia, 06/07/2026. <a href="https://www.melhoresdestinos.com.br/milhas/voos-for-mad-iberia-jul26">link</a></li><li><b>Passageiro de Primeira</b>: "Voe de Fortaleza para Lisboa a partir de 69 mil milhas LATAM Pass + taxas", 28/12/2026. <a href="https://passageirodeprimeira.com/voe-de-fortaleza-para-lisboa-a-partir-de-69-mil-milhas-latam-pass-taxas/">link</a></li><li><b>Passageiro de Primeira</b>: "Iberia Club e Finnair Plus liberam transferências diretas de Avios entre os programas", 28/12/2026. <a href="https://passageirodeprimeira.com/iberia-club-e-finnair-plus-liberam-transferencias-diretas-de-avios-entre-os-programas/">link</a></li><li><b>Pontos pra Voar</b>: "México aumenta em 17,8% a taxa de entrada para turistas em 2027", 28/12/2026. <a href="https://pontospravoar.com/taxa-entrada-mexico/">link</a></li><li><b>Melhores Destinos</b>: "Milheiro Smiles a partir de R$ 15,24 enviando pontos Livelo mais dinheiro com bônus", 28/12/2026, com aviso de prorrogação. <a href="https://www.melhoresdestinos.com.br/milhas/pontos-dinheiro-livelo-smiles-bonus-28dez26">link</a></li><li><b>Melhores Destinos</b>: "Smiles oferece até 80% de bônus na transferência de pontos do cartão de crédito", 28/12/2026, com aviso de prorrogação. <a href="https://www.melhoresdestinos.com.br/milhas/smiles-bonus-28dez26">link</a></li><li><b>Pontos pra Voar</b>: "Último dia! Smiles oferece até 80% de bônus nas transferências de pontos", 29/12/2026. <a href="https://pontospravoar.com/ultimo-dia-smiles-oferece-ate-80-porcento-bonus-transferencias-pontos/">link</a></li><li><b>Trota Mundos</b>: "Smiles: até 80% de bônus em transferências de pontos", 28/12/2026. <a href="https://otrotamundos.com/smiles-80-bonus-transferencia-pontos-cartoes/">link</a></li><li><b>Melhores Cartões</b>: Resumo de promoções ativas, atualizado em 29/12/2026. <a href="https://www.melhorescartoes.com.br/resumo-promocoes-cartoes-credito-milhas-pontos-cashback.html">link</a></li><li><b>Melhores Cartões</b>: "Smiles oferece até 350% de bônus na compra de milhas", 29/12/2026. <a href="https://www.melhorescartoes.com.br/compra-milhas-smiles-350-dez26.html">link</a></li><li><b>Pontos pra Voar</b>: "Esfera atualiza paridade de transferência de pontos para o Flying Blue em janeiro", 29/12/2026. <a href="https://pontospravoar.com/esfera-paridade-transferencia-flying-blue/">link</a></li><li><b>Pontos pra Voar</b>: "Segue valendo! Clube Smiles 1.000 oferece até 15 mil milhas na adesão", 25/12/2026. <a href="https://pontospravoar.com/segue-valendo-clube-smiles-1000-ate-15-mil-milhas-adesao-milheiro-12-reais-42-centavos/">link</a></li><li><b>Trota Mundos</b>: "Clube Smiles: vale 50 mil ou 10 mil milhas de bônus?", 28/12/2026. <a href="https://otrotamundos.com/clube-smiles-50-mil-ou-10-mil-milhas-bonus/">link</a></li><li><b>Melhores Destinos</b>: "Ganhe 10 ou 18 mil pontos Azul abrindo a conta Nomad", 15/12/2026. <a href="https://www.melhoresdestinos.com.br/milhas/promocao-nomad-azul-dez26">link</a></li><li><b>Melhores Cartões</b>: "Azul e Sam's Club: ganhe até 15.000 pontos na assinatura", 15/12/2026. Não reaberta hoje; o resumo de 29/12 ainda lista a oferta. <a href="https://www.melhorescartoes.com.br/azul-sams-club-15k-pontos-dez26.html">link</a></li><li><b>Alta Renda Blog</b>: "Últimos dias! Clube Livelo oferece 23 mil pontos em 12 meses", 29/12/2026. <a href="https://altarendablog.com.br/2026/12/29/%f0%9f%9a%a8-ultimos-dias-clube-livelo-oferece-23-mil-pontos-em-12-meses-e-10-de-desconto-na-assinatura-anual/">link</a></li><li><b>Alta Renda Blog</b>: "Últimos dias! Hilton Honors oferece 120% de bônus na compra de pontos", 29/12/2026. <a href="https://altarendablog.com.br/2026/12/29/%f0%9f%9a%a8-ultimos-dias-hilton-honors-oferece-120-de-bonus-na-compra-de-pontos-com-milheiro-a-apenas-us-455/">link</a></li><li><b>Alta Renda Blog</b>: "Seguros Promo anuncia até 45% de desconto no seguro viagem", 29/12/2026. <a href="https://altarendablog.com.br/2026/12/29/%f0%9f%9a%a8-imperdivel-maior-cupom-do-ano-esta-de-volta-seguros-promo-anuncia-ate-45-de-desconto-no-seguro-viagem/">link</a></li><li><b>Melhores Destinos</b>: "Super oferta! Dois dias no Beto Carrero World a partir de R$ 127", 23/12/2026. <a href="https://www.melhoresdestinos.com.br/promocao/super-oferta-dois-dias-no-beto-carrero-world-23dez26">link</a></li><li><b>Melhores Destinos</b>: Pacotes de viagem para Foz do Iguaçu, 23/11/2026. <a href="https://www.melhoresdestinos.com.br/promocao/pacotes-de-viagem-para-foz-do-iguacu-23nov26">link</a></li><li><b>Melhores Destinos</b>: "Muito bom! Voos diretos entre São Paulo e Fortaleza por 10 mil milhas o trecho", 28/12/2026. <a href="https://www.melhoresdestinos.com.br/milhas/voos-sao-for-latam-28dez26">link</a></li><li><b>Passageiro de Primeira</b>: "Emita passagens nacionais na LATAM a partir de 3.455 milhas + taxas", 29/12/2026. <a href="https://passageirodeprimeira.com/emita-passagens-nacionais-latam-a-partir-3-455-milhas-taxas/">link</a></li><li><b>Passageiro de Primeira</b>: "Trecho para Amsterdam a partir de 62 mil milhas LATAM Pass + taxas", 29/12/2026. <a href="https://passageirodeprimeira.com/voe-para-amsterdam-a-partir-de-62-mil-milhas-latam-pass-taxas-2/">link</a></li><li><b>Passageiro de Primeira</b>: "5 sugestões de voos à Europa em 2027 com milhas Smiles", 24/12/2026. Lida em edição anterior, não reaberta hoje. <a href="https://passageirodeprimeira.com/5-sugestoes-de-voos-a-europa-em-2027-com-milhas-smiles/">link</a></li><li><b>Pontos pra Voar</b>: "Hotéis Novotel: opções de hospedagem pelo Brasil a partir de R$ 198", 29/12/2026 (publicidade). <a href="https://pontospravoar.com/hoteis-novotel-opcoes-hospedagem-brasil-198-reais/">link</a></li><li><b>Brasilturis</b>: "Beach Park oferece até 25% de desconto em hospedagens", 11/12/2026. <a href="https://brasilturis.com.br/2026/12/11/beach-park-oferece-ate-25-de-desconto-em-hospedagens/">link</a></li><li><b>Passageiro de Primeira</b>: "Hoteis.com oferece até 22% de desconto em cinco hotéis em Jericoacoara", 22/12/2026. <a href="https://passageirodeprimeira.com/hoteis-em-jericoacoara-com-ate-22-desconto-6-off-usando-nosso-cupom-hoteis-com/">link</a></li><li><b>One Mile at a Time</b>: "Air France-KLM Flying Blue Promo Rewards", 01/12/2026. <a href="https://onemileatatime.com/news/flying-blue-promo-rewards/">link</a></li><li><b>Buscas de hoje</b>: bônus Esfera → Iberia; Barcelona na Semana Santa; Carnaval em Foz; Beto Carrero; cruzeiro MSC; voos saindo de Fortaleza; bônus Smiles; promoção Air France/KLM; hotéis no Ceará; datas da Iberia.</li><li><b>Régua da casa</b>: <code>memoria/referencias.md</code>: preço de compra das milhas, tabela e taxas da Iberia (22/09/2026), menores preços já vistos e regra da Anac.</li></ol>
+<div class="traduz"><span class="r">O que não deu para confirmar — leia antes de comprar</span><p><b>1)</b> Os preços do Google são para 1 adulto. O total dos quatro é multiplicação nossa e pode ser maior na hora da compra. Não vimos preço com mala nem o horário das voltas. <b>2)</b> <b>Prazo da Smiles:</b> as fontes divergem. Melhores Destinos e Melhores Cartões dizem 30/12; Pontos pra Voar e Trota Mundos, publicados antes, diziam 29/12. A página oficial não foi aberta: confirme nela antes de transferir. <b>3)</b> <b>Iberia por 16 mil Avios:</b> não vimos datas, lugares nem taxas de hoje. As taxas de R$ 892 são de setembro. Os R$ 31,50 por mil pontos Esfera são de uma promoção de novembro, já encerrada: comprar pontos hoje pode custar mais. <b>4)</b> <b>Paris com Smiles:</b> o lugar não foi conferido. <b>5)</b> <b>Nomad e Sam's:</b> os sites oficiais não foram abertos. O custo do câmbio da Nomad é estimativa nossa. <b>6)</b> <b>Datas sem resposta no Google:</b> Foz 04–10/02, Cancún 18–28/03 e Disney em agosto. <b>7)</b> <b>Falta de bônus Esfera → Iberia:</b> vem de blogs e busca, não do site da Esfera. <b>8)</b> <b>Mudança de critério:</b> a regra da Black Friday, que reservava a capa para Carnaval e Semana Santa, valeu até 10/12. A capa voltou a ser a melhor oferta geral. <b>9)</b> <b>WhatsApp:</b> o aviso da edição 052 não foi entregue, porque o CallMeBot respondeu que as mensagens gratuitas acabaram. O desta edição pode falhar pelo mesmo motivo.</p></div>
+</section>
+<div class="assinatura">Radar de Passagens · Nº 053 · 2026-12-30<br>Próxima edição: sexta-feira, 1º de janeiro de 2027</div>
+</div>
+</body>
+</html>
